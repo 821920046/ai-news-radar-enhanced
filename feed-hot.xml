@@ -5,34 +5,8 @@
     <link>https://news.my-tv.eu.cc</link>
     <description>信号评分较高的一批 AI/科技情报。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 05:45:42 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:25:58 +0000</lastBuildDate>
     <atom:link href="https://news.my-tv.eu.cc/feed-hot.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>Guar\&apos;a 0.8B: A Small Language Model for Brazilian Contexts</title>
-      <link>https://arxiv.org/abs/2612.05680</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.05680</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Guar\&apos;a 0.8B：arXiv:2612.05680v1 Announce Type: cross Abstract: We prese...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2612.05680v1 Announce Type: cross Abstract: We present Guar\&apos;a 0.8B, a small language model for Brazilian contexts obtained through continued pretraining and instruction tuning of Qwen3.5 0.8B...
-
-信号等级 A · 评分 71.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Deviant Machines 2.0: Merton&apos;s Adaptations from Conformity to Rebellion in AI Agents</title>
-      <link>https://arxiv.org/abs/2612.06139</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.06139</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Deviant Machines 2.0：arXiv:2612.06139v1 Announce Type: cross Abstract: Criminol...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2612.06139v1 Announce Type: cross Abstract: Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose...
-
-信号等级 A · 评分 71.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
     <item>
       <title>Google has a new game-making tool for ‘co-creation’ with AI</title>
       <link>https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming</link>
@@ -47,6 +21,184 @@ Google is announcing a new experimental AI game-making tool called Pillowfort th
       <category>模型发布</category>
     </item>
     <item>
+      <title>Guar\&apos;a 0.8B: A Small Language Model for Brazilian Contexts</title>
+      <link>https://arxiv.org/abs/2612.05680</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05680</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Guar\&apos;a 0.8B：arXiv:2612.05680v1 Announce Type: cross Abstract: We prese...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.05680v1 Announce Type: cross Abstract: We present Guar\&apos;a 0.8B, a small language model for Brazilian contexts obtained through continued pretraining and instruction tuning of Qwen3.5 0.8B...
+
+信号等级 B · 评分 67.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>Deviant Machines 2.0: Merton&apos;s Adaptations from Conformity to Rebellion in AI Agents</title>
+      <link>https://arxiv.org/abs/2612.06139</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.06139</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>Deviant Machines 2.0：arXiv:2612.06139v1 Announce Type: cross Abstract: Criminol...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.06139v1 Announce Type: cross Abstract: Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose...
+
+信号等级 B · 评分 67.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>TauricResearch/TradingAgents</title>
+      <link>https://github.com/TauricResearch/TradingAgents</link>
+      <guid isPermaLink="true">https://github.com/TauricResearch/TradingAgents</guid>
+      <pubDate>Fri, 04 Dec 2026 14:25:58 +0000</pubDate>
+      <description>TauricResearch/Tradi...：TradingAgents框架引入多智能体协作机制，通过模拟金融专家角色实现自动化投资研究与交易决策，推动智能金融研...，适合关注自动化任务和多 Agent 协作演进。
+
+TradingAgents框架引入多智能体协作机制，通过模拟金融专家角色实现自动化投资研究与交易决策，推动智能金融研究发展。
+
+信号等级 B · 评分 65.5</description>
+      <category>开源热榜</category>
+      <category>智能体</category>
+      <category>论文研究</category>
+      <category>开源</category>
+    </item>
+    <item>
+      <title>TMin:高效的终端智能体后训练技术，借助学术计算资源研究奖励破解行为</title>
+      <link>https://arxiv.org/abs/2612.04874</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.04874</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>TMin：arXiv:2612.04874v1 Announce Type: new Abstract: Terminal a...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.04874v1 Announce Type: new Abstract: Terminal agents are commonly post-trained with reinforcement learning (RL), using automated tests to reward task completion. However, agents can learn...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>LLM驱动程序搜索的经济性:何种模型、方法与预算能实现目标</title>
+      <link>https://arxiv.org/abs/2612.04951</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.04951</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>LLM驱动程序搜索的经济性：arXiv:2612.04951v1 Announce Type: new Abstract: LLM-driven...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.04951v1 Announce Type: new Abstract: LLM-driven program search has produced strong scientific and engineering results. Its outcome depends on three inputs, the model that proposes changes,...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>如何创建基准测试:智能体时代的基准测试最佳实践</title>
+      <link>https://arxiv.org/abs/2612.05127</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05127</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>如何创建基准测试：arXiv:2612.05127v1 Announce Type: new Abstract: Frontier A...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.05127v1 Announce Type: new Abstract: Frontier AI systems have moved from single-turn instruction following and self-contained reasoning to autonomous, tool-using agents, and are beginning...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>智能体</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>GameStation:在长周期现代游戏中对多模态智能体进行基准测试</title>
+      <link>https://arxiv.org/abs/2612.05164</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05164</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>GameStation：arXiv:2612.05164v1 Announce Type: new Abstract: Advancemen...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.05164v1 Announce Type: new Abstract: Advancements in multimodal large language models (MLLMs) have sparked growing interest in their ability to perform long-horizon agentic tasks, with an...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>智能体</category>
+      <category>论文研究</category>
+      <category>多模态</category>
+    </item>
+    <item>
+      <title>PTMO:以低成本实现神经网络的弹性套娃式推理</title>
+      <link>https://arxiv.org/abs/2612.05351</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05351</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>PTMO：arXiv:2612.05351v1 Announce Type: new Abstract: Elastic Ma...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.05351v1 Announce Type: new Abstract: Elastic Matryoshka inference allows a single deep neural network to activate subnetworks of different widths in a nested manner to accommodate varying...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+      <category>部署推理</category>
+    </item>
+    <item>
+      <title>从智能体留下的痕迹评估企业智能体</title>
+      <link>https://arxiv.org/abs/2612.05459</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05459</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>从智能体留下的痕迹评估企业智能体：arXiv:2612.05459v1 Announce Type: new Abstract: The adopti...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.05459v1 Announce Type: new Abstract: The adoption of AI agents in enterprise environments is hindered by unreliability, motivating researchers to benchmark the behavior of agents and test...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>观察、规划、行动:在 GUI 强化学习中对齐任务进度与动作执行</title>
+      <link>https://arxiv.org/abs/2612.05569</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05569</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>观察、规划、行动：arXiv:2612.05569v1 Announce Type: new Abstract: Reinforcem...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.05569v1 Announce Type: new Abstract: Reinforcement learning (RL) enables GUI agents to learn to complete multi-step tasks using binary task-completion rewards. However, in long-horizon GUI...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>智能体 AI 流程的轨迹对齐诊断</title>
+      <link>https://arxiv.org/abs/2612.05659</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05659</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>智能体 AI 流程的轨迹对齐诊断：arXiv:2612.05659v1 Announce Type: new Abstract: Agentic AI...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.05659v1 Announce Type: new Abstract: Agentic AI systems are increasingly deployed within complex pipelines, where failures often arise from interactions across reasoning steps, tool calls,...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>智能体</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>相同请求，不同脚本，截然相反的裁决:LLM 对脚本替换越狱行为的安全评估</title>
+      <link>https://arxiv.org/abs/2612.05682</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05682</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>相同请求：arXiv:2612.05682v1 Announce Type: new Abstract: Multilingu...，适合判断技术路线和后续产品化可能性。
+
+arXiv:2612.05682v1 Announce Type: new Abstract: Multilingual jailbreak results are scored by LLM judges and safety guards that are validated, if at all, on original-script text. We test whether those...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>论文研究</category>
+      <category>安全对齐</category>
+    </item>
+    <item>
+      <title>LLM 智能体轨迹分析综述:从失败归因到性能增强</title>
+      <link>https://arxiv.org/abs/2612.05702</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.05702</guid>
+      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
+      <description>LLM 智能体轨迹分析综述：arXiv:2612.05702v1 Announce Type: new Abstract: Large lang...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.05702v1 Announce Type: new Abstract: Large language model (LLM) agents execute tasks autonomously through natural language reasoning, multi-agent collaboration, and tool integration. Their...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>智能体</category>
+      <category>论文研究</category>
+    </item>
+    <item>
       <title>一种可追溯、机器可校验的 RACI 矩阵，用于预测型、生成式和智能体 AI 系统的生命周期</title>
       <link>https://arxiv.org/abs/2612.05774</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.05774</guid>
@@ -55,7 +207,7 @@ Google is announcing a new experimental AI game-making tool called Pillowfort th
 
 arXiv:2612.05774v1 Announce Type: new Abstract: Before an AI agent acts, name the person who can stop it. If the answer is a committee, shared inbox, or &quot;the business&quot;, accountability is not clearly...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -69,7 +221,7 @@ arXiv:2612.05774v1 Announce Type: new Abstract: Before an AI agent acts, name th
 
 arXiv:2612.05852v1 Announce Type: new Abstract: The use of alternative dispute resolution (ADR) methods for amicable settlement of disputes related to intellectual property can result in substantial...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -82,7 +234,7 @@ arXiv:2612.05852v1 Announce Type: new Abstract: The use of alternative dispute r
 
 arXiv:2612.05939v1 Announce Type: new Abstract: Cognitive science shows that human visual memory binds observations to their sources for reliable decisions. In recent years, multimodal large language...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -97,7 +249,7 @@ arXiv:2612.05939v1 Announce Type: new Abstract: Cognitive science shows that hum
 
 arXiv:2612.05953v1 Announce Type: new Abstract: Large language model (LLM) agents now carry out tasks that span hundreds of steps over hours or days, and people increasingly review such runs only at...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -111,7 +263,7 @@ arXiv:2612.05953v1 Announce Type: new Abstract: Large language model (LLM) agent
 
 arXiv:2612.06014v1 Announce Type: new Abstract: AI agents are increasingly capable of executing sophisticated social engineering attacks. But given the costs of running these frontier AI models, are...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -125,7 +277,7 @@ arXiv:2612.06014v1 Announce Type: new Abstract: AI agents are increasingly capab
 
 arXiv:2612.06015v1 Announce Type: new Abstract: Large language model (LLM) agents show strong promise for automating mechanical part development, from reading drawings and standards to computer-aided...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -138,7 +290,7 @@ arXiv:2612.06015v1 Announce Type: new Abstract: Large language model (LLM) agent
 
 arXiv:2612.06029v1 Announce Type: new Abstract: Masked Diffusion LLMs can accelerate language generation through parallel decoding, but unmasking incompatible token combinations can degrade quality....
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -152,7 +304,7 @@ arXiv:2612.06029v1 Announce Type: new Abstract: Masked Diffusion LLMs can accele
 
 arXiv:2612.06134v1 Announce Type: new Abstract: Autonomous vulnerability discovery agents powered by large language models (LLMs) hold promise for auditing production codebases, yet enabling them to...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -166,26 +318,26 @@ arXiv:2612.06134v1 Announce Type: new Abstract: Autonomous vulnerability discove
 
 arXiv:2612.06225v1 Announce Type: new Abstract: Identifying heard language from neural activity requires models that align distributed, time-varying brain signals with linguistic representations. We...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>安全对齐</category>
     </item>
     <item>
-      <title>Noise Is Cheap, Truncation Is Not: Retraining-Free Compression and Edge Deployment of a Transformer-to-Gradient-Boosting Emergency Triage Model under a Non-Inferiority Rule</title>
+      <title>降本无声，截断有价:无需重训练的变压器到梯度提升应急分流模型压缩与边缘部署</title>
       <link>https://arxiv.org/abs/2612.04455</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04455</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Noise Is Cheap：arXiv:2612.04455v1 Announce Type: cross Abstract: Clinical...，适合判断技术路线和后续产品化可能性。
+      <description>降本无声：arXiv:2612.04455v1 Announce Type: cross Abstract: Clinical...，适合判断技术路线和后续产品化可能性。
 
 arXiv:2612.04455v1 Announce Type: cross Abstract: Clinical NLP models are typically validated on decision quality alone; the runtime cost of that quality (latency, memory, energy) is rarely measured,...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
     <item>
-      <title>Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents</title>
+      <title>Hyenas:协同智能体的可扩展仓库级漏洞发现</title>
       <link>https://arxiv.org/abs/2612.04546</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04546</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
@@ -193,54 +345,54 @@ arXiv:2612.04455v1 Announce Type: cross Abstract: Clinical NLP models are typica
 
 arXiv:2612.04546v1 Announce Type: cross Abstract: Agentic systems based on large language models (LLMs) have shown promise in vulnerability discovery. Extending them to entire repositories, however,...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
     </item>
     <item>
-      <title>What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs</title>
+      <title>小模型RLVR评估的遗漏:来自30个Countdown训练运行的实证</title>
       <link>https://arxiv.org/abs/2612.04560</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04560</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>What Standard Evalua...：arXiv:2612.04560v1 Announce Type: cross Abstract: Reinforc...，适合判断技术路线和后续产品化可能性。
+      <description>小模型RLVR评估的遗漏：arXiv:2612.04560v1 Announce Type: cross Abstract: Reinforc...，适合判断技术路线和后续产品化可能性。
 
 arXiv:2612.04560v1 Announce Type: cross Abstract: Reinforcement learning with verifiable rewards (RLVR) is usually evaluated by validation accuracy and standard-prompt benchmarks. We test what these...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
     <item>
-      <title>The Illusion of Test-Time Reasoning in Multimodal Retrieval</title>
+      <title>多模态检索中测试时推理的假象</title>
       <link>https://arxiv.org/abs/2612.04601</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04601</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>The Illusion of Test...：arXiv:2612.04601v1 Announce Type: cross Abstract: Reasonin...，适合判断技术路线和后续产品化可能性。
+      <description>多模态检索中测试时推理的假象：arXiv:2612.04601v1 Announce Type: cross Abstract: Reasonin...，适合判断技术路线和后续产品化可能性。
 
 arXiv:2612.04601v1 Announce Type: cross Abstract: Reasoning embedders generate a chain of thought before producing a multimodal embedding, and report gains on benchmarks such as MMEB-V2 and RMIR at a...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
     </item>
     <item>
-      <title>Don&apos;t Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</title>
+      <title>别过度设计:AI 编码 Agent 写代码过多，短提示词可减少冗余</title>
       <link>https://arxiv.org/abs/2612.04613</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04613</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Don&apos;t Over-Engineer...：arXiv:2612.04613v1 Announce Type: cross Abstract: AI codin...，适合判断技术路线和后续产品化可能性。
+      <description>别过度设计：arXiv:2612.04613v1 Announce Type: cross Abstract: AI codin...，适合判断技术路线和后续产品化可能性。
 
 arXiv:2612.04613v1 Announce Type: cross Abstract: AI coding agents routinely produce correct solutions that include far more code than necessary, adding unrequested tests, documentation, refactoring...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>编码工具</category>
     </item>
     <item>
-      <title>VeriMig: A Verification-Gated LLM Framework for Sybase ASE to SQL Server Migration</title>
+      <title>VeriMig:面向 Sybase ASE 到 SQL Server 迁移的验证门控 LLM 框架</title>
       <link>https://arxiv.org/abs/2612.04670</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04670</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
@@ -248,20 +400,20 @@ arXiv:2612.04613v1 Announce Type: cross Abstract: AI coding agents routinely pro
 
 arXiv:2612.04670v1 Announce Type: cross Abstract: Large language models (LLMs) can translate SAP Adaptive Server Enterprise (ASE) Transact-SQL to Microsoft SQL Server, but a translation that compiles...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
     <item>
-      <title>Human-Agent Forensics and Recovery of an Extreme-Scale Climate Dataset</title>
+      <title>极大规模气候数据集的人机取证与恢复</title>
       <link>https://arxiv.org/abs/2612.04729</link>
       <guid isPermaLink="true">https://arxiv.org/abs/2612.04729</guid>
       <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Human-Agent Forensic...：arXiv:2612.04729v1 Announce Type: cross Abstract: The Oak...，适合关注自动化任务和多 Agent 协作演进。
+      <description>极大规模气候数据集的人机取证与恢复：arXiv:2612.04729v1 Announce Type: cross Abstract: The Oak...，适合关注自动化任务和多 Agent 协作演进。
 
 arXiv:2612.04729v1 Announce Type: cross Abstract: The Oak Ridge Leadership Computing Facility (OLCF) holds the 968 TB archive of the ECMWF IFS Experimental Nature Run at 1 km (XNR1K), of which about...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -275,7 +427,7 @@ arXiv:2612.04729v1 Announce Type: cross Abstract: The Oak Ridge Leadership Compu
 
 arXiv:2612.04786v1 Announce Type: cross Abstract: Hydrological systems routinely monitor both water quantity data (e.g., daily discharge) and water quality data (e.g., nutrient concentrations) at the...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -288,7 +440,7 @@ arXiv:2612.04786v1 Announce Type: cross Abstract: Hydrological systems routinely
 
 arXiv:2612.04803v1 Announce Type: cross Abstract: Software-agent evaluation depends on execution environments that preserve task state, release resources after interruption, and expose interpretable...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -302,7 +454,7 @@ arXiv:2612.04803v1 Announce Type: cross Abstract: Software-agent evaluation depe
 
 arXiv:2612.05004v1 Announce Type: cross Abstract: Missing modalities are common in real-world multimodal learning applications. Models therefore need features that support prediction from individual...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -316,7 +468,7 @@ arXiv:2612.05004v1 Announce Type: cross Abstract: Missing modalities are common 
 
 arXiv:2612.05007v1 Announce Type: cross Abstract: Natural language has an arrow of time at every scale, from the ordering of words to the causal progression of ideas. How large language models (LLMs)...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -329,7 +481,7 @@ arXiv:2612.05007v1 Announce Type: cross Abstract: Natural language has an arrow 
 
 arXiv:2612.05289v1 Announce Type: cross Abstract: How to make multimodal large language models (MLLMs) act like humans in online video interaction remains a daunting challenge, primarily due to their...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -343,7 +495,7 @@ arXiv:2612.05289v1 Announce Type: cross Abstract: How to make multimodal large l
 
 arXiv:2612.05460v1 Announce Type: cross Abstract: Long-context generation must integrate distant evidence while controlling the cost of repeated token prediction. We present LaLanD (Linear Attention...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -357,7 +509,7 @@ arXiv:2612.05460v1 Announce Type: cross Abstract: Long-context generation must i
 
 arXiv:2612.05599v1 Announce Type: cross Abstract: Interactive reasoning over gigapixel whole-slide images (WSIs) requires agents to seek visual evidence across vast regions and make decisions through...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -371,7 +523,7 @@ arXiv:2612.05599v1 Announce Type: cross Abstract: Interactive reasoning over gig
 
 arXiv:2612.05634v1 Announce Type: cross Abstract: Autonomous-driving MLLMs take long videos from multiple high-resolution cameras as visual input. These inputs are encoded into extensive visual-token...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -385,7 +537,7 @@ arXiv:2612.05634v1 Announce Type: cross Abstract: Autonomous-driving MLLMs take 
 
 arXiv:2612.05832v1 Announce Type: cross Abstract: Reinforcement Learning (RL) has emerged as a promising paradigm for addressing complex decision-making challenges in software engineering (SE). As RL...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -398,7 +550,7 @@ arXiv:2612.05832v1 Announce Type: cross Abstract: Reinforcement Learning (RL) ha
 
 arXiv:2612.05904v1 Announce Type: cross Abstract: Analysts delegate data work to coding agents and ask for changes by pointing at an output, such as a chart bar or a report number. Yet current tools...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>编码工具</category>
@@ -412,7 +564,7 @@ arXiv:2612.05904v1 Announce Type: cross Abstract: Analysts delegate data work to
 
 arXiv:2612.05963v1 Announce Type: cross Abstract: Language models now write out their reasoning, and people act on it. Yet a right answer can rest on a step that is false, or on one that is true and...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -425,7 +577,7 @@ arXiv:2612.05963v1 Announce Type: cross Abstract: Language models now write out 
 
 arXiv:2612.06026v1 Announce Type: cross Abstract: Controlling the learning dynamics of recurrent neural networks requires knowing which dynamical regimes to target and how to preserve them while the...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -438,7 +590,7 @@ arXiv:2612.06026v1 Announce Type: cross Abstract: Controlling the learning dynam
 
 arXiv:2612.06223v1 Announce Type: cross Abstract: The Joint-Embedding Predictive Architecture (JEPA) is a new paradigm of machine learning that learns and predicts in representation space rather than...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -451,7 +603,7 @@ arXiv:2612.06223v1 Announce Type: cross Abstract: The Joint-Embedding Predictive
 
 arXiv:2612.06322v1 Announce Type: cross Abstract: AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -465,7 +617,7 @@ arXiv:2612.06322v1 Announce Type: cross Abstract: AI agents enable a new paradig
 
 arXiv:2503.21435v4 Announce Type: replace Abstract: Recent advances in Vision-Language Models (VLMs) have shown promising capabilities in interpreting visualized graph data, offering a perspective on...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
       <category>多模态</category>
@@ -479,7 +631,7 @@ arXiv:2503.21435v4 Announce Type: replace Abstract: Recent advances in Vision-La
 
 arXiv:2602.08009v3 Announce Type: replace Abstract: Multi-agent architectures built on large language models (LLMs) have demonstrated the potential to realize swarm intelligence through well-crafted...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -493,7 +645,7 @@ arXiv:2602.08009v3 Announce Type: replace Abstract: Multi-agent architectures bu
 
 arXiv:2604.11304v2 Announce Type: replace Abstract: Existing AI benchmarks lack the fidelity to assess economically meaningful progress on professional workflows. To evaluate frontier AI agents in a...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
@@ -506,7 +658,7 @@ arXiv:2604.11304v2 Announce Type: replace Abstract: Existing AI benchmarks lack 
 
 arXiv:2606.08976v2 Announce Type: replace Abstract: Agentic frameworks are advancing rapidly, driving growing interest in agents for automated hardware design. Implementing hardware in RTL (i.e., RTL...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -520,7 +672,7 @@ arXiv:2606.08976v2 Announce Type: replace Abstract: Agentic frameworks are advan
 
 arXiv:2606.13598v2 Announce Type: replace Abstract: Multi-Agent Systems (MAS) built on Large Language Models (LLMs) require effective orchestration to coordinate specialized agents, yet training such...
 
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>智能体</category>
       <category>论文研究</category>
@@ -534,155 +686,7 @@ arXiv:2606.13598v2 Announce Type: replace Abstract: Multi-Agent Systems (MAS) bu
 
 arXiv:2608.15335v3 Announce Type: replace Abstract: We consider for an arbitrary fixed $\rho$ and for each positive integer $n$ a multilayer feedforward artificial neural network with $\rho$ layers,...
 
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence</title>
-      <link>https://arxiv.org/abs/2608.18613</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2608.18613</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>CortexCTI：arXiv:2608.18613v3 Announce Type: replace Abstract: Cyber...，适合关注自动化任务和多 Agent 协作演进。
-
-arXiv:2608.18613v3 Announce Type: replace Abstract: Cyber threat intelligence (CTI) serves as important knowledge repositories in support of threat investigations, while existing research focuses on...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>智能体</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Veterans&apos; Mental Health Crisis Severity Annotation: Do LLMs Agree More Than Human Experts?</title>
-      <link>https://arxiv.org/abs/2611.10048</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.10048</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Veterans&apos; Mental Hea...：arXiv:2611.10048v3 Announce Type: replace Abstract: Large...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2611.10048v3 Announce Type: replace Abstract: Large language models (LLMs) offer a scalable approach for annotating mental health and crisis-related social media content, but their reliability...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>When Are Nearby Experts Composable? Cross-Task Model Merging in Neural Thickets</title>
-      <link>https://arxiv.org/abs/2611.11177</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2611.11177</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>When Are Nearby Expe...：arXiv:2611.11177v2 Announce Type: replace Abstract: Random...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2611.11177v2 Announce Type: replace Abstract: Random perturbations around a shared checkpoint can produce experts for distinct tasks, but shared origin does not ensure that their gains survive...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Mental Modelling of Reinforcement Learning Agents by Language Models</title>
-      <link>https://arxiv.org/abs/2406.18505</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2406.18505</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Mental Modelling of...：arXiv:2406.18505v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2406.18505v2 Announce Type: replace-cross Abstract: Can emergent language models faithfully model the intelligence of decision-making agents? Though modern language models exhibit already some...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Reformulating Neural Operators in $d+1$ Dimensions for Embedding Evolution</title>
-      <link>https://arxiv.org/abs/2505.11766</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2505.11766</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Reformulating Neural...：arXiv:2505.11766v5 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2505.11766v5 Announce Type: replace-cross Abstract: Neural Operators (NOs) are powerful architectures for learning mappings between function spaces. While most advances focus on refining kernel...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Understanding Multi-View Transformers</title>
-      <link>https://arxiv.org/abs/2510.24907</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2510.24907</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Understanding Multi-...：arXiv:2510.24907v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2510.24907v2 Announce Type: replace-cross Abstract: Multi-view transformers solve 3D vision tasks in a single feed-forward pass, yet their internal mechanisms remain poorly understood. We view...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-      <category>多模态</category>
-    </item>
-    <item>
-      <title>DistortBench: Benchmarking Vision Language Models on Image Distortion Identification</title>
-      <link>https://arxiv.org/abs/2604.19966</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2604.19966</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>DistortBench：arXiv:2604.19966v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2604.19966v2 Announce Type: replace-cross Abstract: Vision-language models (VLMs) are increasingly used in settings where sensitivity to low-level image degradations matters, including content...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-      <category>多模态</category>
-    </item>
-    <item>
-      <title>LCC-LLM: Leveraging Code-Centric Large Language Models for Malware Attribution</title>
-      <link>https://arxiv.org/abs/2605.05807</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2605.05807</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>LCC-LLM：arXiv:2605.05807v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2605.05807v2 Announce Type: replace-cross Abstract: LLMs are increasingly explored for malware analysis; however, current LLM-based malware attribution remains limited by unsupported indicators...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>Persistent AI Agents in Academic Research: A Single-Investigator Implementation Case Study</title>
-      <link>https://arxiv.org/abs/2605.26870</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2605.26870</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>Persistent AI Agents...：arXiv:2605.26870v2 Announce Type: replace-cross Abstract:...，适合关注自动化任务和多 Agent 协作演进。
-
-arXiv:2605.26870v2 Announce Type: replace-cross Abstract: Objective. To describe how a persistent AI agent was used in one physician-scientist&apos;s academic work, what it helped produce, and what could...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>智能体</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>CardioLens: Revealing the Clinical Reality Gap of MLLMs via Multi-Sequence Cardiac MRI Evaluations</title>
-      <link>https://arxiv.org/abs/2606.00123</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2606.00123</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>CardioLens：arXiv:2606.00123v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2606.00123v2 Announce Type: replace-cross Abstract: Multimodal Large Language Models (MLLMs) have shown strong performance on medical public benchmarks, but existing evaluations remain limited...
-
-信号等级 B · 评分 66.5</description>
-      <category>Official AI Updates</category>
-      <category>论文研究</category>
-      <category>多模态</category>
-    </item>
-    <item>
-      <title>PromptPET: Prompt Obfuscation Against Profiling by AI Agents</title>
-      <link>https://arxiv.org/abs/2607.02932</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2607.02932</guid>
-      <pubDate>Fri, 04 Dec 2026 05:00:00 +0000</pubDate>
-      <description>PromptPET：arXiv:2607.02932v2 Announce Type: replace-cross Abstract:...，适合判断技术路线和后续产品化可能性。
-
-arXiv:2607.02932v2 Announce Type: replace-cross Abstract: Privacy is an important challenge when users interact with AI agents, since users share sensitive information, explicitly or implicitly, and...
-
-信号等级 B · 评分 66.5</description>
+信号等级 B · 评分 62.5</description>
       <category>Official AI Updates</category>
       <category>论文研究</category>
     </item>
