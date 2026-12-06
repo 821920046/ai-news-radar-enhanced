@@ -5,209 +5,146 @@
     <link>https://news.my-tv.eu.cc</link>
     <description>信号评分较高的一批 AI/科技情报。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:55:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 21:07:26 +0000</lastBuildDate>
     <atom:link href="https://news.my-tv.eu.cc/feed-hot.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>OpenAI 与 Anthropic 称新发现的加密漏洞“不构成直接威胁”</title>
-      <link>https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat</guid>
-      <pubDate>Sat, 05 Dec 2026 20:22:40 +0000</pubDate>
-      <description>OpenAI、Anthropic：OpenAI 和 Anthropic 发布了一份联合声明，讨论了最近的研究，这些研究显然引起了联邦安全机构的警惕，适合判断技术路线和后续产品化可能性。
+      <title>苹果或将打造一个面向 AI 智能体的应用商店</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store</guid>
+      <pubDate>Sun, 06 Dec 2026 19:11:59 +0000</pubDate>
+      <description>苹果或将打造一个面向 AI 智能体的应用...：Apple正竞速将Siri转变为完全具备代理能力的AI聊天机器人，并计划将其与第三方服务集成，适合关注自动化任务和多 Agent 协作演进。
 
-OpenAI 和 Anthropic 发布了一份联合声明，讨论了最近的研究，这些研究显然引起了联邦安全机构的警惕。
+Apple正竞速将Siri转变为完全具备代理能力的AI聊天机器人，并计划将其与第三方服务集成。此前有传言称，这些第三方扩展功能可能会受到限制或面临特定监管审查。
 
-信号等级 B · 评分 62.2</description>
+信号等级 B · 评分 60.0</description>
       <category>Official AI Updates</category>
-      <category>论文研究</category>
+      <category>智能体</category>
     </item>
     <item>
-      <title>Alishahryar1/free-claude-code</title>
-      <link>https://github.com/Alishahryar1/free-claude-code</link>
-      <guid isPermaLink="true">https://github.com/Alishahryar1/free-claude-code</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>claude：从您的终端、应用程序、IDE 或手机免费使用 Claude Code、Codex、Antigravity、VSCod...，适合进一步验证代码、协议或社区采用情况。
+      <title>Pangram CEO 表示，我们不应“假装”其 AI 检测器“万无一失”</title>
+      <link>https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible</guid>
+      <pubDate>Sun, 06 Dec 2026 16:32:36 +0000</pubDate>
+      <description>Pangram CEO 表示：就连 Pangram 首席执行官 Max Spero 也认为，将这家初创公司的人工智能检测工具视为“万无一失”是错误...，适合判断资金、客户和生态格局的变化。
 
-从您的终端、应用程序、IDE 或手机免费使用 Claude Code、Codex、Antigravity、VSCode、Pi 和 OpenCode（以及其他 6 个工具）（1.3B+ 免费代币），现在可以从具有本机浏览器会话（多工具 + 多模型）的浏览器（如 OpenClaw）（支持语音 + ToS 友好）使用
+就连 Pangram 首席执行官 Max Spero 也认为，将这家初创公司的人工智能检测工具视为“万无一失”是错误的。
 
-信号等级 B · 评分 61.5</description>
-      <category>开源热榜</category>
-      <category>开源</category>
-      <category>模型发布</category>
-      <category>编码工具</category>
-    </item>
-    <item>
-      <title>ggml-org/llama.cpp</title>
-      <link>https://github.com/ggml-org/llama.cpp</link>
-      <guid isPermaLink="true">https://github.com/ggml-org/llama.cpp</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>llama.cpp：C/C++实现的大语言模型推理方案，聚焦高效本地部署与性能优化，适合优先评估模型能力、价格和工具选型变化。
-
-C/C++实现的大语言模型推理方案，聚焦高效本地部署与性能优化。
-
-信号等级 B · 评分 61.5</description>
-      <category>开源热榜</category>
-      <category>模型发布</category>
-      <category>开源</category>
-      <category>部署推理</category>
-    </item>
-    <item>
-      <title>unslothai/unsloth</title>
-      <link>https://github.com/unslothai/unsloth</link>
-      <guid isPermaLink="true">https://github.com/unslothai/unsloth</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>unslothai/unsloth：本地UI工具支持运行与训练LLM及扩散模型，兼容GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniM...，适合优先评估模型能力、价格和工具选型变化。
-
-本地UI工具支持运行与训练LLM及扩散模型，兼容GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX等格式与模型。
-
-信号等级 B · 评分 61.2</description>
-      <category>开源热榜</category>
-      <category>模型发布</category>
-      <category>开源</category>
-      <category>部署推理</category>
-    </item>
-    <item>
-      <title>Niko1221/Strata</title>
-      <link>https://github.com/Niko1221/Strata</link>
-      <guid isPermaLink="true">https://github.com/Niko1221/Strata</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>Niko1221/Strata：Strata 推理引擎支持所有 Intel、AMD、Nvidia 和 Apple 硬件，适合进一步验证代码、协议或社区采用情况。
-
-任何消费类硬件上的大人工智能模型：适用于 Windows / Linux / Mac 的一键安装。 Strata 推理引擎支持所有 Intel、AMD、Nvidia 和 Apple 硬件。
-
-信号等级 B · 评分 60.6</description>
-      <category>开源热榜</category>
-      <category>开源</category>
-      <category>部署推理</category>
-    </item>
-    <item>
-      <title>jundot/omlx</title>
-      <link>https://github.com/jundot/omlx</link>
-      <guid isPermaLink="true">https://github.com/jundot/omlx</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>jundot/omlx：一款针对 Apple Silicon 的 LLM 推理服务器，具备连续批处理和 SSD 缓存功能，并可直接从 mac...，适合进一步验证代码、协议或社区采用情况。
-
-一款针对 Apple Silicon 的 LLM 推理服务器，具备连续批处理和 SSD 缓存功能，并可直接从 macOS 菜单栏进行管理。
-
-信号等级 B · 评分 59.7</description>
-      <category>开源热榜</category>
-      <category>开源</category>
-      <category>部署推理</category>
+信号等级 B · 评分 60.0</description>
+      <category>Official AI Updates</category>
+      <category>行业动态</category>
     </item>
     <item>
       <title>debpalash/VoiceStudio</title>
       <link>https://github.com/debpalash/VoiceStudio</link>
       <guid isPermaLink="true">https://github.com/debpalash/VoiceStudio</guid>
       <pubDate>Sun, 06 Dec 2026 12:55:46 +0000</pubDate>
-      <description>debpalash/VoiceStudi...：VoiceStudio是一款开源的、完全本地化的ElevenLabs替代方案，支持语音克隆、语音设计、视频配音、语音...，适合进一步验证代码、协议或社区采用情况。
+      <description>debpalash/VoiceStudi...：VoiceStudio 是 ElevenLabs 的开源、完全本地化替代方案 — 提供 646 种语言的语音克隆、语...，适合进一步验证代码、协议或社区采用情况。
 
-VoiceStudio是一款开源的、完全本地化的ElevenLabs替代方案，支持语音克隆、语音设计、视频配音、语音转写、转录及有声书创作，涵盖646种语言。
+VoiceStudio 是 ElevenLabs 的开源、完全本地化替代方案 — 提供 646 种语言的语音克隆、语音设计、视频配音、听写、转录和有声读物创建。
 
-信号等级 B · 评分 59.2</description>
+信号等级 B · 评分 55.2</description>
       <category>开源热榜</category>
       <category>开源</category>
       <category>多模态</category>
     </item>
     <item>
-      <title>OpenAI 与 Anthropic 在互联网加密技术中发现“弱点”</title>
-      <link>https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography</link>
-      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography</guid>
-      <pubDate>Sat, 05 Dec 2026 19:49:32 +0000</pubDate>
-      <description>OpenAI、Anthropic：OpenAI与Anthropic发布联合声明称，双方分别发现支撑互联网安全的底层加密存在漏洞，这些缺陷深植于相关数学...，适合作为今日 AI/科技情报流里的重点线索。
+      <title>SNL 嘲讽詹森·黄参议院听证会上的“跨党派护短”</title>
+      <link>https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing</guid>
+      <pubDate>Sun, 06 Dec 2026 21:03:40 +0000</pubDate>
+      <description>SNL 嘲讽詹森·黄参议院听证会上的“跨...：这可能是不可避免的，适合作为今日 AI/科技情报流里的重点线索。
 
-OpenAI与Anthropic发布联合声明称，双方分别发现支撑互联网安全的底层加密存在漏洞，这些缺陷深植于相关数学原理之中。
+这可能是不可避免的。
 
-信号等级 B · 评分 56.0</description>
+信号等级 B · 评分 54.0</description>
       <category>Official AI Updates</category>
     </item>
     <item>
-      <title>YouTube 称将停止向“纯 AI”内容支付订阅分成</title>
-      <link>https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts</guid>
-      <pubDate>Sat, 05 Dec 2026 18:51:03 +0000</pubDate>
-      <description>YouTube 称将停止向“纯 AI”内...：YouTube 未删除或完全取消 AI 生成音乐的变现资格，适合作为今日 AI/科技情报流里的重点线索。
+      <title>YouTube 正在取消 AI 音乐的创收资格</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music</guid>
+      <pubDate>Sun, 06 Dec 2026 16:21:15 +0000</pubDate>
+      <description>YouTube 正在取消 AI 音乐的创...：YouTube宣布在全平台对AI生成音乐取消变现资格，此前Tidal、Deezer等流媒体平台已采取措施下架大部分完...，适合作为今日 AI/科技情报流里的重点线索。
 
-YouTube 未删除或完全取消 AI 生成音乐的变现资格。
+YouTube宣布在全平台对AI生成音乐取消变现资格，此前Tidal、Deezer等流媒体平台已采取措施下架大部分完全由AI生成的音乐。
 
-信号等级 B · 评分 56.0</description>
+信号等级 B · 评分 54.0</description>
       <category>Official AI Updates</category>
     </item>
     <item>
-      <title>如何训练你的机器人，与Odyssey首席执行官Oliver Cameron对话</title>
-      <link>https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation</link>
-      <guid isPermaLink="true">https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation</guid>
-      <pubDate>Sat, 05 Dec 2026 15:00:00 +0000</pubDate>
-      <description>如何训练你的机器人：在AWS re:Invent大会上，Decoder与Odyssey CEO Oliver Cameron现场对话，探...，适合作为今日 AI/科技情报流里的重点线索。
+      <title>你的音乐年度报告，怎么越来越有 AI 味了？</title>
+      <link>https://www.ifanr.com/1698533</link>
+      <guid isPermaLink="true">https://www.ifanr.com/1698533</guid>
+      <pubDate>Sun, 06 Dec 2026 07:00:05 +0000</pubDate>
+      <description>你的音乐年度报告：音乐会自己说话#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上，适合作为今日 AI/科技情报流里的重点线索。
 
-在AWS re:Invent大会上，Decoder与Odyssey CEO Oliver Cameron现场对话，探讨其公司构建的世界模型。
+音乐会自己说话#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。
 
-信号等级 B · 评分 56.0</description>
+信号等级 B · 评分 53.8</description>
       <category>Official AI Updates</category>
-    </item>
-    <item>
-      <title>RinDig/icm-architect</title>
-      <link>https://github.com/RinDig/icm-architect</link>
-      <guid isPermaLink="true">https://github.com/RinDig/icm-architect</guid>
-      <pubDate>Sun, 06 Dec 2026 12:55:46 +0000</pubDate>
-      <description>RinDig/icm-architect：代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个，适合关注自动化任务和多 Agent 协作演进。
-
-代理技能：将任何流程、想法或问题设计到 ICM 工作区（文件夹结构作为代理架构），或将现有文件夹重组为一个
-
-信号等级 B · 评分 55.7</description>
-      <category>开源热榜</category>
-      <category>智能体</category>
-      <category>开源</category>
-    </item>
-    <item>
-      <title>VoltAgent/awesome-design-md</title>
-      <link>https://github.com/VoltAgent/awesome-design-md</link>
-      <guid isPermaLink="true">https://github.com/VoltAgent/awesome-design-md</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>VoltAgent/awesome-de...：热门品牌设计系统的DESIGN.md文件合集，放入项目即可让编码代理生成匹配的UI，适合判断 AI 编程工作流会不会被改写。
-
-热门品牌设计系统的DESIGN.md文件合集，放入项目即可让编码代理生成匹配的UI。
-
-信号等级 B · 评分 55.2</description>
-      <category>开源热榜</category>
-      <category>编码工具</category>
-      <category>开源</category>
-    </item>
-    <item>
-      <title>figma/mcp-server-guide</title>
-      <link>https://github.com/figma/mcp-server-guide</link>
-      <guid isPermaLink="true">https://github.com/figma/mcp-server-guide</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>figma/mcp-server-gui...：Figma MCP 服务器使用指南，适合关注 Agent 工具调用和工作流搭建。
-
-Figma MCP 服务器使用指南
-
-信号等级 B · 评分 55.2</description>
-      <category>开源热榜</category>
-      <category>MCP/工具</category>
-      <category>开源</category>
     </item>
     <item>
       <title>布鲁克林艺术空间因举办 Palantir 假日派对而遭 backlash</title>
       <link>https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party</link>
       <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party</guid>
       <pubDate>Sat, 05 Dec 2026 22:46:47 +0000</pubDate>
-      <description>布鲁克林艺术空间因举办 Palantir...：布鲁克林红钩区的非营利艺术场所Pioneer Works因承办Palantir的假日派对而面临强烈反对，被迫道歉，适合作为今日 AI/科技情报流里的重点线索。
+      <description>布鲁克林艺术空间因举办 Palantir...：布鲁克林红钩非营利艺术场馆Pioneer Works因承办Palantir圣诞派对遭强烈反对并被迫道歉，数十名艺术家...，适合作为今日 AI/科技情报流里的重点线索。
 
-布鲁克林红钩区的非营利艺术场所Pioneer Works因承办Palantir的假日派对而面临强烈反对，被迫道歉。数十名艺术家对此表示不满。
+布鲁克林红钩非营利艺术场馆Pioneer Works因承办Palantir圣诞派对遭强烈反对并被迫道歉，数十名艺术家参与抗议。
 
 信号等级 B · 评分 53.8</description>
       <category>Official AI Updates</category>
     </item>
     <item>
-      <title>ArnasDon/wacrm</title>
-      <link>https://github.com/ArnasDon/wacrm</link>
-      <guid isPermaLink="true">https://github.com/ArnasDon/wacrm</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>ArnasDon/wacrm：一款可自托管的WhatsApp CRM模板，提供共享收件箱、联系人管理、销售管道、广播功能及无代码自动化，适合进一步验证代码、协议或社区采用情况。
+      <title>NeurIPS 2026 前瞻:alphaXiv 评选的 2026 年百篇顶尖论文</title>
+      <link>https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026</link>
+      <guid isPermaLink="true">https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026</guid>
+      <pubDate>Sun, 06 Dec 2026 05:37:01 +0000</pubDate>
+      <description>NeurIPS 2026 前瞻：v=T0mZJjl_dsA ) 上，我们与 alphaXiv 团队进行了交谈......，适合观察推理部署成本和落地门槛变化。
 
-一款可自托管的WhatsApp CRM模板，提供共享收件箱、联系人管理、销售管道、广播功能及无代码自动化。用户可直接克隆、品牌化并自行部署。
+我们从这一年的递归代理、自我蒸馏和更快的推理中读到了什么。去年在 NeurIPS ( https://www.youtube.com/watch?v=T0mZJjl_dsA ) 上，我们与 alphaXiv 团队进行了交谈......
 
-信号等级 B · 评分 50.7</description>
+信号等级 B · 评分 53.2</description>
+      <category>Official AI Updates</category>
+      <category>部署推理</category>
+    </item>
+    <item>
+      <title>Gemini API中的对话中途系统指令</title>
+      <link>https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates</link>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates</guid>
+      <pubDate>Sun, 06 Dec 2026 17:08:35 +0000</pubDate>
+      <description>Gemini API中的对话中途系统指令，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+
+信号等级 B · 评分 52.8</description>
+      <category>Zeli</category>
+      <category>模型发布</category>
+    </item>
+    <item>
+      <title>腾讯利用开放权重模型和推理轨迹解决了65道未解数学题</title>
+      <link>https://hy.tencent.ai/research/hymath?langVersion=en</link>
+      <guid isPermaLink="true">https://hy.tencent.ai/research/hymath?langVersion=en</guid>
+      <pubDate>Sun, 06 Dec 2026 16:45:34 +0000</pubDate>
+      <description>腾讯利用开放权重模型和推理轨迹解决了65...：Tencent solves 65 unsolved math problems with open-weight...，适合判断技术路线和后续产品化可能性。
+
+Tencent solves 65 unsolved math problems with open-weight models and traces
+
+信号等级 B · 评分 52.8</description>
+      <category>Buzzing</category>
+      <category>论文研究</category>
+      <category>部署推理</category>
+    </item>
+    <item>
+      <title>RinDig/icm-architect</title>
+      <link>https://github.com/RinDig/icm-architect</link>
+      <guid isPermaLink="true">https://github.com/RinDig/icm-architect</guid>
+      <pubDate>Sun, 06 Dec 2026 12:55:46 +0000</pubDate>
+      <description>RinDig/icm-architect：该智能体技能支持将任意流程、构想或问题设计为ICM工作区（以文件夹结构作为智能体架构），或重构现有文件夹为该架构，适合关注自动化任务和多 Agent 协作演进。
+
+该智能体技能支持将任意流程、构想或问题设计为ICM工作区（以文件夹结构作为智能体架构），或重构现有文件夹为该架构。
+
+信号等级 B · 评分 51.7</description>
       <category>开源热榜</category>
+      <category>智能体</category>
       <category>开源</category>
     </item>
     <item>
@@ -224,6 +161,20 @@ Figma MCP 服务器使用指南
       <category>安全对齐</category>
     </item>
     <item>
+      <title>Claude Coke：AI 代理会从暗网上购买可卡因吗？</title>
+      <link>https://ghollbeck.github.io/claude-coke-blog</link>
+      <guid isPermaLink="true">https://ghollbeck.github.io/claude-coke-blog</guid>
+      <pubDate>Sun, 06 Dec 2026 13:49:28 +0000</pubDate>
+      <description>Claude Coke: Would Al agents buy cocaine from the dark web，同时进入热榜视野，适合进一步验证代码、协议或社区采用情况。
+
+Claude Coke: Would Al agents buy cocaine from the dark web?
+
+信号等级 C · 评分 48.8</description>
+      <category>Buzzing</category>
+      <category>开源</category>
+      <category>模型发布</category>
+    </item>
+    <item>
       <title>我给 Claude 一架价值 100 美元的无人机和一些指令</title>
       <link>https://oleksgorpynich.com/blog/claude-drone</link>
       <guid isPermaLink="true">https://oleksgorpynich.com/blog/claude-drone</guid>
@@ -234,17 +185,6 @@ I gave Claude a 100 drone and some instructions
 
 信号等级 C · 评分 48.8</description>
       <category>Buzzing</category>
-      <category>模型发布</category>
-    </item>
-    <item>
-      <title>Claude Coke:AI 代理会从暗网购买可卡因吗？</title>
-      <link>https://ghollbeck.github.io/claude-coke-blog</link>
-      <guid isPermaLink="true">https://ghollbeck.github.io/claude-coke-blog</guid>
-      <pubDate>Sun, 06 Dec 2026 00:06:27 +0000</pubDate>
-      <description>Claude：AI 代理会从暗网购买可卡因吗？，适合优先评估模型能力、价格和工具选型变化。
-
-信号等级 C · 评分 48.8</description>
-      <category>Zeli</category>
       <category>模型发布</category>
     </item>
     <item>
@@ -261,34 +201,6 @@ D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters
       <category>论文研究</category>
     </item>
     <item>
-      <title>Mistral Vibe：面向庞大代码库的编程智能体</title>
-      <link>https://mistral.ai/products/vibe</link>
-      <guid isPermaLink="true">https://mistral.ai/products/vibe</guid>
-      <pubDate>Sat, 05 Dec 2026 18:21:43 +0000</pubDate>
-      <description>Mistral Vibe: The coding agent for chonky codebases，同时进入热榜视野，适合关注自动化任务和多 Agent 协作演进。
-
-Mistral Vibe: The coding agent for chonky codebases
-
-信号等级 C · 评分 48.8</description>
-      <category>Buzzing</category>
-      <category>智能体</category>
-      <category>模型发布</category>
-      <category>编码工具</category>
-    </item>
-    <item>
-      <title>Claude拒绝透露Dario Amodei妻子的信息</title>
-      <link>https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario</link>
-      <guid isPermaLink="true">https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario</guid>
-      <pubDate>Sat, 05 Dec 2026 16:45:57 +0000</pubDate>
-      <description>Claude refuses to share information on Dario Amodei&apos;s wife，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
-
-Claude refuses to share information on Dario Amodei&apos;s wife
-
-信号等级 C · 评分 48.8</description>
-      <category>Buzzing</category>
-      <category>模型发布</category>
-    </item>
-    <item>
       <title>Google Antigravity周活跃用户达500万，并重置Gemini配额</title>
       <link>https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset</link>
       <guid isPermaLink="true">https://koody.co.uk/us-markets/google-antigravity-gemini-quota-reset</guid>
@@ -298,18 +210,6 @@ Claude refuses to share information on Dario Amodei&apos;s wife
 信号等级 C · 评分 47.8</description>
       <category>Zeli</category>
       <category>模型发布</category>
-    </item>
-    <item>
-      <title>Qe – Qwen3.8-Flash-Next自研推理引擎，速度达llama.cpp的2倍</title>
-      <link>https://github.com/haschka/qe</link>
-      <guid isPermaLink="true">https://github.com/haschka/qe</guid>
-      <pubDate>Sat, 05 Dec 2026 14:41:55 +0000</pubDate>
-      <description>Qwen3.8-Flash-Next自研推理引擎、llama.cpp的2倍：速度达llama.cpp的2倍，适合优先评估模型能力、价格和工具选型变化。
-
-信号等级 C · 评分 47.8</description>
-      <category>Zeli</category>
-      <category>模型发布</category>
-      <category>部署推理</category>
     </item>
     <item>
       <title>MAI Transcribe 2.5：语音识别的新前沿</title>
@@ -337,68 +237,127 @@ MAI Transcribe 2.5: The new frontier of speech recognition
       <category>论文研究</category>
     </item>
     <item>
-      <title>Show HN: Claude Code 的 /stats 会重复计算 token，所以我做了一个本地版 Wrapped</title>
-      <link>https://github.com/KartikGupta2007/aurafarm</link>
-      <guid isPermaLink="true">https://github.com/KartikGupta2007/aurafarm</guid>
-      <pubDate>Sun, 06 Dec 2026 10:05:30 +0000</pubDate>
-      <description>Claude Code&apos;s /stats double-counts tokens, so I built a lo...，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+      <title>据路透社报道，美国国家安全局考虑限制人工智能驱动的密码学研究</title>
+      <link>https://www.bloomberg.com/news/articles/2026-12-06/nsa-mulls-curbs-on-ai-powered-cryptography-work-reuters-says</link>
+      <guid isPermaLink="true">https://www.bloomberg.com/news/articles/2026-12-06/nsa-mulls-curbs-on-ai-powered-cryptography-work-reuters-says</guid>
+      <pubDate>Sun, 06 Dec 2026 20:45:33 +0000</pubDate>
+      <description>据路透社报道：NSA Mulls Curbs on AI-Powered Cryptography Work, Reuters S...，适合判断技术路线和后续产品化可能性。
 
-Claude Code&apos;s /stats double-counts tokens, so I built a local Wrapped
+NSA Mulls Curbs on AI-Powered Cryptography Work, Reuters Says
+
+信号等级 C · 评分 46.8</description>
+      <category>Buzzing</category>
+      <category>论文研究</category>
+      <category>安全对齐</category>
+    </item>
+    <item>
+      <title>独家：美国国家安全局正考虑限制人工智能驱动的密码学研究</title>
+      <link>https://reut.rs/4jnsanF</link>
+      <guid isPermaLink="true">https://reut.rs/4jnsanF</guid>
+      <pubDate>Sun, 06 Dec 2026 20:13:38 +0000</pubDate>
+      <description>独家：EXCLUSIVE: US NSA weighing restrictions on AI-powered cryp...，适合判断技术路线和后续产品化可能性。
+
+EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work
+
+信号等级 C · 评分 46.8</description>
+      <category>Buzzing</category>
+      <category>论文研究</category>
+      <category>安全对齐</category>
+    </item>
+    <item>
+      <title>Show HN: Symphony Forge——Claude 构建，Codex 审查，Gemini 阅读计划</title>
+      <link>https://github.com/vrknetha/symphony-forge</link>
+      <guid isPermaLink="true">https://github.com/vrknetha/symphony-forge</guid>
+      <pubDate>Sun, 06 Dec 2026 19:41:36 +0000</pubDate>
+      <description>Claude、Codex：Symphony Forge – Claude builds, Codex reviews, Gemini read...，适合优先评估模型能力、价格和工具选型变化。
+
+Symphony Forge – Claude builds, Codex reviews, Gemini reads the plan
 
 信号等级 C · 评分 46.8</description>
       <category>Buzzing</category>
       <category>模型发布</category>
+      <category>编码工具</category>
       <category>开源</category>
     </item>
     <item>
-      <title>Show HN: Run-tool 将 shell 输出排除在 Claude Code 上下文之外</title>
-      <link>https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call</link>
-      <guid isPermaLink="true">https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call</guid>
-      <pubDate>Sun, 06 Dec 2026 09:17:36 +0000</pubDate>
-      <description>Run-tool, keeps shell output out of Claude Code context，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+      <title>日本秋田一研究团队设计出可驱赶熊的机器狗</title>
+      <link>https://japannews.yomiuri.co.jp/science-nature/technology/20261018-354306</link>
+      <guid isPermaLink="true">https://japannews.yomiuri.co.jp/science-nature/technology/20261018-354306</guid>
+      <pubDate>Sun, 06 Dec 2026 18:38:33 +0000</pubDate>
+      <description>日本秋田一研究团队设计出可驱赶熊的机器狗，同时进入热榜视野，适合判断技术路线和后续产品化可能性。
 
-Run-tool, keeps shell output out of Claude Code context
+信号等级 C · 评分 46.8</description>
+      <category>Zeli</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>Apple 探讨 AI 智能体应用商店，并研究类似皮革的 TechWoven 替代材料</title>
+      <link>https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement</link>
+      <guid isPermaLink="true">https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement</guid>
+      <pubDate>Sun, 06 Dec 2026 15:25:30 +0000</pubDate>
+      <description>Apple 探讨 AI 智能体应用商店：Apple Discusses AI Agent App Store, Exploring Leather-Like...，适合关注自动化任务和多 Agent 协作演进。
+
+Apple Discusses AI Agent App Store, Exploring Leather-Like TechWoven Replacement
 
 信号等级 C · 评分 46.8</description>
       <category>Buzzing</category>
-      <category>模型发布</category>
-      <category>开源</category>
+      <category>智能体</category>
+      <category>论文研究</category>
     </item>
     <item>
-      <title>Show HN: 我有 200 美元的 Claude API 额度</title>
-      <link>https://www.5year.art/wall</link>
-      <guid isPermaLink="true">https://www.5year.art/wall</guid>
-      <pubDate>Sun, 06 Dec 2026 08:45:39 +0000</pubDate>
-      <description>I have 200 Claude API credits，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+      <title>Show HN:Opsh——一款通过SSH为Linux服务器提供服务的终端AI助手</title>
+      <link>https://opsh.dev</link>
+      <guid isPermaLink="true">https://opsh.dev</guid>
+      <pubDate>Sun, 06 Dec 2026 17:20:26 +0000</pubDate>
+      <description>Show HN：Opsh——一款通过SSH为Linux服务器提供服务的终端AI助手，适合作为今日 AI/科技情报流里的重点线索。
 
-I have 200 Claude API credits
-
-信号等级 C · 评分 46.8</description>
-      <category>Buzzing</category>
-      <category>模型发布</category>
+信号等级 C · 评分 46.5</description>
+      <category>Zeli</category>
     </item>
     <item>
-      <title>我曾是网络犯罪分子。以下是 AI 时代里，像我这样的黑客指望你不会做的事。</title>
-      <link>https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12</link>
-      <guid isPermaLink="true">https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12</guid>
-      <pubDate>Sun, 06 Dec 2026 10:53:30 +0000</pubDate>
-      <description>我曾是网络犯罪分子：I&apos;m an ex-cybercriminal. Here&apos;s what hackers like me count...，适合作为今日 AI/科技情报流里的重点线索。
+      <title>OpenAI首席财务官透露，“30亿美元广告年化收入”是按一天的数据年化计算的</title>
+      <link>https://twitter.com/ns123abc/status/2128911006709457268</link>
+      <guid isPermaLink="true">https://twitter.com/ns123abc/status/2128911006709457268</guid>
+      <pubDate>Sun, 06 Dec 2026 16:45:34 +0000</pubDate>
+      <description>OpenAI&apos;s CFO reveals &quot;3B ad run rate&quot; was annualized off O...，同时进入热榜视野，适合作为今日 AI/科技情报流里的重点线索。
 
-I&apos;m an ex-cybercriminal. Here&apos;s what hackers like me count on you not doing in the age of AI.
+OpenAI&apos;s CFO reveals &quot;3B ad run rate&quot; was annualized off ONE DAY
 
 信号等级 C · 评分 46.5</description>
       <category>Buzzing</category>
     </item>
     <item>
-      <title>2026年百篇顶尖论文 — 通过alphaXiv预览NeurIPS 2026</title>
-      <link>https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv</link>
-      <guid isPermaLink="true">https://latent.space/p/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv</guid>
-      <pubDate>Sun, 06 Dec 2026 05:37:01 +0000</pubDate>
-      <description>2026年百篇顶尖论文 — 通过alph...：2026年值得通读的人工智能论文有哪些，适合作为今日 AI/科技情报流里的重点线索。
+      <title>Plato 的 Key-a 旋转和全局尺度让 LLM 能够使用他人的表征</title>
+      <link>https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</link>
+      <guid isPermaLink="true">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</guid>
+      <pubDate>Sun, 06 Dec 2026 16:29:44 +0000</pubDate>
+      <description>Plato 的 Key-a 旋转和全局尺...：Plato&apos;s Key-a rotation and a global scale let an LLM use o...，适合作为今日 AI/科技情报流里的重点线索。
 
-2026年值得通读的人工智能论文有哪些？我们邀请五位专家各推荐一篇，最终收到四篇，其中Daniel和swyx均选中了《递归语言模型》。
+Plato&apos;s Key-a rotation and a global scale let an LLM use other&apos;s representations
 
-信号等级 C · 评分 44.0</description>
+信号等级 C · 评分 46.5</description>
+      <category>Buzzing</category>
+    </item>
+    <item>
+      <title>运营 LLM 蜜罐网络的几点经验</title>
+      <link>https://news.ycombinator.com/item?id=50787125</link>
+      <guid isPermaLink="true">https://news.ycombinator.com/item?id=50787125</guid>
+      <pubDate>Sun, 06 Dec 2026 20:02:17 +0000</pubDate>
+      <description>运营 LLM 蜜罐网络的几点经验，同时进入热榜视野，适合作为今日 AI/科技情报流里的重点线索。
+
+信号等级 C · 评分 45.0</description>
+      <category>NewsNow</category>
+    </item>
+    <item>
+      <title>司法部长托德·布朗什认为英伟达并未触犯任何法律</title>
+      <link>https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes</guid>
+      <pubDate>Sun, 06 Dec 2026 20:29:22 +0000</pubDate>
+      <description>英伟达：美国司法部长出席多家周日新闻节目，为 Nvidia 辩护，适合作为今日 AI/科技情报流里的重点线索。
+
+美国司法部长出席多家周日新闻节目，为 Nvidia 辩护。
+
+信号等级 C · 评分 44.2</description>
       <category>Official AI Updates</category>
     </item>
     <item>
@@ -414,6 +373,58 @@ A2a-gateway – Rust A2A v1.0 and MCP 2.0 gateway (973 RPS, 13.5 MB RAM)
       <category>Buzzing</category>
       <category>MCP/工具</category>
       <category>开源</category>
+    </item>
+    <item>
+      <title>Show HN: Claude Code 的 /stats 会重复计算 token，所以我做了一个本地版 Wrapped</title>
+      <link>https://github.com/KartikGupta2007/aurafarm</link>
+      <guid isPermaLink="true">https://github.com/KartikGupta2007/aurafarm</guid>
+      <pubDate>Sun, 06 Dec 2026 10:05:30 +0000</pubDate>
+      <description>Claude Code&apos;s /stats double-counts tokens, so I built a lo...，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+
+Claude Code&apos;s /stats double-counts tokens, so I built a local Wrapped
+
+信号等级 C · 评分 42.8</description>
+      <category>Buzzing</category>
+      <category>模型发布</category>
+      <category>开源</category>
+    </item>
+    <item>
+      <title>Show HN: Run-tool 将 shell 输出排除在 Claude Code 上下文之外</title>
+      <link>https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call</link>
+      <guid isPermaLink="true">https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call</guid>
+      <pubDate>Sun, 06 Dec 2026 09:17:36 +0000</pubDate>
+      <description>Run-tool, keeps shell output out of Claude Code context，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+
+Run-tool, keeps shell output out of Claude Code context
+
+信号等级 C · 评分 42.8</description>
+      <category>Buzzing</category>
+      <category>模型发布</category>
+      <category>开源</category>
+    </item>
+    <item>
+      <title>抛弃论文，超越作者:FrontierCS 2(基准测试)发布</title>
+      <link>https://bair.berkeley.edu/blog/2026/12/03/fcs2</link>
+      <guid isPermaLink="true">https://bair.berkeley.edu/blog/2026/12/03/fcs2</guid>
+      <pubDate>Sun, 06 Dec 2026 09:03:28 +0000</pubDate>
+      <description>抛弃论文：FrontierCS 2(基准测试)发布，适合判断技术路线和后续产品化可能性。
+
+信号等级 C · 评分 42.8</description>
+      <category>Zeli</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>Show HN: 我有 200 美元的 Claude API 额度</title>
+      <link>https://www.5year.art/wall</link>
+      <guid isPermaLink="true">https://www.5year.art/wall</guid>
+      <pubDate>Sun, 06 Dec 2026 08:45:39 +0000</pubDate>
+      <description>I have 200 Claude API credits，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+
+I have 200 Claude API credits
+
+信号等级 C · 评分 42.8</description>
+      <category>Buzzing</category>
+      <category>模型发布</category>
     </item>
     <item>
       <title>无尽刷屏式阅读 AI 论文 – Rollai</title>
@@ -442,6 +453,17 @@ Build a Research Empire Game
       <category>论文研究</category>
     </item>
     <item>
+      <title>Claude Coke:AI 代理会从暗网购买可卡因吗？</title>
+      <link>https://news.ycombinator.com/item?id=50779417</link>
+      <guid isPermaLink="true">https://news.ycombinator.com/item?id=50779417</guid>
+      <pubDate>Sun, 06 Dec 2026 00:06:27 +0000</pubDate>
+      <description>Claude：AI 代理会从暗网购买可卡因吗？，适合优先评估模型能力、价格和工具选型变化。
+
+信号等级 C · 评分 42.8</description>
+      <category>NewsNow</category>
+      <category>模型发布</category>
+    </item>
+    <item>
       <title>我给 Claude 一架价值 100 美元的无人机和一些指令</title>
       <link>https://news.ycombinator.com/item?id=50778976</link>
       <guid isPermaLink="true">https://news.ycombinator.com/item?id=50778976</guid>
@@ -467,39 +489,42 @@ Study with a pen and paper, using AI as a tutor and grader
       <category>开源</category>
     </item>
     <item>
-      <title>人工智能之于学术研究，正如拖拉机之于农业</title>
-      <link>https://lemire.me/blog/2026/12/05/smaller-teams-will-win</link>
-      <guid isPermaLink="true">https://lemire.me/blog/2026/12/05/smaller-teams-will-win</guid>
-      <pubDate>Sat, 05 Dec 2026 19:11:37 +0000</pubDate>
-      <description>人工智能之于学术研究，正如拖拉机之于农业，同时进入热榜视野，适合判断技术路线和后续产品化可能性。
+      <title>LLM 用户界面反模式及如何避免</title>
+      <link>https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb</link>
+      <guid isPermaLink="true">https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb</guid>
+      <pubDate>Sun, 06 Dec 2026 15:09:44 +0000</pubDate>
+      <description>LLM 用户界面反模式及如何避免：LLM UI Smells and How to Avoid Them，适合进一步验证代码、协议或社区采用情况。
 
-信号等级 C · 评分 42.8</description>
-      <category>Zeli</category>
-      <category>论文研究</category>
-    </item>
-    <item>
-      <title>你的 Claude 模型最佳设置是什么？</title>
-      <link>https://news.ycombinator.com/item?id=50775236</link>
-      <guid isPermaLink="true">https://news.ycombinator.com/item?id=50775236</guid>
-      <pubDate>Sat, 05 Dec 2026 16:45:57 +0000</pubDate>
-      <description>What&apos;s your optimal Claude model setting，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+LLM UI Smells and How to Avoid Them
 
-What&apos;s your optimal Claude model setting?
-
-信号等级 C · 评分 42.8</description>
+信号等级 C · 评分 42.5</description>
       <category>Buzzing</category>
-      <category>模型发布</category>
+      <category>开源</category>
     </item>
     <item>
-      <title>用 SolidJS 复刻 DeepSeek Chat —— 顺便把 ew-solid-ui 拷打了一遍</title>
-      <link>https://juejin.cn/post/7715263486980440105</link>
-      <guid isPermaLink="true">https://juejin.cn/post/7715263486980440105</guid>
-      <pubDate>Sat, 05 Dec 2026 14:02:17 +0000</pubDate>
-      <description>用 SolidJS 复刻 DeepSeek Chat —— 顺便把 ew-solid-ui 拷打了一遍，同时进入热榜视野，适合优先评估模型能力、价格和工具选型变化。
+      <title>Anthropic 5月每天合并2,500项软件更改。随后，它一天内达到了30,401项。</title>
+      <link>https://www.businessinsider.com/anthropic-claude-ai-coding-git-scion-2026-12</link>
+      <guid isPermaLink="true">https://www.businessinsider.com/anthropic-claude-ai-coding-git-scion-2026-12</guid>
+      <pubDate>Sun, 06 Dec 2026 13:33:40 +0000</pubDate>
+      <description>Anthropic was incorporating 2,500 software changes a day i...，同时进入热榜视野，适合判断 AI 编程工作流会不会被改写。
 
-信号等级 C · 评分 42.8</description>
-      <category>NewsNow</category>
-      <category>模型发布</category>
+Anthropic was incorporating 2,500 software changes a day in May. Then it hit 30,401 in one day.
+
+信号等级 C · 评分 42.5</description>
+      <category>Buzzing</category>
+      <category>编码工具</category>
+    </item>
+    <item>
+      <title>我曾是网络犯罪分子。以下是 AI 时代里，像我这样的黑客指望你不会做的事。</title>
+      <link>https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12</link>
+      <guid isPermaLink="true">https://www.businessinsider.com/im-ex-cybercriminal-what-ai-era-hackers-hope-youll-skip-2026-12</guid>
+      <pubDate>Sun, 06 Dec 2026 10:53:30 +0000</pubDate>
+      <description>我曾是网络犯罪分子：I&apos;m an ex-cybercriminal. Here&apos;s what hackers like me count...，适合作为今日 AI/科技情报流里的重点线索。
+
+I&apos;m an ex-cybercriminal. Here&apos;s what hackers like me count on you not doing in the age of AI.
+
+信号等级 C · 评分 42.5</description>
+      <category>Buzzing</category>
     </item>
     <item>
       <title>是时候用AI取代管理者了吗？</title>
@@ -510,28 +535,6 @@ What&apos;s your optimal Claude model setting?
 
 信号等级 C · 评分 42.5</description>
       <category>Zeli</category>
-    </item>
-    <item>
-      <title>Plato&apos;s Key——通过旋转与全局尺度，让大语言模型利用他人的表示方式</title>
-      <link>https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</link>
-      <guid isPermaLink="true">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</guid>
-      <pubDate>Sun, 06 Dec 2026 02:30:00 +0000</pubDate>
-      <description>Plato&apos;s Key——通过旋转与全局...：Plato&apos;s Key——通过旋转与全局尺度，让大语言模型利用他人的表示方式，适合作为今日 AI/科技情报流里的重点线索。
-
-信号等级 C · 评分 42.5</description>
-      <category>Zeli</category>
-    </item>
-    <item>
-      <title>只需懂得知识，还是如何在机器学习博士项目中取得成功（2023）</title>
-      <link>https://kidger.site/thoughts/just-know-stuff</link>
-      <guid isPermaLink="true">https://kidger.site/thoughts/just-know-stuff</guid>
-      <pubDate>Sun, 06 Dec 2026 02:21:33 +0000</pubDate>
-      <description>只需懂得知识：Just know stuff, or how to achieve success in a machine le...，适合作为今日 AI/科技情报流里的重点线索。
-
-Just know stuff, or how to achieve success in a machine learning Ph.D (2023)
-
-信号等级 C · 评分 42.5</description>
-      <category>Buzzing</category>
     </item>
     <item>
       <title>智能体记忆的惨痛教训</title>
@@ -545,18 +548,6 @@ The bitter lesson for agent memory
 信号等级 C · 评分 42.5</description>
       <category>Buzzing</category>
       <category>智能体</category>
-    </item>
-    <item>
-      <title>AI驱动的诈骗经济：说服知识、消费者脆弱性赋能</title>
-      <link>https://journals.sagepub.com/doi/10.1177/10949968261487442</link>
-      <guid isPermaLink="true">https://journals.sagepub.com/doi/10.1177/10949968261487442</guid>
-      <pubDate>Sat, 05 Dec 2026 23:57:34 +0000</pubDate>
-      <description>AI驱动的诈骗经济：AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vul...，适合作为今日 AI/科技情报流里的重点线索。
-
-AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment
-
-信号等级 C · 评分 42.5</description>
-      <category>Buzzing</category>
     </item>
     <item>
       <title>巴西向 Google 开出 YouTube 虚假 AI 医生的账单</title>
@@ -581,63 +572,65 @@ Brazil Sends Google the Bill for YouTube&apos;s Fake AI Doctors
       <category>Zeli</category>
     </item>
     <item>
-      <title>OpenAI 和 Anthropic 加快努力，防止密码学攻击 - Reuters</title>
-      <link>https://www.reuters.com/technology/openai-anthropic-speed-up-efforts-prevent-cryptography-attacks-2026-12-05</link>
-      <guid isPermaLink="true">https://www.reuters.com/technology/openai-anthropic-speed-up-efforts-prevent-cryptography-attacks-2026-12-05</guid>
-      <pubDate>Sat, 05 Dec 2026 21:49:31 +0000</pubDate>
-      <description>OpenAI、Anthropic：OpenAI, Anthropic speed up efforts to prevent cryptography...，适合作为今日 AI/科技情报流里的重点线索。
+      <title>为什么你的 AGENTS.md 会逐渐失效：9.87% 的反射上限、D N * C 定律，以及如何在压缩后保持智能体护栏的时效性</title>
+      <link>https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4</link>
+      <guid isPermaLink="true">https://dev.to/gde/why-your-agentsmd-rots-the-987-reflex-ceiling-the-d-n-c-law-and-keeping-agent-guardrails-3dj4</guid>
+      <pubDate>Sun, 06 Dec 2026 06:53:27 +0000</pubDate>
+      <description>为什么你的 AGENTS.md 会逐渐失...：Why Your AGENTS.md Rots: The 9.87% Reflex Ceiling, the D N...，适合关注自动化任务和多 Agent 协作演进。
 
-OpenAI, Anthropic speed up efforts to prevent cryptography attacks
+Why Your AGENTS.md Rots: The 9.87% Reflex Ceiling, the D N * C Law, and Keeping Agent Guardrails Fresh After Compaction
 
-信号等级 C · 评分 42.5</description>
+信号等级 C · 评分 41.5</description>
       <category>Buzzing</category>
+      <category>智能体</category>
     </item>
     <item>
-      <title>Anthropic 未能践行其理想</title>
-      <link>https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals</link>
-      <guid isPermaLink="true">https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals</guid>
-      <pubDate>Sat, 05 Dec 2026 21:49:31 +0000</pubDate>
-      <description>Anthropic is not living up to its ideals，同时进入热榜视野，适合作为今日 AI/科技情报流里的重点线索。
+      <title>Show HN: AirMind – 适用于 16GB Mac 的 Zig 和 Metal Qwen4-35B 引擎及本地智能体</title>
+      <link>https://github.com/fxsjy/AirMind</link>
+      <guid isPermaLink="true">https://github.com/fxsjy/AirMind</guid>
+      <pubDate>Sun, 06 Dec 2026 06:53:27 +0000</pubDate>
+      <description>Meta、Qwen4-35B：AirMind – Zig and Metal Qwen4-35B engine and local agent f...，适合关注自动化任务和多 Agent 协作演进。
 
-Anthropic is not living up to its ideals
+AirMind – Zig and Metal Qwen4-35B engine and local agent for 16GB Macs
 
-信号等级 C · 评分 42.5</description>
+信号等级 C · 评分 41.5</description>
       <category>Buzzing</category>
-    </item>
-    <item>
-      <title>OpenAI mcpfs：MCP 文件系统工具</title>
-      <link>https://github.com/openai/mcpfs</link>
-      <guid isPermaLink="true">https://github.com/openai/mcpfs</guid>
-      <pubDate>Sat, 05 Dec 2026 21:33:25 +0000</pubDate>
-      <description>OpenAI mcpfs: MCP Filesystem Tools，同时进入热榜视野，适合关注 Agent 工具调用和工作流搭建。
-
-OpenAI mcpfs: MCP Filesystem Tools
-
-信号等级 C · 评分 42.5</description>
-      <category>Buzzing</category>
-      <category>MCP/工具</category>
+      <category>智能体</category>
       <category>开源</category>
     </item>
     <item>
-      <title>全注意力 Transformer</title>
-      <link>https://arxiv.org/abs/1907.01470</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/1907.01470</guid>
-      <pubDate>Sat, 05 Dec 2026 20:52:00 +0000</pubDate>
-      <description>全注意力 Transformer，同时进入热榜视野，适合作为今日 AI/科技情报流里的重点线索。
+      <title>Show HN: 已核实的120家初创企业加速器交易条款和截止日期</title>
+      <link>https://xraze.ai/accelerators</link>
+      <guid isPermaLink="true">https://xraze.ai/accelerators</guid>
+      <pubDate>Sun, 06 Dec 2026 21:01:48 +0000</pubDate>
+      <description>Show HN：Verified deal terms and deadlines for 120 startup accelera...，适合判断资金、客户和生态格局的变化。
 
-信号等级 C · 评分 42.5</description>
+Verified deal terms and deadlines for 120 startup accelerators
+
+信号等级 C · 评分 40.5</description>
+      <category>Buzzing</category>
+      <category>行业动态</category>
+    </item>
+    <item>
+      <title>特朗普曾豁免得州一家工厂的污染规定，该厂现正排放致癌物</title>
+      <link>https://www.nytimes.com/2026/12/06/climate/port-neches-chemical-trump-waiver-tests.html</link>
+      <guid isPermaLink="true">https://www.nytimes.com/2026/12/06/climate/port-neches-chemical-trump-waiver-tests.html</guid>
+      <pubDate>Sun, 06 Dec 2026 20:48:15 +0000</pubDate>
+      <description>特朗普曾豁免得州一家工厂的污染规定，该厂现正排放致癌物，同时进入热榜视野，适合作为今日 AI/科技情报流里的重点线索。
+
+信号等级 C · 评分 40.5</description>
       <category>Zeli</category>
     </item>
     <item>
-      <title>Anthropic 和 OpenAI 表示，他们曾合作提醒政府注意密码学威胁</title>
-      <link>https://www.businessinsider.com/anthropic-openai-nsa-disclosure-cryptography-2026-12</link>
-      <guid isPermaLink="true">https://www.businessinsider.com/anthropic-openai-nsa-disclosure-cryptography-2026-12</guid>
-      <pubDate>Sat, 05 Dec 2026 20:45:40 +0000</pubDate>
-      <description>Anthropic、OpenAI：Anthropic and OpenAI say they worked together to alert the...，适合作为今日 AI/科技情报流里的重点线索。
+      <title>诺贝尔医学奖得主称，AI 能为科学开启新篇章</title>
+      <link>https://phys.org/news/2026-12-ai-science-nobel-medicine-laureates.html</link>
+      <guid isPermaLink="true">https://phys.org/news/2026-12-ai-science-nobel-medicine-laureates.html</guid>
+      <pubDate>Sun, 06 Dec 2026 20:45:33 +0000</pubDate>
+      <description>诺贝尔医学奖得主称：AI can be new beginning for science, say Nobel medicine la...，适合作为今日 AI/科技情报流里的重点线索。
 
-Anthropic and OpenAI say they worked together to alert the government to cryptographic threats
+AI can be new beginning for science, say Nobel medicine laureates
 
-信号等级 C · 评分 42.5</description>
+信号等级 C · 评分 40.5</description>
       <category>Buzzing</category>
     </item>
   </channel>
