@@ -1,23 +1,138 @@
 {
-  "generated_at": "2026-12-06T12:55:46.106391Z",
+  "generated_at": "2026-12-06T21:07:26.794196Z",
   "timezone": "Asia/Shanghai",
   "root_url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview",
   "history_url": "https://waytoagi.feishu.cn/wiki/FjiOwWp2giA7hRk6jjfcPioCnAc",
   "window_days": 7,
-  "latest_date": "2026-12-04",
-  "count_today": 1,
+  "latest_date": "2026-12-06",
+  "count_today": 7,
   "updates_today": [
+    {
+      "date": "2026-12-06",
+      "title": "模型追不上海外，该先攒卡堆算力、等更强的开源模型，还是先把公司改成做模型的样子？闫俊杰这次讲了 M3 为什么失败、M4 怎么做回来。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "本文不是什么新技术，但现在无论是原厂订阅还是中转站或第三方模型推理供应商都容易掺水或遇到源头的降智情况，所以识别模型的具体版本是需求很大的。而本文就是谈下我在这方面的一些实践经验，希望对大家有用。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "写完一篇公众号，还得手动排版，再拆一整套小红书图。作者把开源成稿台搬进了Antigravity：写稿、配图、排版、拆卡片都能在一个窗口里完成；不填 Key 也能用，走本机agy CLI，也可以接自己的 API。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "从 11月18日起，Gemini 4 Neon 已经能在 Google Antigravity 里独立拉起一整支战队：Neon 负责做规划，成本更低的 Hydrogen 工人负责跑腿干活，独立核验员会在你看到成品前先帮你把关验货。看看效果如何！",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "一提到“沙箱（Sandbox）”，大多数人的第一反应是：“不就是弄个独立环境，跑完可以一键还原/删掉重来吗？”这种理解只对了一小半。作者最近在读 DeepSeek Harness 的沙箱源码，顺着它的工程思路，从零学了一遍怎么设计并写出一个 Agent Sandbox。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "MiniMax举办了 2026 MiniMax 伙伴日，创始人 IO 展开了一场题为「Dare to Dream, Build in the Open」的主旨分享。一起看看过去一年他们都经历了什么？",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "AI 帮你操作电脑，尴尬的是它一动手就跟你抢鼠标、抢焦点。这篇文章拆解了 Codex 的 Computer-Use Harness，看看Codex 对电脑控制权的影响怎么才能降到最低。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    }
+  ],
+  "count_7d": 39,
+  "updates_7d": [
+    {
+      "date": "2026-12-06",
+      "title": "模型追不上海外，该先攒卡堆算力、等更强的开源模型，还是先把公司改成做模型的样子？闫俊杰这次讲了 M3 为什么失败、M4 怎么做回来。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "本文不是什么新技术，但现在无论是原厂订阅还是中转站或第三方模型推理供应商都容易掺水或遇到源头的降智情况，所以识别模型的具体版本是需求很大的。而本文就是谈下我在这方面的一些实践经验，希望对大家有用。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "写完一篇公众号，还得手动排版，再拆一整套小红书图。作者把开源成稿台搬进了Antigravity：写稿、配图、排版、拆卡片都能在一个窗口里完成；不填 Key 也能用，走本机agy CLI，也可以接自己的 API。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "从 11月18日起，Gemini 4 Neon 已经能在 Google Antigravity 里独立拉起一整支战队：Neon 负责做规划，成本更低的 Hydrogen 工人负责跑腿干活，独立核验员会在你看到成品前先帮你把关验货。看看效果如何！",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "一提到“沙箱（Sandbox）”，大多数人的第一反应是：“不就是弄个独立环境，跑完可以一键还原/删掉重来吗？”这种理解只对了一小半。作者最近在读 DeepSeek Harness 的沙箱源码，顺着它的工程思路，从零学了一遍怎么设计并写出一个 Agent Sandbox。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "MiniMax举办了 2026 MiniMax 伙伴日，创始人 IO 展开了一场题为「Dare to Dream, Build in the Open」的主旨分享。一起看看过去一年他们都经历了什么？",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "AI 帮你操作电脑，尴尬的是它一动手就跟你抢鼠标、抢焦点。这篇文章拆解了 Codex 的 Computer-Use Harness，看看Codex 对电脑控制权的影响怎么才能降到最低。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "让 AI 操作电脑，自己就只能停下来等？作者用 Gemini 搭配 Cua Driver，让智能体在后台读取应用、填写表单，你仍能在另一个窗口继续打字，不必把鼠标和键盘让出去。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "让 AI 做界面，总逃不开渐变、发光和毛玻璃？作者分享了自己的 UI 动效库 dinggao，以及用 Gemini 反复打磨组件的过程。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "当 AI 能承担越来越多工作，我们靠什么建立自己的价值？大聪明以“奇点之后”为设想，讨论智力成本下降可能如何影响职业、组织与社会分配，并把问题落到个人选择：哪些任务可以交出去，哪些权限和判断必须留在自己手里。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "同样让 AI 剪视频，为什么有的像成片，有的像 PPT？叶小叔结合自己的实践，拆解了三种做法：用 Editroom 操作剪辑时间轴，用 HyperFrames 制作代码动效，以及参考对标视频，为数字人口播编排字幕、画面和声音。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "为什么 Agent 的规则文件总是 .md，写好的提示词又有时像没被读到？这篇从 Markdown 的纯文本特点讲起，用目录树和“当前位置”的比喻，串起全局配置、项目规则、绝对路径、相对路径与隐藏文件，让这些概念有了具体用处。适合刚接触 Claude Code、Codex 和 Skill 的朋友。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "文档写了不少，用户找不到答案，AI 读到的还可能是旧版本。David Boyne 从多年开源实践出发，分享了几种改进办法：按阅读目的组织内容、简化表达，把对应版本的文档随软件一起交付，并让 Agent 根据代码变更提交文档更新。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
     {
       "date": "2026-12-04",
       "title": "想在本地跑 AI，又担心显卡成本太高？阿里开源的 Qwen4-35B-A3B 提供了一个新选择：总参数 350 亿，每次计算仅激活约 30 亿，支持多模态理解和百万 Token 上下文，官方称量化后可在单张显卡上运行。可以试试！",
       "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    }
-  ],
-  "count_7d": 28,
-  "updates_7d": [
+    },
     {
       "date": "2026-12-04",
-      "title": "想在本地跑 AI，又担心显卡成本太高？阿里开源的 Qwen4-35B-A3B 提供了一个新选择：总参数 350 亿，每次计算仅激活约 30 亿，支持多模态理解和百万 Token 上下文，官方称量化后可在单张显卡上运行。可以试试！",
+      "title": "宝玉分享了 Anthropic 工程师 Felix 的写作方法：先让 AI 追问观点、梳理大纲，初稿自己写，再新开对话，让它以陌生读者的视角找出逻辑断点、套话和冗余。适合想提高写作效率、又想保留个人表达的创作者。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "如果你掌握了本文这一套 AI UGC 的视频做法，不管你是用于海外社媒起号，还是用于做网站出海、做 TK、Facebook 的广告素材，都可以做出非常真实的真人实拍效果，甚至以假乱真。整个过程作者全程使用了 Claude + Muse 去实现视频的生成和剪辑成片，完全不需要动手。",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "多个 Agent 一起干活，怎样避免互相改乱代码、交出未经验证的结果？这份 Gemini 4 Neon 实战手册把规划、执行和独立核验分开，或许可以帮到大家！",
+      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "AI 视频画面越来越精致，角色却容易忘记前情，换个镜头道具就穿帮。Zoooo-WM 尝试把剧情和画面分开处理：多智能体保存人物关系与记忆，代码和简化的 3D 场景控制动作、道具与镜头，再交给视频模型渲染。可以试试效果！",
       "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
     },
     {
@@ -123,36 +238,6 @@
     {
       "date": "2026-12-01",
       "title": "作者分享了一套长文创作流程：用NotebookLM 整理资料，再用Gemini把文章结构、封面和配图规范提炼成可复用的 Skill，可以减少反复交代和风格跑偏。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "还在用 K8s、传统数据库这套老架构跑 Agent？这很容易埋下昂贵的隐患。大雨汇集了 AIE Shanghai 多家一线团队的实战经验，拆解了沙箱、分层存储、推理网关四层 Agent 底座，给出了算力采购的临界点、网页读取降本方案，并按业务体量提供了详细的选型标准与上线自检清单，或许可以帮助你管住 AI 预算。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "让 AI 生成一段视频不难，难的是改下一版时，还得重新上传素材、交代背景。卡尔尝试把 Seedance Managed Agents 接进常用 Agent，让参考图、脚本和历史任务留在同一段创作过程中，并用系列海报、产品宣传片和悬疑短剧验证效果。一起看看最终的效果到底如何！",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "想利用碎片时间做开发的开发者可以参考饼干哥哥这套实战思路。而且这套方法也不只适合老手写后端。上班族只有碎片时间做独立小工具的也可以上手试试。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "关于AI 影像、音乐和数字艺术，新时代创作者们已经做到哪一步了？这份瓦卡奖／新超创大会资料汇总了 11 月 27-29日三天完整的分享内容，涵盖创作者圆桌、视觉研讨、产品发布、艺术展映和颁奖活动。没能到现场的小伙伴儿，可以从这里按主题找到感兴趣的分享，看看同行如何探索新表达、推进作品与商业应用。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "AI 视频画面越来越精美，为什么观众还是不愿看？赛博大福复盘了自己护肤科普账号「皮囊管理局」的创建历程。做内容 IP 和品牌营销的朋友，可以重点看看，让一次创意能持续更新。",
-      "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
-    },
-    {
-      "date": "2026-11-30",
-      "title": "AI 写代码快了，项目上线却没快，问题到底出在哪？大雨结合在 AIE 大会看到的一线案例做了一些总结复盘，给出了几条落地思路。",
       "url": "https://waytoagi.feishu.cn/wiki/QPe5w5g7UisbEkkow8XcDmOpn8e?fromScene=spaceOverview"
     }
   ],
