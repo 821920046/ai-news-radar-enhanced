@@ -1,1106 +1,5 @@
 [
   {
-    "date": "2026-12-01T06:32:42.599219+00:00",
-    "clusters": [
-      {
-        "topic": "安全对齐 · 模型发布",
-        "size": 10
-      },
-      {
-        "topic": "模型发布",
-        "size": 8
-      },
-      {
-        "topic": "MCP/工具",
-        "size": 8
-      },
-      {
-        "topic": "模型发布",
-        "size": 7
-      },
-      {
-        "topic": "苹果联手多家新闻出版商整合内容，提升新版 Siri AI 实时问答能力",
-        "size": 6
-      },
-      {
-        "topic": "论文研究",
-        "size": 6
-      },
-      {
-        "topic": "模型发布 · 编码工具",
-        "size": 5
-      },
-      {
-        "topic": "苹果称 OpenAI 在挖角战中窃取至少 481 项商业机密",
-        "size": 5
-      },
-      {
-        "topic": "模型发布 · 编码工具",
-        "size": 5
-      },
-      {
-        "topic": "模型发布",
-        "size": 5
-      },
-      {
-        "topic": "智能体",
-        "size": 5
-      },
-      {
-        "topic": "行业动态 · 智能体",
-        "size": 4
-      },
-      {
-        "topic": "后量子密码学依然安全",
-        "size": 4
-      },
-      {
-        "topic": "智能体",
-        "size": 3
-      },
-      {
-        "topic": "安全对齐",
-        "size": 3
-      },
-      {
-        "topic": "模型发布 · 论文研究",
-        "size": 3
-      },
-      {
-        "topic": "Show HN: LocalInbox——一款适用于 Mac 和 iPhone、",
-        "size": 3
-      },
-      {
-        "topic": "现在，黄仁勋表示，Nvidia 将严格执行 AI 出口管制 - The Verg",
-        "size": 3
-      },
-      {
-        "topic": "Anthropic 的 AI 发现量子抗性加密标准中的漏洞",
-        "size": 3
-      },
-      {
-        "topic": "中国新的出口规定可能阻止美国获取机器人硬件",
-        "size": 3
-      },
-      {
-        "topic": "智能体",
-        "size": 3
-      },
-      {
-        "topic": "多模态 · 模型发布",
-        "size": 3
-      },
-      {
-        "topic": "模型发布 · 开源",
-        "size": 3
-      },
-      {
-        "topic": "模型发布 · 论文研究",
-        "size": 3
-      },
-      {
-        "topic": "编码工具 · 开源",
-        "size": 3
-      },
-      {
-        "topic": "模型发布",
-        "size": 3
-      },
-      {
-        "topic": "模型发布 · 多模态",
-        "size": 3
-      },
-      {
-        "topic": "火山引擎发布豆包语音合成模型Seed TTS3.0:原生80+情感标签、1000",
-        "size": 2
-      },
-      {
-        "topic": "开源",
-        "size": 2
-      },
-      {
-        "topic": "论文研究",
-        "size": 2
-      },
-      {
-        "topic": "模型发布",
-        "size": 2
-      },
-      {
-        "topic": "智能体 · 开源",
-        "size": 2
-      },
-      {
-        "topic": "AI游戏狂飙后，我在武汉看到了游戏工业新的方向",
-        "size": 2
-      },
-      {
-        "topic": "模型发布",
-        "size": 2
-      },
-      {
-        "topic": "比特币守住6万美元上方，科技股因AI交易上涨",
-        "size": 2
-      },
-      {
-        "topic": "在美国新的芯片管制措施出台之际，Nscale与中国的人工智能交易面临审查",
-        "size": 2
-      },
-      {
-        "topic": "图表解读：游戏芯片制造商 Nvidia 如何成长为市值数万亿美元的 AI 巨头 ",
-        "size": 2
-      },
-      {
-        "topic": "行业动态",
-        "size": 2
-      },
-      {
-        "topic": "华尔街连续第三个月失守，人工智能交易热潮瓦解 - The New York Ti",
-        "size": 2
-      },
-      {
-        "topic": "智能体",
-        "size": 2
-      },
-      {
-        "topic": "人类必须掌控未来",
-        "size": 2
-      },
-      {
-        "topic": "DoorDash 在不降低准确性的情况下将 LLM 搜索成本降低了 98%",
-        "size": 2
-      },
-      {
-        "topic": "英伟达称，到 2030 年将在以色列 AI 站点部署超过 20 万块 GPU",
-        "size": 2
-      },
-      {
-        "topic": "College Board称SAT考生数据遭AI协助泄露",
-        "size": 2
-      },
-      {
-        "topic": "Anthropic plans post-quantum encryption ",
-        "size": 2
-      },
-      {
-        "topic": "模型发布",
-        "size": 2
-      },
-      {
-        "topic": "开源 · 多模态",
-        "size": 2
-      },
-      {
-        "topic": "揭开 Linux 内核中隐藏的 TCP 限速机制",
-        "size": 2
-      },
-      {
-        "topic": "编码工具 · 行业动态",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "ChatGPT 6.2 Astra 20 分钟破案：200 年素描本作者藏在一条",
-        "size": 1
-      },
-      {
-        "topic": "字节跳动发布「TRAE 宝」2.0，新增手机交办与云端电脑执行能力",
-        "size": 1
-      },
-      {
-        "topic": "豆小宝 Pocket AI 终端发布：999 元起把豆包戴手上，摄像头能抽拉旋转",
-        "size": 1
-      },
-      {
-        "topic": "Kimi开发者关系负责人唐飞虎宣布离职，公开喊话Anthropic",
-        "size": 1
-      },
-      {
-        "topic": "部署推理",
-        "size": 1
-      },
-      {
-        "topic": "AI“杀死”新人",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "我在地图上放了一个Q版自己，把旅行照变成了vlog",
-        "size": 1
-      },
-      {
-        "topic": "别再截图贴报错了，让 AI 自己打开 Chrome 查 bug",
-        "size": 1
-      },
-      {
-        "topic": "2026年11月18日：32GB 内存能跑起来的本地模型性能排序",
-        "size": 1
-      },
-      {
-        "topic": "模型发布 · 编码工具",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 开源",
-        "size": 1
-      },
-      {
-        "topic": "有了AI，你多久没有亲自写代码了？",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "人工智能专家将派驻英格兰各地，推动公共服务协同合作",
-        "size": 1
-      },
-      {
-        "topic": "观点你可能不知道，但你正在为人工智能热潮提供资金",
-        "size": 1
-      },
-      {
-        "topic": "ANSI U70B 钢化玻璃绝缘子顶级中国供应商：2026 年批发采购指南 - ",
-        "size": 1
-      },
-      {
-        "topic": "彭博新闻报道，SpaceX 将在德克萨斯州 AI 数据中心使用 Bloom 燃料",
-        "size": 1
-      },
-      {
-        "topic": "人工智能如何成为全球金融业面临的最大威胁",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "行业动态",
-        "size": 1
-      },
-      {
-        "topic": "随着AI热潮退却，全球最大矿业公司损失5000亿美元",
-        "size": 1
-      },
-      {
-        "topic": "行业动态",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "ChatGPT 四岁了，警示灯闪烁",
-        "size": 1
-      },
-      {
-        "topic": "告别读屏「外挂」与按次烧算力，把 AI 塞进操作系统之后发生了什么？",
-        "size": 1
-      },
-      {
-        "topic": "美国法官对律师在庭审中使用AI回答问题表示不满",
-        "size": 1
-      },
-      {
-        "topic": "人工智能热潮推动韩国年度出口额首次达到1万亿美元",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "股市震荡对美联储加息意味着什么",
-        "size": 1
-      },
-      {
-        "topic": "有传言称，AI模型已经破解了危险到无法公开的数学秘密",
-        "size": 1
-      },
-      {
-        "topic": "由于 Valve 被 AI 垃圾内容淹没，2 月的 Steam 新品节取消",
-        "size": 1
-      },
-      {
-        "topic": "OpenAI称苹果正试图扼杀其硬件雄心",
-        "size": 1
-      },
-      {
-        "topic": "58万条 ChatGPT 消息揭示科学家如何使用 AI",
-        "size": 1
-      },
-      {
-        "topic": "'男性广告'与肌肉发达的女性：AI揭示消费者对非传统体型理想的隐性偏见",
-        "size": 1
-      },
-      {
-        "topic": "AI辅导老师让学生持续攻克难题，但真人教师让学习感觉更轻松",
-        "size": 1
-      },
-      {
-        "topic": "MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "为 AI 生成的文本添加水印变得越来越容易",
-        "size": 1
-      },
-      {
-        "topic": "模型发布 · 编码工具",
-        "size": 1
-      },
-      {
-        "topic": "行业动态",
-        "size": 1
-      },
-      {
-        "topic": "我在企业工作了28年后，56岁时接受了微软的退休买断方案。我度过了有生以来最棒的",
-        "size": 1
-      },
-      {
-        "topic": "AI可能会扼杀亚马逊等购物巨头，并成为更强大的中间商",
-        "size": 1
-      },
-      {
-        "topic": "Hakeem Jeffries称，民主党关于AI的建议“即将出炉”politi.",
-        "size": 1
-      },
-      {
-        "topic": "安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "为什么人工智能让学校与 Google 对立",
-        "size": 1
-      },
-      {
-        "topic": "人工智能是他的僚机（赠阅文章）",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "如果每个 AI 模型都是一只宝可梦，会怎样？我把它做出来了。",
-        "size": 1
-      },
-      {
-        "topic": "AI代理能否维护我们的软件架构文档？",
-        "size": 1
-      },
-      {
-        "topic": "MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "AEOsome - 帮助商店让 AI 推荐其产品",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "部署推理",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "人权组织称，一名伊朗女性因分享导弹袭击地点的照片被判处死刑 - CBS News",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "购买本地 AI 机器的建议",
-        "size": 1
-      },
-      {
-        "topic": "MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "Ask HN: 你觉得什么时候把事情交给 AI 才是明智的？",
-        "size": 1
-      },
-      {
-        "topic": "Ask HN: 假设 AES 被攻破，而且 AI 确实破解了它（很快）",
-        "size": 1
-      },
-      {
-        "topic": "Ask HN: 在哪里可以找到有关 AI 和密码学最新进展的可核实信息",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "Cloudflare Clairic System One 提取模型现已开放权重",
-        "size": 1
-      },
-      {
-        "topic": "Core Scientific 称已获得 11 亿美元过桥贷款，用于资助其数据中",
-        "size": 1
-      },
-      {
-        "topic": "AI股票看起来便宜，但怀疑者称这只是幻象",
-        "size": 1
-      },
-      {
-        "topic": "LiteLLM Rust 与 Bifrost：哪款 AI 网关能够应对生产流量？",
-        "size": 1
-      },
-      {
-        "topic": "黄金、债券、牙膏——如今万物皆成AI交易标的",
-        "size": 1
-      },
-      {
-        "topic": "行业动态",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "模型发布 · 论文研究",
-        "size": 1
-      },
-      {
-        "topic": "红发与一种能让人体耐受麻醉的基因突变有关(2024)",
-        "size": 1
-      },
-      {
-        "topic": "原生 WebMCP 还是 Polyfill？打造值得信赖的对比",
-        "size": 1
-      },
-      {
-        "topic": "为什么键盘和电话号码的排列顺序不同？(2020)",
-        "size": 1
-      },
-      {
-        "topic": "模型发布 · 安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "华擎推出用于工厂和工业机器人的小型电脑——其 Panther Lake 机型甚至",
-        "size": 1
-      },
-      {
-        "topic": "谜题降临——一本包含25道逻辑谜题的降临节日历",
-        "size": 1
-      },
-      {
-        "topic": "谷歌首席执行官承诺将作出改变，此前一名用户的自动封号事件引发热议",
-        "size": 1
-      },
-      {
-        "topic": "Anthropic 的突破在于一种理论上能更快解决特定模格问题的算法，但在真实世",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "Best Buy 将再次在门店正式销售实体媒体",
-        "size": 1
-      },
-      {
-        "topic": "Opus 5.5 是最具说教意味的模型",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "菲利普·伊曼纽尔·韦德曼(P-E-W):我们时代的亚伦·施瓦茨",
-        "size": 1
-      },
-      {
-        "topic": "HomePod Mini 2 通过最新测试版支持 Siri AI",
-        "size": 1
-      },
-      {
-        "topic": "ItaliaCiv",
-        "size": 1
-      },
-      {
-        "topic": "[AI 新闻] 情境感知:“未来十年”计划实施两周年",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "Usb2shell:通过USB插件在Linux系统上获取root权限",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 模型发布",
-        "size": 1
-      },
-      {
-        "topic": "亏损65%后，Aschenbrenner押注Anthropic，看空英伟达",
-        "size": 1
-      },
-      {
-        "topic": "《福布斯》30位30岁以下精英“耻辱堂”",
-        "size": 1
-      },
-      {
-        "topic": "Behringer 在运营 37 年后关闭其德国研发中心",
-        "size": 1
-      },
-      {
-        "topic": "Shortwave的AI线程聚合功能，将我臃肿的Gmail收件箱变成了井然有序的",
-        "size": 1
-      },
-      {
-        "topic": "OpenAI最新模型破解了一桩历史悬案，而这或将成为未来的警示",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "Heretic 开发者 Philip Emanuel Weidmann 被发现死",
-        "size": 1
-      },
-      {
-        "topic": "现在可以说了",
-        "size": 1
-      },
-      {
-        "topic": "用 AI 构建产品最艰难的部分始于产品上线之后",
-        "size": 1
-      },
-      {
-        "topic": "“昨日，OpenRouter 用户在 Google 模型上的花费超过 Anthr",
-        "size": 1
-      },
-      {
-        "topic": "特朗普承认就黄仁勋一事向英伟达董事会撒谎",
-        "size": 1
-      },
-      {
-        "topic": "OpenAI 希望限制 AI 智能超越人类的程度",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "亚马逊推出自研的 Docs、Sheets 和 Slides，AI 智能体可与你协",
-        "size": 1
-      },
-      {
-        "topic": "Netflix 利用 GlowNet 将低保真媒体转化为可用于制作的 HDR",
-        "size": 1
-      },
-      {
-        "topic": "Two Sisters Tinctures，动起来了：一支用 Migoo 制作的",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "一块 5090 显卡的晶体管数量超过了 1972 年地球上所有晶体管的总和",
-        "size": 1
-      },
-      {
-        "topic": "AI 已帮助攻克数学领域头号难题。接下来呢？",
-        "size": 1
-      },
-      {
-        "topic": "佛罗里达州一名医生及多名医疗人员因伪造临床试验数据被判有罪",
-        "size": 1
-      },
-      {
-        "topic": "英国航空今天没有 WiFi：SSL 证书已过期",
-        "size": 1
-      },
-      {
-        "topic": "苹果与 BBC、CNN 等签署新闻合作协议，以升级 Siri AI",
-        "size": 1
-      },
-      {
-        "topic": "FujiKit – 开源的 Fujifilm X 系列协议规范、Swift SD",
-        "size": 1
-      },
-      {
-        "topic": "以电子表格格式并排比较多个 AI 模型",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "我们如何在 ARTEX 中实现远程代码执行 (RCE)",
-        "size": 1
-      },
-      {
-        "topic": "UK says cyberattack on welfare departmen",
-        "size": 1
-      },
-      {
-        "topic": "Rival raises $10M for security AI agents",
-        "size": 1
-      },
-      {
-        "topic": "安全对齐",
-        "size": 1
-      },
-      {
-        "topic": "PwC and AWS form a new group to put AI a",
-        "size": 1
-      },
-      {
-        "topic": "LA Schools Block Google's AI Features, C",
-        "size": 1
-      },
-      {
-        "topic": "New AI-driven chemistry discovery points",
-        "size": 1
-      },
-      {
-        "topic": "How agents are reshaping software engine",
-        "size": 1
-      },
-      {
-        "topic": "Post-Train NVIDIA Nemotron 3.5 Super VL ",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 模型发布",
-        "size": 1
-      },
-      {
-        "topic": "更好的 UTF-8 自动机",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "Google backtracks on controversial AI tr",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "IBM releases free AI models that turn PD",
-        "size": 1
-      },
-      {
-        "topic": "Here’s what you need to know about AI’s ",
-        "size": 1
-      },
-      {
-        "topic": "How tech lost its dream job status",
-        "size": 1
-      },
-      {
-        "topic": "Americans Don't Like Being Told What to ",
-        "size": 1
-      },
-      {
-        "topic": "Show HN: ZAR – A new archive format with",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "Nvidia tightens chip controls with new h",
-        "size": 1
-      },
-      {
-        "topic": "Six questions Jensen Huang will be grill",
-        "size": 1
-      },
-      {
-        "topic": "DWP cyber attack likely carried out usin",
-        "size": 1
-      },
-      {
-        "topic": "Taiwan’s Gigabyte says Nvidia servers re",
-        "size": 1
-      },
-      {
-        "topic": "高盛将 Prosus 以 18 亿美元收购的 Stack Overflow 估值",
-        "size": 1
-      },
-      {
-        "topic": "Self-improving software is inevitable",
-        "size": 1
-      },
-      {
-        "topic": "乔治亚州一家 Waffle House 采用新型盐基空调系统，将制冷能耗降低 4",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "阿里云宣布虚拟数字人停止新购，将于2027年11月底全面下线",
-        "size": 1
-      },
-      {
-        "topic": "台积电先进工艺路线图：2nm 家族长期服役，A16 主攻 AI 芯片",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "Anthropic拆毁数百万本纸书喂AI：人类知识，机器真造不出来？",
-        "size": 1
-      },
-      {
-        "topic": "第一批靠 AI 短剧发财的人，已经被裁员了",
-        "size": 1
-      },
-      {
-        "topic": "“AI股神”167页内部信曝光：A社之外，皆为输家",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "智能体 · 论文研究",
-        "size": 1
-      },
-      {
-        "topic": "周涨星 3,229 的 ffmpeg-skill 实测：4 模型装与不装各跑 9",
-        "size": 1
-      },
-      {
-        "topic": "VibeCoding 神器！小米遥控器2购买，安装，配置全过程",
-        "size": 1
-      },
-      {
-        "topic": "期待已久的workbuddy多设备同步终于来了",
-        "size": 1
-      },
-      {
-        "topic": "部署推理",
-        "size": 1
-      },
-      {
-        "topic": "物理智能进入Scaling时间！物原科技发布物理世界模拟器TensorOrbit",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "为了给 AI 供电，美国正在疯狂建设天然气发电厂",
-        "size": 1
-      },
-      {
-        "topic": "论文研究",
-        "size": 1
-      },
-      {
-        "topic": "港科大张军：空间智能攻克「看不见的信号」，预测误差降幅达 76.7%",
-        "size": 1
-      },
-      {
-        "topic": "用于 Google Ads 的并行 AI",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布 · 开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "AI提效背后，很多团队正加速埋葬自己的项目。AI迭代的背后技术债务消失了吗？",
-        "size": 1
-      },
-      {
-        "topic": "掘金AI用量迎来重大更新!全新AI用量",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "开源 · 多模态",
-        "size": 1
-      },
-      {
-        "topic": "The TV Mahjong Game: Straight and to the",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "论文研究 · MCP/工具",
-        "size": 1
-      },
-      {
-        "topic": "亚马逊拟对外出售自研 AI 芯片挑战英伟达：贾西称相当于年入 500 亿美元的业",
-        "size": 1
-      },
-      {
-        "topic": "你最便宜的 AI 任务，是否运行在你最昂贵的模型上？",
-        "size": 1
-      },
-      {
-        "topic": "行业动态",
-        "size": 1
-      },
-      {
-        "topic": "我近期关于后训练阶段与开放模型现状的分享",
-        "size": 1
-      },
-      {
-        "topic": "特朗普力推把 AI 改叫 SI：SEC 拟强制上市公司统一使用“超级智能”术语",
-        "size": 1
-      },
-      {
-        "topic": "Altair Semiconductor 融资 1 亿美元，用于在 AI 眼镜中",
-        "size": 1
-      },
-      {
-        "topic": "美国陆军将在全国九个地点划拨土地用于建设新的AI数据中心——但服务提供商需自备电",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "达里奥·阿莫代发布新的《把握前沿节奏》一文，敦促国会通过关于风险评估和防止完全实",
-        "size": 1
-      },
-      {
-        "topic": "《纽约时报》报道:约15%的ChatGPT对话在寻求人生建议",
-        "size": 1
-      },
-      {
-        "topic": "每次度假旅行前我都会设置的5个谷歌地图功能",
-        "size": 1
-      },
-      {
-        "topic": "编码工具",
-        "size": 1
-      },
-      {
-        "topic": "Valve Proton 11.0-3 再为Linux平台新增15款游戏",
-        "size": 1
-      },
-      {
-        "topic": "多模态",
-        "size": 1
-      },
-      {
-        "topic": "《收割时分的日出》为AI时代敲响警钟:切勿轻信所见",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "企业CEO与职业教练称，这些白领岗位在2026年仍在招聘",
-        "size": 1
-      },
-      {
-        "topic": "AI is now smarter than me",
-        "size": 1
-      },
-      {
-        "topic": "Show HN: Web app to practice piano from ",
-        "size": 1
-      },
-      {
-        "topic": "Letter to a Junior Technical Writer",
-        "size": 1
-      },
-      {
-        "topic": "AlexNot:一款纯符号化的ARC-AGI-1/2求解器",
-        "size": 1
-      },
-      {
-        "topic": "面向 KiCad 的开源 GPU 优先电磁仿真与自动化网格划分工具",
-        "size": 1
-      },
-      {
-        "topic": "我们尚不了解人工智能系统的运作方式，而数学或许能提供帮助",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "昆士兰州暂停Anthropic数据中心相关决策，直至2027年",
-        "size": 1
-      },
-      {
-        "topic": "模型发布",
-        "size": 1
-      },
-      {
-        "topic": "OpenAI就海外人工智能训练引发的印度版权裁决提出挑战",
-        "size": 1
-      },
-      {
-        "topic": "'Tremendous' sight of bird 106 miles fro",
-        "size": 1
-      },
-      {
-        "topic": "智能体",
-        "size": 1
-      },
-      {
-        "topic": "开源",
-        "size": 1
-      }
-    ]
-  },
-  {
     "date": "2026-12-02T04:12:03.965891+00:00",
     "clusters": [
       {
@@ -16366,6 +15265,1155 @@
       },
       {
         "topic": "论文研究",
+        "size": 1
+      }
+    ]
+  },
+  {
+    "date": "2026-12-08T16:25:13.985699+00:00",
+    "clusters": [
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 31
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 6
+      },
+      {
+        "topic": "开源 · 智能体",
+        "size": 5
+      },
+      {
+        "topic": "行业动态 · 安全对齐",
+        "size": 5
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 5
+      },
+      {
+        "topic": "论文研究",
+        "size": 5
+      },
+      {
+        "topic": "安全对齐",
+        "size": 4
+      },
+      {
+        "topic": "模型发布",
+        "size": 4
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 4
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 4
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 4
+      },
+      {
+        "topic": "微软：政府应有权封禁“危险”的人工智能模型 - Yahoo Finance",
+        "size": 3
+      },
+      {
+        "topic": "论文研究",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 编码工具",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 部署推理",
+        "size": 3
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 3
+      },
+      {
+        "topic": "多模态",
+        "size": 2
+      },
+      {
+        "topic": "丹麦借鉴乌克兰经验，以无人机和人工智能改造陆军与海军",
+        "size": 2
+      },
+      {
+        "topic": "Show HN: 捉迷藏——看看为什么 AI 不推荐你",
+        "size": 2
+      },
+      {
+        "topic": "Roblox 将其 AI 游戏创作工具 Build 引入美国",
+        "size": 2
+      },
+      {
+        "topic": "AI带动的跌势后，华尔街开盘走高 - Reuters",
+        "size": 2
+      },
+      {
+        "topic": "模型发布 · MCP/工具",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "安全对齐 · 论文研究",
+        "size": 2
+      },
+      {
+        "topic": "独家：美国五州领导人以 SpaceX 波动性为由，要求推迟 Anthropic ",
+        "size": 2
+      },
+      {
+        "topic": "下载:复古科技复兴与AI的沟通难题",
+        "size": 2
+      },
+      {
+        "topic": "影石终于想明白了，自拍屏该怎么做",
+        "size": 2
+      },
+      {
+        "topic": "智能体",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 2
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 部署推理",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 智能体",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 编码工具",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 2
+      },
+      {
+        "topic": "论文研究",
+        "size": 2
+      },
+      {
+        "topic": "行业动态",
+        "size": 1
+      },
+      {
+        "topic": "微软AI负责人苏莱曼:有意落后前沿模型2至3个月，主打高性价比与规模化算力",
+        "size": 1
+      },
+      {
+        "topic": "皇家墨尔本理工大学发布防抓取字体Sans AI，可将网页文本转换为爬虫乱码",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "Google 扫码验证卡住了？注册 Gmail 和登录谷歌账号跳二维码验证发短信",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "被裁、转 AI 这一年：AI 坐上主驾后，普通程序员怎么稳住自己",
+        "size": 1
+      },
+      {
+        "topic": "打工人免费嘴替！我用网易AI输入神器把打字外包，15秒直出排版",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "让 AI 学会在实验室里试错，国产实验室跑通生物实验闭环",
+        "size": 1
+      },
+      {
+        "topic": "AI 抢走内存产能，消费者买单：手机、电脑明年还要涨，入门机型加速消失",
+        "size": 1
+      },
+      {
+        "topic": "AdFusion AI",
+        "size": 1
+      },
+      {
+        "topic": "Lilidi Twin",
+        "size": 1
+      },
+      {
+        "topic": "Skyflo",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 开源",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "设计和开发全流程打通！纯用AI我搓了一个跨端APP",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 模型发布",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "模型发布 · 编码工具",
+        "size": 1
+      },
+      {
+        "topic": "我让 AI 写了一个\"接口 Mock 生成器\"，后端没开发完前端就能联调，提前 ",
+        "size": 1
+      },
+      {
+        "topic": "MCP/工具",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "Nothing 售价 199 美元的笔记耳塞，是其试水 AI 生产力领域的首次尝",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "Stifel评估OpenAI对Azure的拖累，微软股价上涨2% - Yahoo",
+        "size": 1
+      },
+      {
+        "topic": "Webinar AI Skill by AXL - 让你的 AI 化身网络研讨会",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · MCP/工具",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "冰球大小甜甜圈造型，OpenAI 首款 AI 硬件围绕 ChatGPT Dots",
+        "size": 1
+      },
+      {
+        "topic": "Nvidia 不断从记者口中获知芯片被转用的消息",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "AI 的危险在 2026 年暴露无遗——但并非不可避免",
+        "size": 1
+      },
+      {
+        "topic": "今日股市：美联储开始行动，道指上涨；Anthropic 股价低于买入点（实时报道",
+        "size": 1
+      },
+      {
+        "topic": "比特币面临迄今为止最大的危机——解决问题的时间所剩无几 - Fortune",
+        "size": 1
+      },
+      {
+        "topic": "Show HN: Tabs On：AI 新闻自动化“头版”及其他五个话题",
+        "size": 1
+      },
+      {
+        "topic": "模型发布 · 编码工具",
+        "size": 1
+      },
+      {
+        "topic": "Ask HN: 你用 AI 模型做过最疯狂的事是什么？",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "Anthropic 在创纪录的 11 亿英镑和解协议中完成首笔付款",
+        "size": 1
+      },
+      {
+        "topic": "消息称支付宝AI再落一子:灵光接管阿宝，全面切入生活服务",
+        "size": 1
+      },
+      {
+        "topic": "安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "比特币暴跌68%，与此前加密货币崩盘截然不同",
+        "size": 1
+      },
+      {
+        "topic": "英国AI主权之争:应聚焦价值观而非国界",
+        "size": 1
+      },
+      {
+        "topic": "Suno 拟推“含人量”标识，区分 AI 辅助与一键生成",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "澳大利亚邮政遭黑客攻击，500万客户数据被访问",
+        "size": 1
+      },
+      {
+        "topic": "利用AI和专有数据为自身免疫及炎症性疾病寻找“持久缓解方案”的Epana公司完成",
+        "size": 1
+      },
+      {
+        "topic": "在你的代码库中，有什么东西是你绝不会让 AI 碰的？",
+        "size": 1
+      },
+      {
+        "topic": "网页时间旅行如何助力模型训练后预测",
+        "size": 1
+      },
+      {
+        "topic": "Suno因被指支持YouTube的AI音乐禁令引发用户抵制",
+        "size": 1
+      },
+      {
+        "topic": "AI 是否改变了你享受软件开发的程度？",
+        "size": 1
+      },
+      {
+        "topic": "Inco AI 每天处理 4T 个 token，作为服务优化客户 AI 工作负载",
+        "size": 1
+      },
+      {
+        "topic": "唐纳德·克努特，接近尾声 — LessWrong",
+        "size": 1
+      },
+      {
+        "topic": "Delta 面临诉讼指控利用 AI 监控定价以最大化机票费用",
+        "size": 1
+      },
+      {
+        "topic": "微软总裁表示，利用 AI 破解加密应当“禁止”",
+        "size": 1
+      },
+      {
+        "topic": "AI防护措施再次失效。这一次，结果是真正的爆炸。 - Digital Trend",
+        "size": 1
+      },
+      {
+        "topic": "Anthropic的捐助者支持质疑Jensen Huang的参议员",
+        "size": 1
+      },
+      {
+        "topic": "消息来源:亚马逊优于 Google 和 OpenAI 获选建设英国最大数据中心，",
+        "size": 1
+      },
+      {
+        "topic": "“打造一个青春期前儿童”：儿童的无害照片如何被制作成露骨的性虐待材料",
+        "size": 1
+      },
+      {
+        "topic": "行业动态",
+        "size": 1
+      },
+      {
+        "topic": "Ask HN: 作为资深开发者，在 AI 时代感到停滞不前",
+        "size": 1
+      },
+      {
+        "topic": "韩国出招严防 AI 考场作弊！公职招考全员扫金属探测器",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "行业动态",
+        "size": 1
+      },
+      {
+        "topic": "微软总裁称，美国议员正昏昏然走向 AI“灾难” - Financial Time",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "可在 Pages、Keynote 和 Numbers 中使用的 8 个 Appl",
+        "size": 1
+      },
+      {
+        "topic": "美军:自伊朗战争爆发以来，航母上已有 14 起自杀事件和 124 次自杀未遂",
+        "size": 1
+      },
+      {
+        "topic": "The Verge 2026年回顾",
+        "size": 1
+      },
+      {
+        "topic": "AI 正在告诉我们关于密码学的真相",
+        "size": 1
+      },
+      {
+        "topic": "Ask HN: 我们是否应该为 AI 生成的应用单独设立一个“Show HN”？",
+        "size": 1
+      },
+      {
+        "topic": "Okta:三分之二的荷兰消费者拒绝向AI代理提供支付信息",
+        "size": 1
+      },
+      {
+        "topic": "如何从ChatGPT获得更佳结果",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 编码工具",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "HashiCorp 遭到入侵",
+        "size": 1
+      },
+      {
+        "topic": "英伟达法务主管就客户审查问题撇清与走私案的关系",
+        "size": 1
+      },
+      {
+        "topic": "Show HN:一只蓝闪蝶的Gaussian Splat效果",
+        "size": 1
+      },
+      {
+        "topic": "欧盟的里贝拉表示，AI和云服务是优先事项，未来还将展开更多调查",
+        "size": 1
+      },
+      {
+        "topic": "行业动态",
+        "size": 1
+      },
+      {
+        "topic": "美光最大多头之一刚刚将目标价下调了33%。华尔街对这家AI芯片明星的信心正在减弱",
+        "size": 1
+      },
+      {
+        "topic": "以泄露政府机密闻名的《War Thunder》论坛即将关闭",
+        "size": 1
+      },
+      {
+        "topic": "澳大利亚总理阿尔巴尼斯准备在G20峰会上讨论人工智能监管",
+        "size": 1
+      },
+      {
+        "topic": "AI在密码学领域的突破带来了危险，也带来了机遇 Bruce Schneier",
+        "size": 1
+      },
+      {
+        "topic": "开源",
+        "size": 1
+      },
+      {
+        "topic": "安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "只有工作才能拯救我们免于人工智能——有人设想，未来机器会完成我们的任务，我们将拥",
+        "size": 1
+      },
+      {
+        "topic": "每日漫画：12月8日，星期二——一幅以最新新闻和时事为灵感的漫画。",
+        "size": 1
+      },
+      {
+        "topic": "我只是想试试 AI……结果不知怎么就发布了 NinjaDuel V2（第 2 部",
+        "size": 1
+      },
+      {
+        "topic": "中国在珠海航展上展示 Atlas AI 无人机蜂群出口版 - South Chi",
+        "size": 1
+      },
+      {
+        "topic": "模型发布",
+        "size": 1
+      },
+      {
+        "topic": "AI 应该解放劳动者，而不是让他们负担过重",
+        "size": 1
+      },
+      {
+        "topic": "韩国央行行长为加息辩护，应对人工智能热潮",
+        "size": 1
+      },
+      {
+        "topic": "摩根士丹利公布 8 只顶级 AI 概念股，有望受益于企业加速采用",
+        "size": 1
+      },
+      {
+        "topic": "Concourse - 基于你的数据构建主动式财务 AI 代理",
+        "size": 1
+      },
+      {
+        "topic": "DoorDash 可能未通知您最新数据泄露事件，教您如何查询是否受影响",
+        "size": 1
+      },
+      {
+        "topic": "观点我曾执掌美国商务部。Howard Lutnick 正在让中国占据优势。 - ",
+        "size": 1
+      },
+      {
+        "topic": "揭秘 OpenAI 如何全力阻止 AI 智能体“失控”",
+        "size": 1
+      },
+      {
+        "topic": "Buffy by Freebuff - 您的 100% 免费、无限制个人 AI ",
+        "size": 1
+      },
+      {
+        "topic": "让我们探讨深度学习模型和系统的实时延迟优化",
+        "size": 1
+      },
+      {
+        "topic": "HappyWan 宣布加入 Runware 创意产品体系",
+        "size": 1
+      },
+      {
+        "topic": "说实话：2026 年你的代码有多少是 AI 写的？（我先问了一屋子的开发者）",
+        "size": 1
+      },
+      {
+        "topic": "安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "多模态",
+        "size": 1
+      },
+      {
+        "topic": "编码工具",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "Cognition 首席执行官表示，他会把拒绝他的候选人列入名单。他有一套策略，",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "上下文对智能体至关重要，将完全决定企业能否真正从 AI 获得杠杆效应。人类需要正",
+        "size": 1
+      },
+      {
+        "topic": "智能体",
+        "size": 1
+      },
+      {
+        "topic": "编码工具",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 部署推理",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 部署推理",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 部署推理",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 安全对齐",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "论文研究 · 多模态",
+        "size": 1
+      },
+      {
+        "topic": "论文研究",
+        "size": 1
+      },
+      {
+        "topic": "智能体 · 论文研究",
         "size": 1
       }
     ]
