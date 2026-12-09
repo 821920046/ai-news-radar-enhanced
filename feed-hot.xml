@@ -5,23 +5,8 @@
     <link>https://news.my-tv.eu.cc</link>
     <description>信号评分较高的一批 AI/科技情报。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 08 Dec 2026 16:16:29 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 02:17:39 +0000</lastBuildDate>
     <atom:link href="https://news.my-tv.eu.cc/feed-hot.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>一个通过 Cohere Transcribe 2 运行实时转录的网页应用</title>
-      <link>https://simonwillison.net/2026/Dec/7/transcribe-2</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/7/transcribe-2</guid>
-      <pubDate>Mon, 07 Dec 2026 21:46:56 +0000</pubDate>
-      <description>一个通过 Cohere Transcri...：Cohere released their new Transcribe 2 family of speech-to...，适合关注内容生产和交互形态的新变化。
-
-Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one &quot;nano&quot; variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help...
-
-信号等级 B · 评分 68.5</description>
-      <category>Official AI Updates</category>
-      <category>多模态</category>
-      <category>开源</category>
-      <category>模型发布</category>
-    </item>
     <item>
       <title>Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO</title>
       <link>https://arxiv.org/abs/2612.08936</link>
@@ -50,47 +35,59 @@ arXiv:2612.10981v1 Announce Type: cross Abstract: We audit EdgeRock-4B, a hybrid
       <category>部署推理</category>
     </item>
     <item>
-      <title>纽约时报起诉SpaceX，指控Grok侵犯版权</title>
-      <link>https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright</link>
-      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright</guid>
-      <pubDate>Tue, 08 Dec 2026 11:35:34 +0000</pubDate>
-      <description>纽约时报起诉SpaceX：《纽约时报》起诉埃隆·马斯克的SpaceX，指控其未经授权使用其新闻文章训练和运行AI聊天机器人Grok，涉嫌侵犯版...，适合优先评估模型能力、价格和工具选型变化。
+      <title>Anthropic 禁止使用 Claude 开展可能破解加密的网络安全研究</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research</guid>
+      <pubDate>Tue, 08 Dec 2026 21:31:00 +0000</pubDate>
+      <description>Anthropic、Claude：Anthropic 现在将阻止克劳德开发新的或改进的方法来破解密码学——互联网安全的支柱，适合跟进 AI 风险、治理和可信边界。
 
-《纽约时报》起诉埃隆·马斯克的SpaceX，指控其未经授权使用其新闻文章训练和运行AI聊天机器人Grok，涉嫌侵犯版权。
+Anthropic 现在将阻止克劳德开发新的或改进的方法来破解密码学——互联网安全的支柱。 Anthropic 在其公告中表示，它正在更新其使用政策……
 
 信号等级 B · 评分 66.2</description>
       <category>Official AI Updates</category>
+      <category>安全对齐</category>
       <category>模型发布</category>
-    </item>
-    <item>
-      <title>Inco AI希望利用AI代理加速AI推理</title>
-      <link>https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents</link>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/08/inco-ai-wants-to-speed-up-ai-inference-using-you-guessed-it-ai-agents</guid>
-      <pubDate>Tue, 08 Dec 2026 11:00:00 +0000</pubDate>
-      <description>Inco AI希望利用AI代理加速AI推...：Inco是一家成立六个月、刚获4500万美元融资的初创公司，利用AI智能体提升AI运行效率并降低成本，但面临昂贵芯片...，适合判断资金、客户和生态格局的变化。
-
-Inco是一家成立六个月、刚获4500万美元融资的初创公司，利用AI智能体提升AI运行效率并降低成本，但面临昂贵芯片及研究成果免费开放的挑战。
-
-信号等级 B · 评分 66.2</description>
-      <category>Official AI Updates</category>
-      <category>行业动态</category>
       <category>论文研究</category>
-      <category>部署推理</category>
     </item>
     <item>
-      <title>ruvnet/ruflo</title>
-      <link>https://github.com/ruvnet/ruflo</link>
-      <guid isPermaLink="true">https://github.com/ruvnet/ruflo</guid>
-      <pubDate>Tue, 08 Dec 2026 16:16:29 +0000</pubDate>
-      <description>ruvnet/ruflo：具有自适应记忆、自学习智能、联邦、矢量 RAG 集成以及原生 Claude Code / Codex / Herme...，适合关注自动化任务和多 Agent 协作演进。
+      <title>Concept 融资 1800 万美元，旨在教 AI 智能体如何成为称职的同事</title>
+      <link>https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers</guid>
+      <pubDate>Tue, 08 Dec 2026 20:32:13 +0000</pubDate>
+      <description>Concept 融资 1800 万美元：Kong向TechCrunch表示，AI代理应像新员工一样理解公司使命、目标及自身角色定位，这也是其产品设计的核心理...，适合作为今日 AI/科技情报流里的重点线索。
 
-🌊 原始特工安全带。部署智能多人群体、协调自主工作流程并构建对话式人工智能系统。具有自适应记忆、自学习智能、联邦、矢量 RAG 集成以及原生 Claude Code / Codex / Hermes 等集成功能
+Kong向TechCrunch表示，AI代理应像新员工一样理解公司使命、目标及自身角色定位，这也是其产品设计的核心理念。
 
-信号等级 B · 评分 65.3</description>
-      <category>开源热榜</category>
+信号等级 B · 评分 65.0</description>
+      <category>Official AI Updates</category>
+    </item>
+    <item>
+      <title>TraceGate:面向本地 Agent 的跨运行时追踪标准化与分层质量门控</title>
+      <link>https://arxiv.org/abs/2612.08011</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.08011</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 +0000</pubDate>
+      <description>TraceGate：arXiv:2612.08011v1 Announce Type: new Abstract: An agent c...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.08011v1 Announce Type: new Abstract: An agent can return a plausible answer after a tool failure, a mismatched result, or an incomplete execution path. Outcome-only evaluation hides these...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
       <category>智能体</category>
-      <category>模型发布</category>
-      <category>编码工具</category>
+      <category>论文研究</category>
+    </item>
+    <item>
+      <title>何时编写、修订与退役:LLM Agent 的资产生命周期管理</title>
+      <link>https://arxiv.org/abs/2612.08291</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.08291</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 +0000</pubDate>
+      <description>何时编写、修订与退役：arXiv:2612.08291v1 Announce Type: new Abstract: Experience...，适合关注自动化任务和多 Agent 协作演进。
+
+arXiv:2612.08291v1 Announce Type: new Abstract: Experience from a completed task can support later tasks only if an agent stores it in a reusable form, retrieves it when relevant, and revises it when...
+
+信号等级 B · 评分 62.5</description>
+      <category>Official AI Updates</category>
+      <category>智能体</category>
+      <category>论文研究</category>
     </item>
     <item>
       <title>门控存在非安全不变量:自编辑智能体束缚的语义下界</title>
