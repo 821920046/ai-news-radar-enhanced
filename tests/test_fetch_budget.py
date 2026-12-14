@@ -17,6 +17,8 @@ import pytest
 import core.fetch as fetch_mod
 from core.models import RawItem
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def _item(site_id: str, title: str) -> RawItem:
     return RawItem(
@@ -155,3 +157,16 @@ def test_no_health_path_means_no_breaker_state_written(tmp_path, monkeypatch, no
     _items, statuses = fetch_mod.collect_all(None, datetime.now(timezone.utc), default_timeout=1)
     assert statuses[0]["ok"] is False
     assert not list(Path(tmp_path).iterdir())
+
+
+def test_cli_does_not_wait_for_timed_out_fetch_threads():
+    """被超时的源不能在进程退出时把整轮拖住。
+
+    实测（run 49314701272）：official_ai 在 90 s 被判定超时，但它的
+    ThreadPoolExecutor 工作线程仍在后台重试；流水线 14:59:18 完成，
+    进程直到 15:03:14 才退出 —— 白等 236 秒。硬超时只在「进程能退出」时
+    才真正省时间，所以入口必须显式 os._exit。
+    """
+    src = (ROOT / "scripts" / "update_news.py").read_text(encoding="utf-8")
+    assert "os._exit" in src, "CLI 入口必须显式 os._exit，否则僵尸抓取线程会阻塞进程退出"
+    assert "sys.stdout.flush()" in src, "退出前必须 flush，否则最后几行日志会丢"

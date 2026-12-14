@@ -28,6 +28,10 @@ from core.utils import (
 
 logger = logging.getLogger(__name__)
 
+# (connect, read) 秒。官方源一次要打 53 个 feed，并发完成时间 = 最慢的那个，
+# 所以单 feed 的超时必须压住，否则一个连不上的域名就能吃掉整个源的预算。
+OFFICIAL_FEED_TIMEOUT: tuple[float, float] = (5.0, 10.0)
+
 
 def parse_anthropic_news_items(page_html: str, now: datetime) -> list[RawItem]:
     site_id = "official_ai"
@@ -138,9 +142,12 @@ def fetch_feed_as_official_items(
             return []
         request_headers["Authorization"] = f"Bearer {token}"
 
+    # (connect, read) 分开设：53 个 feed 里只要有一个连不上（huggingface.co
+    # 在 runner 上就是），整批就被它拖到超时 —— 实测 connect=20s × 4 次重试
+    # ≈ 80s，直接吃满 official_ai 的 90s 预算。收紧到 5/10 后本地整批 50s → 25s。
     resp = session.get(
         feed_url,
-        timeout=20,
+        timeout=OFFICIAL_FEED_TIMEOUT,
         headers=request_headers,
     )
     resp.raise_for_status()
@@ -222,7 +229,7 @@ def fetch_official_ai_updates(session: requests.Session, now: datetime) -> list[
 
     # 2. Anthropic News Page
     def fetch_anthropic():
-        r = session.get("https://www.anthropic.com/news", timeout=20)
+        r = session.get("https://www.anthropic.com/news", timeout=OFFICIAL_FEED_TIMEOUT)
         r.raise_for_status()
         return parse_anthropic_news_items(r.text, now)
 
@@ -230,7 +237,7 @@ def fetch_official_ai_updates(session: requests.Session, now: datetime) -> list[
 
     # 3. OpenAI Codex Changelog
     def fetch_openai():
-        r = session.get("https://developers.openai.com/codex/changelog", timeout=20)
+        r = session.get("https://developers.openai.com/codex/changelog", timeout=OFFICIAL_FEED_TIMEOUT)
         r.raise_for_status()
         return parse_openai_codex_changelog_items(r.text, now)
 
