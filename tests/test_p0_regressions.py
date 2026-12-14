@@ -33,6 +33,7 @@ from __future__ import annotations
 import importlib
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -91,7 +92,7 @@ def test_no_unused_heavy_dependencies():
         assert heavy not in declared, f"{heavy} 已被移除（代码中无实际 import），不应重新引入"
 
 
-# ── P0-2: the commit step must not git-add .gitignore'd paths ────────────────
+# ── P2: 数据不进 git（仓库膨胀的唯一根因）─────────────────────────────────────
 
 
 def _gitignore_patterns() -> set[str]:
@@ -106,55 +107,39 @@ def _gitignore_patterns() -> set[str]:
     return out
 
 
-def _git_add_args(text: str) -> list[str]:
-    """Paths passed to `git add` in the MAIN repository only.
+def test_workflow_never_commits_or_pushes():
+    """数据改走 Actions artifact 后，工作流里不应再有任何写回仓库的动作。
 
-    The workflow also stages files inside the /tmp/pipeline-state clone, where
-    data/archive.json is deliberately force-added (`-f`): that branch exists
-    precisely to hold gitignored runtime state, and it is not the repo whose
-    history we must protect. Those adds are excluded here.
+    历史：每轮提交 9.9 MB（archive 7.8 + all 1.87），仓库 225 天涨到 1.94 GB；
+    而「提高更新频率」与「数据进 git」互斥 —— 96 轮/天 × 1.3 MB 会在 37 天内
+    撞上 5 GB 上限。所以这条断言守的是整条 P2 的前提。
     """
-    tokens: list[str] = []
-    inside_other_repo = False
-    for line in text.splitlines():
-        stripped = line.strip()
-        # 跟踪是否已经进入 pipeline-state 克隆的操作区间
-        if "cd /tmp/pipeline-state" in stripped:
-            inside_other_repo = True
-        elif stripped.startswith("cd ") and "pipeline-state" not in stripped:
-            inside_other_repo = False
-
-        if inside_other_repo:
-            continue
-        if stripped.startswith("git add") and "git add -A" not in stripped:
-            body = stripped[len("git add"):].split("#", 1)[0]
-            # `-f` / `--force` 显式覆盖 .gitignore，检查忽略规则已无意义
-            force = "-f" in body.split() or "--force" in body.split()
-            if force:
-                continue
-            tokens.extend(p for p in body.split() if not p.startswith("$") and not p.startswith("-"))
-    return tokens
-
-
-def test_workflow_never_git_adds_ignored_paths():
-    """This is the actual cause of the CI failure: `git add <ignored>` exits 1."""
     text = WORKFLOW.read_text(encoding="utf-8")
+    for forbidden in ("git commit", "git push", "git add "):
+        assert forbidden not in text, f"工作流不应再执行 `{forbidden}`：数据已不进 git"
+
+
+def test_data_snapshots_are_gitignored():
     ignored = _gitignore_patterns()
-    for token in _git_add_args(text):
-        assert token not in ignored, (
-            f"workflow 对已被 .gitignore 排除的路径执行 git add：{token}；"
-            "git 会以 exit 1 中止，导致 job 在该步骤失败"
-        )
+    for name in (
+        "data/latest-24h.json",
+        "data/latest-24h-all.json",
+        "data/source-status.json",
+        "data/waytoagi-7d.json",
+    ):
+        assert name in ignored, f"{name} 必须被 .gitignore 排除（由 artifact 传递，不进仓库）"
 
 
-def test_workflow_uses_staged_diff_for_emptiness_check():
-    """`git diff --quiet` misses staged changes; must use `--cached`."""
-    text = WORKFLOW.read_text(encoding="utf-8")
-    if "git diff --quiet; then" in text:
-        raise AssertionError(
-            "提交前判空应使用 `git diff --cached --quiet`，"
-            "否则 `git add` 之后 `git diff --quiet` 恒为真、永远不提交"
-        )
+def test_data_snapshots_are_not_tracked():
+    """.gitignore 只影响新文件；已经 tracked 的文件仍会被提交 —— 必须真的移出索引。"""
+    proc = subprocess.run(
+        ["git", "ls-files", "data/"],
+        cwd=str(ROOT), capture_output=True, text=True,
+    )
+    if proc.returncode != 0:
+        pytest.skip("not a git checkout")
+    tracked = [l for l in proc.stdout.splitlines() if l.strip()]
+    assert not tracked, f"data/ 下仍有被 git 跟踪的文件：{tracked}"
 
 
 def test_workflow_timeout_exceeds_observed_pipeline_runtime():
@@ -198,73 +183,6 @@ def test_workflow_does_not_cancel_in_progress_runs():
     assert m, "应显式设置 cancel-in-progress"
     assert m.group(1).rstrip("#").strip().lower() == "false", (
         "cancel-in-progress 必须为 false：否则小时级调度会腰斩正在运行的长任务"
-    )
-
-
-def test_workflow_suppresses_noop_snapshots():
-    """仓库膨胀根因：每个小时都因 generated_at 变化而提交 6.8MB JSON。
-
-    工作流必须调用语义级指纹脚本，并在其报告「无实质变化」时跳过提交。
-    """
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "snapshot_fingerprint.py" in text, (
-        "提交步骤必须调用 snapshot_fingerprint.py 做语义级变化检测"
-    )
-    assert "FP_EXIT" in text and "skipping commit" in text, (
-        "缺少「无实质变化则不提交」的闸门逻辑"
-    )
-
-
-def test_workflow_does_not_mask_rebase_failures():
-    """`git pull --rebase || true` 会吞掉失败，导致实际上从未 rebase。
-
-    实测在 run 36877776289 中出现 "cannot pull with rebase: You have unstaged
-    changes"，被 `|| true` 掩盖。必须显式处理失败。
-    """
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "pull --rebase origin main || true" not in text, (
-        "不得用 `|| true` 掩盖 rebase 失败：会静默跳过 rebase 导致 push 被拒"
-    )
-    assert "git pull --rebase origin main" in text, "应保留 rebase 行为"
-    # rebase 前后应清理工作区 / 检查失败
-    assert "git stash" in text, "rebase 前应清理未暂存改动，否则 rebase 必然失败"
-    assert "rebase 失败" in text or "rebase --abort" in text, (
-        "rebase 失败时必须显式报错并终止"
-    )
-
-
-def test_workflow_fails_loudly_on_push_rejection():
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "推送失败" in text or "push; then" in text or "if ! git push" in text, (
-        "push 失败必须让 job 失败，不能被吞掉"
-    )
-
-
-def test_snapshot_fingerprint_ignores_generated_at(tmp_path):
-    """剔除 generated_at 后内容一致 => 退出码 3（不应提交）。"""
-    import json
-    import subprocess
-    import sys as _sys
-
-    # 真实脚本在临时 git 仓库外的行为：HEAD 取不到 => 视为变化(0)。
-    # 这里直接在项目仓库内对真实文件做一次冒烟调用，验证退出码语义可用。
-    proc = subprocess.run(
-        [_sys.executable, "scripts/snapshot_fingerprint.py",
-         "--files", "data/latest-24h.json"],
-        capture_output=True,
-        text=True,
-        cwd=str(ROOT),
-    )
-    assert proc.returncode in (0, 3), (
-        "指纹脚本不应崩溃，实测输出：\n" + proc.stdout + proc.stderr
-    )
-    # 已提交且未修改的文件，在 HEAD 中要么一致(3)，要么有真实差异(0)。
-    assert "[SAME]" in proc.stdout or "[CHANGED]" in proc.stdout
-
-
-def test_snapshot_fingerprint_script_is_committed_with_workflow():
-    assert (ROOT / "scripts" / "snapshot_fingerprint.py").exists(), (
-        "工作流引用了 snapshot_fingerprint.py，该脚本必须提交"
     )
 
 
@@ -345,20 +263,6 @@ def test_validate_data_passes_a_healthy_snapshot(tmp_path):
     assert proc.returncode == 0, (
         "健康快照被误判为失败：\n" + proc.stdout + proc.stderr
     )
-
-
-def test_workflow_only_stages_files_that_are_not_ignored():
-    """Generic guard: every git-add target must be a path .gitignore does not cover.
-
-    Complements test_workflow_never_git_adds_ignored_paths by asserting the
-    workflow actually stages something (so a no-op `git add` cannot pass).
-    """
-    text = WORKFLOW.read_text(encoding="utf-8")
-    tokens = _git_add_args(text)
-    assert tokens, "工作流应至少 git add 一些文件"
-    ignored = _gitignore_patterns()
-    for token in tokens:
-        assert token not in ignored, f"{token} 被 .gitignore 排除，不应 git add"
 
 
 # ── P0-3: /hot must read the items_all payload ──────────────────────────────

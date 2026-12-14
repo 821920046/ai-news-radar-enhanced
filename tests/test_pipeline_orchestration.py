@@ -62,7 +62,7 @@ def _run_pipeline(raws: list[RawItem], out_dir: Path, *, trend_on: bool = False)
     """走真实 Pipeline.run，只替换网络与翻译两个副作用点。"""
     calls: list[str] = []
 
-    def fake_collect_all(session, now):
+    def fake_collect_all(session, now, **_kwargs):
         calls.append("fetch")
         return list(raws), []
 

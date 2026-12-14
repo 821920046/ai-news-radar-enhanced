@@ -127,7 +127,9 @@ class Pipeline:
         logger.info("[Pipeline] Stage 1/7: Fetching from all sources...")
         fetch_started = time.monotonic()
         session = create_session()
-        raw_items, statuses = collect_all(session, now)
+        raw_items, statuses = collect_all(
+            session, now, health_path=output_path / "fetch_health.json"
+        )
         # OPML RSS (optional)
         rss_feed_statuses: list[dict] = []
         if rss_opml:

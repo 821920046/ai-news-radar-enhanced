@@ -1,27 +1,61 @@
 name: Update AI News Snapshot
 
+# 一条流水线做完全部事情：抓取 → 构建站点 → 部署 → 线上校验。
+#
+# 为什么不再把数据提交进 git
+# --------------------------
+# 2026-12 实测：仓库 1.94 GB / 225 天（8.6 MB/天）。每轮固定写 9.9 MB
+# （archive.json 7.8 MB + latest-24h-all.json 1.87 MB + 其他）。历史上
+# archive.json 被提交过 1152 次、all.json 1507 次，是仓库膨胀的全部原因。
+#
+# 更关键的是：**「提高更新频率」与「数据进 git」互斥** —— 把频率提到 96 轮/天
+# 而继续提交，37 天就会撞上 GitHub 5 GB 上限。所以数据改走 Actions artifact：
+# update 作业产出，build 作业消费，全程不落进 git 历史。
+#
+# 代码改动（push）也走同一条 build→deploy 路径，只是跳过 update、复用最近一次
+# 成功运行的数据产物。这样"部署"只有一个入口，不会出现两套逻辑各自漂移。
+
 on:
   workflow_dispatch:
+  repository_dispatch:
+    # 外部触发器（Cloudflare Worker Cron）用这个事件；比 GH cron 可靠得多
+    types: [tick]
   schedule:
-    - cron: "0 * * * *" # 每 1 小时运行一次
+    # 兜底触发器。GH 的 cron 在整点（0 分）是负载高峰，会被大量丢弃 —— 实测
+    # 2026-12 的达成率只有 8%（1.9 次/天）。这里刻意避开 0 分并分散到 4 个分钟点。
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "assets/**"
+      - "index.html"
+      - "sw.js"
+      - "manifest.json"
+      - "robots.txt"
+      - "scripts/prerender.py"
+      - "scripts/build_feeds.py"
+      - "core/**"
+      - ".github/workflows/update-news.yml"
 
 concurrency:
-  group: update-ai-news-${{ github.ref }}
-  # 必须为 false：这一趟流水线实测要跑 ~20 分钟，而 cron 是每小时触发。
-  # 若为 true，下一小时的调度会直接取消正在运行的那一趟，导致数据永远更新不完
-  # （此前观察到的 `cancelled` @ 20m19s 就是这个原因，而不是超时）。
-  # 排队等待比取消更正确：宁可晚一点，也不要让长任务被腰斩。
+  group: update-ai-news
+  # 必须为 false：正在跑的那趟不能被下一趟腰斩。GitHub 的并发队列只保留
+  # 一个 pending 运行，所以连续触发会自动合并成一次，不会堆积。
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+  actions: read        # build 作业在代码触发时需要下载最近一次成功运行的数据产物
 
 jobs:
+  # ── 1. 抓取与计算（定时/外部触发才跑；代码 push 跳过）────────────────────
   update:
-    timeout-minutes: 40
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      # 版本固定在当前稳定大版本，避免浮动 tag 带来的意外行为变化。
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -38,37 +72,23 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run tests
-        run: python -m pytest tests/ -v --tb=short
+        run: python -m pytest tests/ -q --tb=short
 
       # ── 校验 OpenRouter 免费模型是否仍在线 ───────────────────────────────
-      # OpenRouter 会定期撤下 `:free` 变体（模型本体还在，只是不再免费）。撤下之后
-      # AI 翻译链路会**静默失效** —— 「模型不存在」和「额度耗尽」在日志里长得几乎一样。
-      # 实测 2026-10-02 发现内置模型链里的 5 个模型 `:free` 变体全部已下线，而流水线
-      # 一直在「正常」运行（AI 翻译 0 条，全部降级 Google）；2026-10-20 复核时 8 个
-      # 配置模型里又有 2 个已下线。
-      #
-      # 本步骤只负责**报告**（可见、可判定）；**修复**已由 core/model_registry.py
-      # 在运行期自动完成 —— Update data 步骤里的 get_model_chain() 会先探测当前
-      # 在线且免费的模型，剔除死项并补位。所以退出码 1 不再意味着数据会断更，
-      # 但静态清单（人工排序）仍值得在方便时更新。
-      #
-      # 这里刻意**只告警、不阻断**：模型下线不该拖垮数据更新，但必须留下可见记录。
-      # 退出码 2（网络不通 / 查不了）单独标注 —— 绝不把「无法确定」当成「没问题」。
+      # 只报告不阻断：模型下线不该拖垮数据更新，但必须留下可见记录。
       - name: Check OpenRouter model availability
         continue-on-error: true
         env:
           OPENROUTER_KEYS: ${{ secrets.OPENROUTER_KEYS }}
         run: |
-          # 同时输出到**日志**和 job summary：日志才是事后取证的主战场
-          # （本项目多次事故的唯一线索就是日志时间戳），summary 便于快速浏览。
           set +e
           python scripts/check_openrouter_models.py --probe-keys 2>&1 | tee /tmp/or_check.txt
           CODE=${PIPESTATUS[0]}
           set -e
           case "$CODE" in
             0) echo "::notice::OpenRouter 模型链全部在线且免费" ;;
-            1) echo "::warning::OpenRouter 模型链中有模型已下线或已不再免费。运行期已自动剔除并补位（见 Update data 步骤日志），方便时请更新 core/utils.py:DEFAULT_OPENROUTER_MODELS 与 config/*.yaml" ;;
-            *) echo "::warning::无法确认 OpenRouter 模型可用性（网络/接口异常）—— 这不代表配置没问题，只是「查不了」" ;;
+            1) echo "::warning::OpenRouter 模型链中有模型已下线或已不再免费（运行期会自动剔除并补位）" ;;
+            *) echo "::warning::无法确认 OpenRouter 模型可用性（网络/接口异常）" ;;
           esac
           if [ -s /tmp/or_check.txt ]; then
             {
@@ -95,47 +115,25 @@ jobs:
             echo "No FOLLOW_OPML_B64 secret provided; RSS OPML is optional"
           fi
 
-      # ── 恢复去重归档（pipeline-state 分支）───────────────────────────────
-      # archive.json 约 13.8MB，绝不能放进 main（会持续膨胀仓库）。
-      # 但它承载着「这条新闻以前是否见过」的去重历史，丢失会导致重复推送。
-      # 之前注释里写着「由 pipeline-state 分支维护」，但**没有任何代码真正读写该
-      # 分支**，所以归档在每次 runner 回收后即丢失，归档文件本身也冻结在 2026-08。
-      # 这里补上真正的恢复逻辑。
-      #
-      # trend_history.json 曾经踩过同类的坑、且方向相反：Persist 步骤一直在**写**
-      # 它，Restore 却从来没恢复过 —— 单向阀。结果是趋势引擎每轮都从空历史开始，
-      # 「趋势上升/下降」的判定退化成噪声。所以这三个文件必须**成对**出现：
-      # 写进来的，就要能读回去。
-      - name: Restore dedupe archive from pipeline-state
-        run: |
-          mkdir -p data
-          if git fetch --depth=1 origin pipeline-state 2>/dev/null; then
-            if git show FETCH_HEAD:data/archive.json > data/archive.json 2>/dev/null \
-               && [ -s data/archive.json ]; then
-              echo "已恢复 archive.json（$(wc -c < data/archive.json) 字节）"
-            else
-              echo "pipeline-state 上暂无可用 archive.json，将从空归档开始"
-              rm -f data/archive.json
-            fi
-            git show FETCH_HEAD:data/title-zh-cache.json > data/title-zh-cache.json 2>/dev/null \
-              && echo "已恢复 title-zh-cache.json" \
-              || rm -f data/title-zh-cache.json
-            # 趋势引擎的跨轮历史（BurstDetector 基线）。没有它，热度趋势方向不可信。
-            git show FETCH_HEAD:data/trend_history.json > data/trend_history.json 2>/dev/null \
-              && echo "已恢复 trend_history.json（$(wc -c < data/trend_history.json) 字节）" \
-              || echo "pipeline-state 上暂无 trend_history.json，趋势引擎将从空历史开始"
-          else
-            echo "pipeline-state 分支尚不存在，将从空归档开始"
-          fi
-
+      # ── 跨轮状态（去重归档 / 翻译缓存 / 趋势历史 / 抓取熔断）───────────────
+      # 走 Actions cache 而不是分支：状态是"每小时覆盖一次"的派生数据，
+      # 每轮都提交一个新 blob 会让仓库线性膨胀（archive.json 7.8MB × 每轮）。
+      # 缓存键带 run_id 保证每次都能写入；恢复用前缀匹配拿到最新一份。
+      # 缓存 7 天未被访问自动过期 —— 我们每小时都用，不会过期。
+      - name: Restore pipeline state
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/archive.json
+            data/trend_history.json
+            data/title-zh-cache.json
+            data/fetch_health.json
+          key: pipeline-state-${{ github.run_id }}
+          restore-keys: pipeline-state-
 
       - name: Update data
-        # 纵深防御：即使未来某处再引入无界等待，也只损失这一步（20 分钟），
-        # 而不是把整个 job 的 40 分钟预算吃光导致后续步骤全被 skip。
-        # 实测耗时：run 36967071191 为 5.6 分钟（AI 翻译预算 240s 用满）；
-        # AI_TRANSLATE_BUDGET_SECONDS 调到 480s 后预计约 9-10 分钟，仍在 20 分钟内。
-        # 背景：run 36890199782 曾在此步静默卡死 39 分钟（Google 兜底逐条串行 +
-        # 3 次重试 × 12s 超时 × 56 条），必须配合 translator.py 的 Google 熔断/预算修复。
+        # 纵深防御：即使未来某处再引入无界等待，也只损失这一步。
+        # 实测耗时（2026-12 优化后）：抓取 ~25s + 翻译 ~200s + 其余 ~20s。
         timeout-minutes: 20
         env:
           OPENROUTER_KEYS: ${{ secrets.OPENROUTER_KEYS }}
@@ -145,19 +143,11 @@ jobs:
           AI_TLDR_TOP_N: ${{ secrets.AI_TLDR_TOP_N }}
           AI_TLDR_MAX_WORKERS: ${{ secrets.AI_TLDR_MAX_WORKERS }}
           AI_TRANSLATE_ENABLED: ${{ secrets.AI_TRANSLATE_ENABLED }}
-          # 可选的调参逃生口；未配置该 secret 时留空 → 代码里的默认值生效
           AI_TRANSLATE_BUDGET_SECONDS: ${{ secrets.AI_TRANSLATE_BUDGET_SECONDS }}
-          # ── OpenRouter 模型链运行期健康探测（core/model_registry.py）──────
-          # 在真正调用 OpenRouter 前先探测「现在哪些免费模型真的在线」：
-          # 剔除已下线/不再免费/非对话模型的配置项，并用在线免费模型补位。
-          # 默认开启，这几个 secret 只是逃生口/调参。
           OPENROUTER_MODEL_PROBE: ${{ secrets.OPENROUTER_MODEL_PROBE }}
           OPENROUTER_MODEL_PROBE_TARGET: ${{ secrets.OPENROUTER_MODEL_PROBE_TARGET }}
           OPENROUTER_MODEL_PROBE_MAX_PER_PROVIDER: ${{ secrets.OPENROUTER_MODEL_PROBE_MAX_PER_PROVIDER }}
           OPENROUTER_MODEL_PROBE_TIMEOUT: ${{ secrets.OPENROUTER_MODEL_PROBE_TIMEOUT }}
-          # ── Index-Translate（B站免费翻译 API，首选后端）───────────────────
-          # 默认就在代码里启用（INDEX_TRANSLATE_ENABLED 默认 "1"）：免费、无需 key、
-          # GitHub runner 实测可达。这几个 secret 只是**逃生口/调参**，不是必需项。
           INDEX_TRANSLATE_ENABLED: ${{ secrets.INDEX_TRANSLATE_ENABLED }}
           INDEX_TRANSLATE_API_URL: ${{ secrets.INDEX_TRANSLATE_API_URL }}
           INDEX_TRANSLATE_MODEL: ${{ secrets.INDEX_TRANSLATE_MODEL }}
@@ -167,12 +157,7 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_TYPE: ${{ secrets.WEBHOOK_TYPE }}
           WEBHOOK_HOTNESS_THRESHOLD: ${{ secrets.WEBHOOK_HOTNESS_THRESHOLD }}
-          # 新闻推送（每日精选）已交给独立的 daily-digest.yml 工作流：
-          # 它只发一条消息、约 30 秒，不会被 Actions 排队挤掉；而主流水线靠
-          # cron 整点命中北京 07:00，排队超 1 小时就永久错过当天推送。
-          # 这里显式关闭流水线内的发送路径 —— 两个发送方同时跑 = 同一天双推。
-          # （告警不走这里：失败告警由本工作流末尾的 Notify on failure 步骤
-          #   直接调 scripts/notify_ci.py 发送，与 WEBHOOK_MODE 无关。）
+          # 每日推送由独立的 daily-digest.yml 负责，这里必须关闭，否则同一天双推
           WEBHOOK_MODE: none
         run: |
           if [ -f feeds/follow.opml ]; then
@@ -184,169 +169,31 @@ jobs:
       - name: Validate output
         run: python scripts/validate_data.py --data-dir data --max-age-hours 6
 
-      # ── 新增：构建期静态预渲染（SSG），把首屏新闻写进 index.html ──
-      # base-url 必须是对外自定义域名：sitemap 与 canonical/og:url 都用它，
-      # 写错会让搜索引擎收录到跳转前的地址（此前一直是 github.io 地址）。
-      - name: Prerender static HTML (SEO + first paint)
-        run: |
-          python scripts/prerender.py --data data/latest-24h.json --html index.html \
-            --top 30 --base-url "https://news.my-tv.eu.cc"
-
-      # ── 对外出口：llms.txt（给大模型）、三版 RSS、robots.txt ──
-      # 纯静态产物，由 GitHub Pages 托管，零成本。失败不阻断主流程：
-      # 这些是「扩大受众」的增量出口，不该拖垮数据更新。
-      #
-      # base-url 必须用**对外自定义域名**。站点实际服务在 news.my-tv.eu.cc
-      # （Cloudflare 代理），用 github.io 的地址会 301 跳转，
-      # 导致 RSS 里的 self 链接与 llms.txt 里的入口全部指向跳转前的地址。
-      - name: Build agent-facing outputs (llms.txt + RSS)
-        run: |
-          python scripts/build_feeds.py --data data/latest-24h.json \
-            --base-url "https://news.my-tv.eu.cc" \
-            --out-dir . || echo "::warning::对外出口生成失败（不影响数据更新）"
-
-      - name: Commit and push changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 只 add 明确需要提交的文件。archive.json / title-zh-cache.json 由 .gitignore 排除
-          # 并由 pipeline-state 分支维护：`git add` 一个被忽略的路径会直接以 exit 1 失败
-          # （"The following paths are ignored by one of your .gitignore files"），
-          # 这正是此前每次运行都在本步骤挂掉的原因。
-          git add data/latest-24h.json data/latest-24h-all.json data/source-status.json data/waytoagi-7d.json index.html llms.txt robots.txt feed-hot.xml feed-all.xml feed-daily.xml
-
-          # ── 抑制无意义快照（仓库负担的根因）──────────────────────────────
-          # generated_at 每次都会变，导致 JSON 至少有 1 字节差异 —— 于是每个小时
-          # 都会产生一个新提交，把 2.6MB + 4.3MB 两个 JSON 各写入一遍。一千多次之后
-          # .git 就膨胀到 GB 级。
-          #
-          # 注意：不能用 `git diff | grep -v generated_at` 来判断。这些 JSON 是
-          # **单行** 文件，生成时间与真实条目内容同处一行，按行过滤会把真正的变化
-          # 一并丢弃，从而漏掉应当提交的更新。这里交给 snapshot_fingerprint.py 做
-          # JSON 语义级比较：剔除 generated_at 后取哈希，与 HEAD 版本比对。
-          #   退出码 0 = 有实质变化；3 = 所有快照都只是 generated_at 不同。
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-
-          set +e
-          python scripts/snapshot_fingerprint.py \
-            --files data/latest-24h.json data/latest-24h-all.json \
-                    llms.txt feed-hot.xml feed-all.xml feed-daily.xml
-          FP_EXIT=$?
-          set -e
-
-          if [ "$FP_EXIT" -eq 3 ]; then
-            # JSON 快照无实质变化。仅当非 JSON 产物（预渲染 HTML / 信源状态 /
-            # 7 日榜）确实变了时才继续提交。
-            if git diff --cached --quiet -- index.html data/source-status.json data/waytoagi-7d.json; then
-              echo "Snapshot content unchanged and no artifact changes; skipping commit to avoid repo bloat."
-              exit 0
-            fi
-            echo "JSON snapshots unchanged, but other artifacts changed; committing."
-          fi
-
-          git commit -m "chore: update ai news snapshot + prerender"
-
-          # ── 推送到远端 ───────────────────────────────────────────────────
-          # 不能写成 `git pull --rebase || true`：一旦工作区存在任何未暂存改动，
-          # rebase 会直接以 "cannot pull with rebase: You have unstaged changes"
-          # 失败，而 `|| true` 把它吞掉 —— 于是实际上从未 rebase，紧接着的
-          # git push 会在远端已前进时被拒绝。实测在 run 36877776289 中已出现
-          # 该错误（被掩盖，恰好当时远端未前进才侥幸成功）。
-          #
-          # 正确做法：先把工作区收拾干净，再 rebase，失败则明确报错。
-          git stash push --include-untracked -m "ci-autostash" >/dev/null 2>&1 || true
-
-          if ! git pull --rebase origin main; then
-            echo "::error::rebase 失败，终止以避免产生分叉或覆盖远端提交"
-            git rebase --abort 2>/dev/null || true
-            exit 1
-          fi
-
-          if ! git push; then
-            echo "::error::推送失败（可能是并发运行抢占了远端）"
-            exit 1
-          fi
-
-      # ── 保存去重归档回 pipeline-state ────────────────────────────────────
-      # 与 main 完全解耦：archive.json 只在 branch 之间流转，永不进入 main 历史，
-      # 因此它 13.8MB 的体积不会拖累仓库。用独立分支还带来一个好处：
-      # 归档的每次覆盖不会产生 main 上的提交（分支本身是可丢弃的派生状态）。
-      - name: Persist dedupe archive to pipeline-state
+      - name: Save pipeline state
         if: success()
-        run: |
-          set -euo pipefail
-          if [ ! -s data/archive.json ]; then
-            echo "无 archive.json 可保存（本次可能未生成），跳过"
-            exit 0
-          fi
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/archive.json
+            data/trend_history.json
+            data/title-zh-cache.json
+            data/fetch_health.json
+          key: pipeline-state-${{ github.run_id }}
 
-          # 归档体积超过 GitHub 单文件 100MB 硬限制时会被拒绝推送。
-          # 正常情况下 --archive-days 3 远低于该阈值，这里只做兜底告警。
-          SIZE=$(wc -c < data/archive.json)
-          echo "archive.json 大小: $SIZE 字节"
-          if [ "$SIZE" -gt 90000000 ]; then
-            echo "::warning::archive.json 已达 $SIZE 字节，接近 100MB 限制，请检查保留策略"
-          fi
+      # 把本轮产出的 4 个快照文件交给 build 作业。只传前端真正 fetch 的文件，
+      # archive / trend_history 这类状态文件不进产物（它们只走 cache）。
+      - name: Upload data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-data
+          path: |
+            data/latest-24h.json
+            data/latest-24h-all.json
+            data/source-status.json
+            data/waytoagi-7d.json
+          retention-days: 1
+          if-no-files-found: error
 
-          # 用 /tmp 下的独立浅克隆操作，而不是 worktree：
-          # worktree 会把分支「登记」在主仓库里，一旦上次运行残留注册，
-          # `git worktree add -B <branch>` 会直接报
-          # "cannot force update the branch ... used by worktree" 而失败。
-          # 独立克隆与主仓库完全解耦，无此类状态可残留。
-          rm -rf /tmp/pipeline-state
-          if git clone --depth=1 --branch pipeline-state \
-               "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-               /tmp/pipeline-state 2>/dev/null; then
-            echo "已克隆 pipeline-state"
-          else
-            echo "pipeline-state 尚不存在，将初始化一个新分支"
-            mkdir -p /tmp/pipeline-state
-            git -C /tmp/pipeline-state init -q
-            git -C /tmp/pipeline-state remote add origin \
-              "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-            git -C /tmp/pipeline-state checkout -q -b pipeline-state
-          fi
-
-          # 该分支只承载派生状态，不需要主仓库的 .gitignore：
-          # 移除它，避免被忽略的归档文件无法 add。
-          mkdir -p /tmp/pipeline-state/data
-          rm -f /tmp/pipeline-state/.gitignore
-          cp data/archive.json /tmp/pipeline-state/data/archive.json
-          [ -s data/title-zh-cache.json ] && \
-            cp data/title-zh-cache.json /tmp/pipeline-state/data/title-zh-cache.json || true
-          [ -s data/trend_history.json ] && \
-            cp data/trend_history.json /tmp/pipeline-state/data/trend_history.json || true
-
-          cd /tmp/pipeline-state
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/archive.json
-          [ -f data/title-zh-cache.json ] && git add -f data/title-zh-cache.json || true
-          [ -f data/trend_history.json ] && git add -f data/trend_history.json || true
-
-          if git diff --cached --quiet; then
-            echo "归档无变化，跳过推送"
-            exit 0
-          fi
-
-          git commit -q -m "chore(pipeline-state): refresh dedupe archive [skip ci]"
-          if git push origin HEAD:refs/heads/pipeline-state; then
-            echo "已更新 pipeline-state"
-          else
-            # 归档是去重优化的辅助状态，推送失败只降级为重复推送风险，
-            # 不应把一次成功的新闻更新判为失败。
-            echo "::warning::pipeline-state 推送失败（并发运行或权限不足）；本次归档未保存"
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # ── 数据陈旧看门狗：流水线「成功」但数据其实没更新 ──────────────────
-      # 最隐蔽的失败模式：所有信源抓取失败 / 运行时间不足 / 上游 API 静默降级时，
-      # 管道仍以 exit 0 结束，站点继续展示过期新闻，而 Actions 一片绿。
-      # 这里在 push 之后复核数据新鲜度，超阈值就走企微告警。
       - name: Staleness watchdog
         if: success()
         env:
@@ -356,11 +203,253 @@ jobs:
           python scripts/notify_ci.py --mode stale --data-dir data --max-age-hours 6 \
             || echo "::warning::陈旧告警发送失败（不影响本次运行结论）"
 
-      # ── 失败/取消/超时告警（企业微信）──────────────────────────────────
-      # 覆盖任意步骤失败。if 用 `!success()` 而非 `failure()`：
-      # cancelled / timed_out 不是 failure，但同样需要有人知道。
-      - name: Notify on failure
-        if: ${{ !success() }}
+  # ── 2. 组装站点（数据 → 预渲染 → 静态产物）──────────────────────────────
+  build:
+    needs: [update]
+    # update 被跳过（代码 push）或成功时都要跑；失败则绝不发布残缺站点。
+    if: ${{ always() && !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      generated_at: ${{ steps.assemble.outputs.generated_at }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 构建脚本（prerender / build_feeds）只用标准库，不需要 pip install：
+      # 少一次网络安装就少一个会随机失败的环节，也快十几秒。
+      - name: Download freshly built data
+        if: needs.update.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: site-data
+          path: data
+
+      # 代码改动（push）没有 update 产物：复用最近一次成功运行的数据。
+      # 依次尝试两条路径，都不行就失败 —— 宁可这次不发布，也不要发布一个
+      # 没有数据或数据残缺的站点：
+      #   1) 最近一次成功运行的 site-data artifact（最权威，含 4 个文件）
+      #   2) 线上站点当前服务的那份数据（artifact 已过期时的兜底；retention 1 天）
+      - name: Reuse data from the last successful run
+        if: needs.update.result != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          ok=0
+          RUN_ID=$(gh run list --workflow=update-news.yml --status success --limit 5 \
+                   --json databaseId -q '.[0].databaseId' 2>/dev/null || true)
+          if [ -n "${RUN_ID:-}" ] && gh run download "$RUN_ID" --name site-data --dir data 2>/dev/null; then
+            if [ -s data/latest-24h.json ]; then
+              echo "复用最近一次成功运行的数据：run $RUN_ID"
+              ok=1
+            fi
+          fi
+          if [ "$ok" -ne 1 ]; then
+            echo "::warning::没有可用的数据产物，回退到线上站点当前快照"
+            rm -f data/*.json
+            for f in latest-24h.json latest-24h-all.json source-status.json waytoagi-7d.json; do
+              curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' \
+                "https://news.my-tv.eu.cc/data/$f?cb=${GITHUB_RUN_ID:-$(date +%s)}" \
+                -o "data/$f" || echo "::warning::线上缺少 $f，跳过"
+            done
+          fi
+          test -s data/latest-24h.json || { echo "::error::拿不到最新数据快照，拒绝发布"; exit 1; }
+          ls -l data
+
+      - name: Prerender static HTML (SEO + first paint)
+        run: |
+          python scripts/prerender.py --data data/latest-24h.json --html index.html \
+            --top 30 --base-url "https://news.my-tv.eu.cc"
+
+      - name: Build agent-facing outputs (llms.txt + RSS)
+        run: |
+          python scripts/build_feeds.py --data data/latest-24h.json \
+            --base-url "https://news.my-tv.eu.cc" \
+            --out-dir . || echo "::warning::对外出口生成失败（不影响数据更新）"
+
+      - name: Assemble site (只打包前端需要的文件)
+        id: assemble
+        run: |
+          set -euo pipefail
+          rm -rf _site && mkdir -p _site/assets _site/data
+          cp index.html manifest.json sw.js robots.txt sitemap.xml _site/
+          for f in llms.txt feed-hot.xml feed-all.xml feed-daily.xml; do
+            [ -f "$f" ] && cp "$f" _site/ || echo "::warning::缺少 $f（尚未生成？）"
+          done
+          cp -r assets/. _site/assets/
+          for f in latest-24h.json latest-24h-all.json source-status.json waytoagi-7d.json; do
+            [ -f "data/$f" ] && cp "data/$f" _site/data/ || true
+          done
+          touch _site/.nojekyll
+          echo "news.my-tv.eu.cc" > _site/CNAME
+          # Service Worker 缓存版本注入
+          sed -i "s/^const CACHE = .*/const CACHE = 'ai-news-radar-${GITHUB_SHA::7}';/" _site/sw.js
+          grep -n "^const CACHE" _site/sw.js
+
+          python - <<'PY'
+          import json, pathlib, sys, datetime, os
+          root = pathlib.Path('_site')
+          for p in root.joinpath('data').glob('*.json'):
+              if p.stat().st_size == 0:
+                  sys.exit(f'empty file: {p}')
+              try: json.loads(p.read_text(encoding='utf-8'))
+              except Exception as e: sys.exit(f'invalid JSON {p}: {e}')
+
+          import xml.etree.ElementTree as ET
+          for name in ('feed-hot.xml', 'feed-all.xml', 'feed-daily.xml'):
+              p = root / name
+              if not p.exists() or p.stat().st_size == 0:
+                  sys.exit(f'missing or empty feed: {name}')
+              try: ET.fromstring(p.read_text(encoding='utf-8'))
+              except Exception as e: sys.exit(f'malformed RSS {name}: {e}')
+
+          main = root / 'data' / 'latest-24h.json'
+          if not main.exists():
+              sys.exit('data/latest-24h.json missing; refusing to publish a site without data')
+          gen = json.loads(main.read_text(encoding='utf-8')).get('generated_at') or ''
+          if not gen:
+              sys.exit('latest-24h.json has no generated_at; freshness cannot be verified')
+          age_h = (datetime.datetime.now(datetime.timezone.utc)
+                   - datetime.datetime.fromisoformat(gen.replace('Z', '+00:00'))).total_seconds() / 3600
+          print(f'data generated_at: {gen} ({age_h:.1f} h old)')
+          if age_h > 6:
+              print(f'::warning::published data is {age_h:.1f} h old; check the update job')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as fh:
+              fh.write(f'generated_at={gen}\n')
+
+          if root.joinpath('CNAME').read_text().strip() != 'news.my-tv.eu.cc':
+              sys.exit('invalid CNAME')
+          size = sum(p.stat().st_size for p in root.rglob('*') if p.is_file())
+          print(f'site size: {size/1024/1024:.1f} MB')
+          if size > 25 * 1024 * 1024:
+              sys.exit('site unexpectedly exceeds 25 MB')
+          PY
+
+          echo "--- site tree ---"; find _site -type f | wc -l; du -sh _site
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+
+  # ── 3. 部署 ──────────────────────────────────────────────────────────────
+  deploy:
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 300000
+          error_count: 10
+
+  # ── 4. 线上校验 ──────────────────────────────────────────────────────────
+  # 只验证"我们发布了什么"是不够的：Pages 源、自定义域名、边缘缓存都可能让
+  # "部署成功"与"线上生效"长期不一致而全程绿灯。这里核对线上真正被服务的内容。
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Purge Cloudflare edge cache (optional)
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CF_API_TOKEN:-}" ] || [ -z "${CF_ZONE_ID:-}" ]; then
+            echo "::warning::未配置 CF_API_TOKEN / CF_ZONE_ID，跳过 Cloudflare 缓存清除。"
+            exit 0
+          fi
+          s="https://news.my-tv.eu.cc"
+          payload=$(printf '{"files":["%s/","%s/index.html","%s/sw.js","%s/llms.txt","%s/feed-hot.xml","%s/feed-all.xml","%s/feed-daily.xml","%s/data/latest-24h.json","%s/data/latest-24h-all.json","%s/data/source-status.json","%s/data/waytoagi-7d.json"]}' "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s")
+          code=$(curl -sS -o /tmp/cf.json -w '%{http_code}' --max-time 60 \
+            -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            -H "Content-Type: application/json" --data "$payload")
+          cat /tmp/cf.json; echo
+          if [ "$code" != "200" ] || ! python3 -c 'import json,sys; sys.exit(0 if json.load(open("/tmp/cf.json")).get("success") else 1)'; then
+            echo "::error::Cloudflare 缓存清除失败 (HTTP $code)；请检查 token 权限与 zone id"
+            exit 1
+          fi
+          echo "Cloudflare edge cache purged"
+          sleep 10
+
+      - name: Verify the live site serves exactly what we just published
+        env:
+          EXPECTED: ${{ needs.build.outputs.generated_at }}
+          SITE: https://news.my-tv.eu.cc
+        run: |
+          set -euo pipefail
+          if [ -z "$EXPECTED" ]; then
+            echo "::error::build did not report generated_at; cannot verify the live site"
+            exit 1
+          fi
+          echo "expected generated_at: $EXPECTED"
+          for i in 1 2 3 4 5 6; do
+            out=$(curl -sS -o /tmp/live.json -w '%{http_code}' --max-time 30 \
+              -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+              "$SITE/data/latest-24h.json?cb=${GITHUB_RUN_ID}-$i" 2>/tmp/curl.err; echo "|$?")
+            cexit=${out##*|}
+            code=${out%|*}
+            served=$(python3 -c "import json;print(json.load(open('/tmp/live.json')).get('generated_at',''))" 2>/dev/null || true)
+            echo "attempt $i: HTTP ${code:-000}  curl_exit=${cexit}  served=${served:-<none>}"
+            if [ -z "${served:-}" ] && [ -s /tmp/curl.err ]; then
+              echo "  curl 说: $(tr -d '\r' < /tmp/curl.err | head -2 | tr '\n' ' ')"
+            fi
+            if [ "${served:-}" = "$EXPECTED" ]; then
+              echo "live site matches the published artifact"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::线上服务的数据与本次发布不一致（expected $EXPECTED，served ${served:-<none>}）。"
+          echo "::error::常见原因：Settings -> Pages -> Source 不是 \"GitHub Actions\"；"
+          echo "::error::或 Cloudflare 边缘缓存未刷新（需配置 CF_API_TOKEN / CF_ZONE_ID）。"
+          exit 1
+
+  # ── 5. 失败告警 ──────────────────────────────────────────────────────────
+  notify:
+    needs: [update, build, deploy, verify]
+    if: ${{ always() && (failure() || cancelled()) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # notify_ci.py 用 requests 发 webhook；runner 的系统 python 不保证有它。
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install --quiet requests
+
+      # 告警消息里会带「当前数据陈旧度」。数据已不进 git，取线上那份来算，
+      # 这样失败时看到的陈旧度是用户真正感知到的那个数（取不到就按未知处理）。
+      - name: Fetch published snapshot for the alert
+        run: |
+          mkdir -p data
+          curl -fsSL --max-time 20 \
+            "https://news.my-tv.eu.cc/data/latest-24h.json?cb=${GITHUB_RUN_ID:-$(date +%s)}" \
+            -o data/latest-24h.json || echo "::warning::无法读取线上数据陈旧度"
+
+      - name: Notify failure
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           WEBHOOK_TYPE: ${{ secrets.WEBHOOK_TYPE }}
@@ -368,6 +457,5 @@ jobs:
           python scripts/notify_ci.py \
             --mode ci \
             --status "${{ job.status }}" \
-            --data-dir data \
-            --detail "工作流：${{ github.workflow }}" \
-            || echo "::warning::失败告警发送失败（不影响本次运行结论）"
+            --detail "工作流：${{ github.workflow }}（${{ github.event_name }}）" \
+            || echo "::warning::失败告警发送失败"

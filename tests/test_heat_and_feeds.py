@@ -455,54 +455,8 @@ class TestBuildFeeds:
             assert (tmp_path / name).exists(), f"缺少产物 {name}"
 
 
-class TestFingerprintHandlesTextArtifacts:
-    """对外出口的时间戳漂移必须被抑制，否则污染仓库。"""
-
-    def test_rss_timestamp_drift_is_ignored(self):
-        from snapshot_fingerprint import _canonical_text_hash
-
-        a = "<rss><channel><lastBuildDate>Thu, 01 Oct 2026 15:31:06 +0000</lastBuildDate><item>x</item></channel></rss>"
-        b = a.replace("15:31:06", "23:59:59")
-        assert _canonical_text_hash(a) == _canonical_text_hash(b)
-
-    def test_rss_content_change_is_detected(self):
-        from snapshot_fingerprint import _canonical_text_hash
-
-        a = "<rss><channel><lastBuildDate>X</lastBuildDate><item>x</item></channel></rss>"
-        b = a.replace("<item>x</item>", "<item>y</item>")
-        assert _canonical_text_hash(a) != _canonical_text_hash(b)
-
-    def test_llms_timestamp_drift_is_ignored(self):
-        from snapshot_fingerprint import _canonical_text_hash
-
-        a = "# T\n最后更新：2026-10-01T15:31:06+00:00\n内容：1102 条\n"
-        b = a.replace("2026-10-01T15:31:06", "2026-10-02T09:00:00")
-        assert _canonical_text_hash(a) == _canonical_text_hash(b)
-
-    def test_llms_content_change_is_detected(self):
-        from snapshot_fingerprint import _canonical_text_hash
-
-        a = "# T\n最后更新：X\n内容：1102 条\n"
-        b = a.replace("1102", "1200")
-        assert _canonical_text_hash(a) != _canonical_text_hash(b)
-
-    def test_json_still_uses_json_path(self):
-        from snapshot_fingerprint import _hash_for
-
-        hashed, is_json = _hash_for("x.json", '{"generated_at":"a","k":1}')
-        assert is_json is True
-        assert hashed is not None
-
-    def test_non_json_uses_text_path(self):
-        from snapshot_fingerprint import _hash_for
-
-        hashed, is_json = _hash_for("llms.txt", "hello")
-        assert is_json is False
-        assert hashed is not None
-
-
 class TestWorkflowWiring:
-    """确保对外出口真的被工作流生成并提交，而不是只存在于仓库里。"""
+    """确保对外出口真的被工作流生成并发布，而不是只存在于仓库里。"""
 
     @pytest.fixture(scope="class")
     def workflow(self) -> str:
@@ -512,19 +466,15 @@ class TestWorkflowWiring:
     def test_workflow_generates_feeds(self, workflow: str):
         assert "build_feeds.py" in workflow, "工作流没有生成对外出口"
 
-    def test_workflow_stages_feed_artifacts(self, workflow: str):
+    def test_workflow_publishes_feed_artifacts(self, workflow: str):
+        """对外出口必须在 build 作业里生成并被打包进 _site（不再提交进 git）。"""
         for name in ("llms.txt", "feed-hot.xml", "feed-all.xml", "feed-daily.xml"):
-            assert name in workflow, f"工作流未提交 {name}"
-
-    def test_workflow_passes_feed_files_to_fingerprint(self, workflow: str):
-        """必须把文本产物交给指纹脚本，否则每小时都会提交一次。"""
-        assert re.search(
-            r"snapshot_fingerprint\.py[\s\S]{0,400}?llms\.txt", workflow
-        ), "指纹脚本未包含 llms.txt，时间戳漂移会绕过判定"
+            assert name in workflow, f"工作流未发布 {name}"
 
     def test_feed_step_does_not_abort_the_pipeline(self, workflow: str):
-        """对外出口失败不应阻断数据更新。"""
-        block = workflow.split("build_feeds.py", 1)[1][:300]
+        """对外出口失败不应阻断站点发布。"""
+        step = workflow.split("Build agent-facing outputs", 1)[1]
+        block = step.split("name:", 1)[0]
         assert "||" in block, "对外出口失败会中断主流程"
 
     def test_uses_custom_domain_not_github_io(self, workflow: str):
@@ -585,11 +535,11 @@ class TestUpdateStepIsBounded:
 
 
 class TestDeployWhitelist:
-    """部署工作流只 cp 显式列出的文件，漏掉新产物 = 线上 404。"""
+    """部署打包只 cp 显式列出的文件，漏掉新产物 = 线上 404。"""
 
     @pytest.fixture(scope="class")
     def deploy_workflow(self) -> str:
-        p = REPO_ROOT / ".github" / "workflows" / "deploy-pages.yml"
+        p = REPO_ROOT / ".github" / "workflows" / "update-news.yml"
         return p.read_text(encoding="utf-8")
 
     def test_feeds_are_copied_into_site(self, deploy_workflow: str):
@@ -600,8 +550,8 @@ class TestDeployWhitelist:
         """发布前必须校验 RSS 是良构 XML —— 否则线上是「200 但解析不了」。"""
         assert "ET.fromstring" in deploy_workflow or "ElementTree" in deploy_workflow
 
-    def test_feeds_are_in_push_trigger_paths(self, deploy_workflow: str):
-        """新产物要进 push.paths，否则它变了不会触发部署。"""
-        trigger_block = deploy_workflow.split("workflow_run:", 1)[0]
-        for name in ("llms.txt", "feed-hot.xml"):
+    def test_build_inputs_are_in_push_trigger_paths(self, deploy_workflow: str):
+        """改了生成逻辑就必须触发一次 build→deploy，否则线上不会更新。"""
+        trigger_block = deploy_workflow.split("concurrency:", 1)[0]
+        for name in ("scripts/build_feeds.py", "scripts/prerender.py", "assets/**"):
             assert name in trigger_block, f"push 触发器缺少 {name}"

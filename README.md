@@ -82,21 +82,18 @@ ai-news-radar-enhanced/
 ├── scripts/                       # 只放可执行入口
 │   ├── update_news.py            # 数据更新入口（CI 调用）
 │   ├── prerender.py              # 静态预渲染
+│   ├── build_feeds.py            # 生成 llms.txt 与三版 RSS
+│   ├── notify_ci.py              # 失败/陈旧告警
 │   └── probe_aihot.py            # 信源探测工具
-├── tools/ci/                      # CI 运维脚本
-│   ├── cleanup_artifacts.sh      # 定时清理 Actions artifact
-│   └── retry_transient_failure.sh # 瞬时故障自动重跑判定
-├── data/                         # 只放前端会 fetch 的 5 个 JSON
-│   ├── latest-24h.json
+├── data/                         # 管道产物（全部 .gitignore，不进 git）
+│   ├── latest-24h.json           # 由 artifact 交给 build 作业部署
 │   ├── latest-24h-all.json
 │   ├── source-status.json
 │   ├── waytoagi-7d.json
-│   └── trends.json
-│   # archive.json / trend_history.json / title-zh-cache.json 为管道状态，
-│   # 由 update-news.yml 在 pipeline-state 分支上维护，不进主干
+│   └── archive.json / trend_history.json / title-zh-cache.json / fetch_health.json
+│       # 跨轮状态，走 Actions cache
 ├── docs/                          # history/ 历史记录，maintenance/ 运维诊断
-├── examples/hot-ticker/           # 独立示例组件（主站不引用）
-├── tests/                         # 业务单测；tests/ci/ 为 CI 脚本测试替身
+├── tests/                         # 业务单测
 ├── index.html                    # 前端入口（GitHub Pages 发布，预渲染目标）
 ├── requirements.txt
 └── .github/workflows/update-news.yml
@@ -182,23 +179,16 @@ python scripts/prerender.py --data data/latest-24h.json --html index.html \
 
 **预渲染做了什么**：
 1. 注入真实 `<title>` / `description` / Open Graph / Twitter Card / JSON-LD `ItemList`（搜索引擎与分享卡片可读）。
-2. 内联首屏数据为 `<script id="__PRERENDER_DATA__" type="application/json">`，前端可直接读取，省去首屏一次 fetch。
-3. 在 `#prerender-root` 容器输出服务端渲染的新闻列表，首屏无需等待 JS。
+2. 在 `#prerender-root` 容器输出服务端渲染的新闻列表，首屏无需等待 JS。
 
-脚本**幂等**：通过 HTML 注释标记定位注入区，可被每小时 CI 重复调用而不会累积重复内容。首次运行若模板里没有标记，会自动在 `</head>` 前与 `<body>` 后插入。
+> 曾经还会内联一份 `<script id="__PRERENDER_DATA__">`（约 22.8 KB/请求）"供前端直接读取"，
+> 但前端从未读取它 —— 首屏数据一直由 `app.js` 自己 fetch。2026-12 已移除：要么真 hydrate，要么别带。
 
-**前端配合（可选但推荐）**，在你的 `app.js` 初始化处加入：
+脚本**幂等**：通过 HTML 注释标记定位注入区，可被每轮 CI 重复调用而不会累积重复内容。首次运行若模板里没有标记，会自动在 `</head>` 前与 `<body>` 后插入。
+
+**前端配合**：`app.js` 渲染完成后移除服务端占位列表即可：
 
 ```js
-// 优先使用预渲染内联数据，避免首屏再发一次 fetch
-function getInitialData() {
-  const el = document.getElementById("__PRERENDER_DATA__");
-  if (el) {
-    try { return JSON.parse(el.textContent); } catch (_) {}
-  }
-  return null;
-}
-// 客户端渲染完成后，移除服务端占位列表
 function clearPrerender() {
   const root = document.getElementById("prerender-root");
   if (root) root.remove();
@@ -213,12 +203,11 @@ function clearPrerender() {
 
 ### 7.1 GitHub Pages
 
-1. 仓库 **Settings → Pages**，Source 选择 `Deploy from a branch`。
-2. 选择分支与目录（仓库根 `/` 或 `/docs`）。
-3. 每小时 Actions 会自动更新 `data/*.json` 与预渲染后的 `index.html` 并 push，Pages 自动重新发布。
-4. 自定义域名：在仓库根放 `CNAME` 文件（内容为你的域名，如 `news.my-tv.eu.cc`），并在 DNS 配置 CNAME 记录指向 `<user>.github.io`。
+1. 仓库 **Settings → Pages**，Source 选择 **`GitHub Actions`**（不是 `Deploy from a branch` —— 选错会导致"部署成功但线上永远是旧站点"）。
+2. `update-news.yml` 的 `build` 作业会把 `_site` 作为 Pages artifact 上传，`deploy` 作业发布它；不需要在仓库里放任何部署分支。
+3. 自定义域名：`build` 作业每次都会把 `CNAME`（`news.my-tv.eu.cc`）写进 `_site`，同时在 DNS 配置 CNAME 记录指向 `<user>.github.io`。
 
-> 当前部署：https://news.my-tv.eu.cc/ 。务必确认 Workflow 的 `--html` 路径与 Pages 发布目录一致。
+> 当前部署：https://news.my-tv.eu.cc/ 。`verify` 作业会核对线上 `generated_at` 是否等于本次发布的值，不一致即标红。
 
 ### 7.2 Vercel / Netlify / Cloudflare Pages
 
@@ -337,39 +326,34 @@ curl http://localhost:8000/health
 
 ## 九、GitHub Actions 自动化
 
-工作流 `.github/workflows/update-news.yml` 每小时执行：
+`update-news.yml` 是唯一的自动发布流水线，一条链做完「抓取 → 构建 → 部署 → 校验」：
 
-1. Checkout → 安装依赖 → 跑 `pytest`
-2. （可选）从 `FOLLOW_OPML_B64` 解码私有 OPML
-3. **从 `pipeline-state` 分支恢复去重归档**（`archive.json` / `title-zh-cache.json`）
-4. `scripts/update_news.py` 采集并生成 `data/*.json`
-5. **数据质量校验**：条目数 < 3、数据超 6 小时未更新、信源成功率 < 30%、
-   **AI 处理层覆盖率 < 5%** 均直接失败（`scripts/validate_data.py`）
-6. **`scripts/prerender.py` 预渲染** `index.html`
-7. **语义级变化检测**（`scripts/snapshot_fingerprint.py`）：剔除 `generated_at`
-   后内容与 HEAD 完全一致则跳过提交
-8. Commit & push `data/*.json` + `index.html`
-9. **把归档写回 `pipeline-state`**（不进入 `main` 历史）
-10. **数据陈旧看门狗**：本次运行成功但数据仍过期 → 企微告警
-11. **失败告警**：任意步骤失败 / 取消 / 超时 → 企微告警
+| 作业 | 做什么 |
+|---|---|
+| `update` | Checkout → 跑 `pytest` → 从 Actions cache 恢复跨轮状态 → `scripts/update_news.py` → 数据质量校验（条目数 < 3、超 6 小时未更新、信源成功率 < 30%、AI 层覆盖率 < 5% 均失败）→ 保存 cache → 上传 `site-data` artifact → 陈旧看门狗 |
+| `build` | 下载 `site-data`（代码 push 时改为复用最近一次成功运行的数据 / 线上快照）→ `prerender.py` → `build_feeds.py` → 组装 `_site` 并做发布前校验（JSON 可解析、RSS 良构、CNAME、体积上限） |
+| `deploy` | `actions/deploy-pages` 发布 `_site` |
+| `verify` | 清 Cloudflare 边缘缓存（配置了 `CF_API_TOKEN`/`CF_ZONE_ID` 时）→ 重试核对线上 `generated_at` == 本次发布的值 |
+| `notify` | 任意作业失败 / 取消 → 企微告警（`if: always() && (failure() || cancelled())`） |
+
+**数据不进 git**：`data/` 下所有产物都在 `.gitignore` 里。跨轮状态走 Actions cache，
+前端要 fetch 的 4 个 JSON 走 artifact 交给 build 作业部署 —— 仓库历史不再随更新膨胀。
 
 **启用步骤**：
 1. 仓库 **Settings → Secrets and variables → Actions** 配置所需 secret（见下表）。
-2. **Settings → Actions → General → Workflow permissions** 选 **Read and write permissions**（CI 需要 push）。
+2. **Settings → Pages → Source** 选 **GitHub Actions**（不是 Deploy from a branch）。
 3. 手动触发一次：**Actions → Update AI News Snapshot → Run workflow**，确认全绿。
 
 ### 9.1 长期无人值守运行要点
 
-本项目按「长期自动跑、无需人工干预」设计，关键约定如下：
-
 | 机制 | 位置 | 作用 |
 |---|---|---|
-| `cancel-in-progress: false` | workflow `concurrency` | 单趟流水线实测约 20 分钟，而 cron 每小时触发。**必须为 false**，否则下一小时的调度会取消正在运行的那一趟，数据可能永远更新不完。 |
-| `timeout-minutes: 40` | workflow `jobs.update` | 高于实测 20 分钟，留足余量避免被强杀。 |
-| 无实质变化跳过提交 | `scripts/snapshot_fingerprint.py` | `data/latest-24h*.json` 合计约 6.8 MB。若不抑制，`generated_at` 每次变化都会产生一次提交，约 1200 次后 `.git` 会膨胀到 GB 级。 |
+| `cancel-in-progress: false` | workflow `concurrency` | 单趟流水线实测数分钟，而调度每 15 分钟一次。**必须为 false**，否则新调度会腰斩正在运行的那一趟。 |
+| `timeout-minutes: 30` / 步骤 20 | workflow `jobs.update` / `Update data` | job 超时高于步骤超时；即使未来某处再引入无界等待，也只损失这一步。 |
+| 抓取硬超时 + 熔断 | `core/fetch/__init__.py` | 单源 45 s（慢源 90 s）硬截止；连续 3 次失败熔断 6 小时（状态存 `fetch_health.json`，随 cache 跨轮）。 |
+| 不提交数据 | artifact + cache | 历史事故：每轮提交 9.9 MB，225 天把仓库撑到 1.94 GB；96 轮/天 × 1.3 MB 会在 37 天内撞上 5 GB 上限。 |
 | AI 层看门狗 | `scripts/validate_data.py` | 抓取成功 ≠ 处理成功。OpenRouter 配额耗尽时管道**不会抛异常**，只会安静地退化为未加工的原始条目。看门狗使该故障显式失败并触发告警。 |
-| rebase / push 失败即失败 | workflow 提交步骤 | 不吞错误。工作区有未暂存改动时 `pull --rebase` 会失败，必须先 `git stash` 清理。 |
-| 归档走独立分支 | `pipeline-state` | `archive.json` 约 14 MB 且只用于去重，**绝不能进 `main`**（会永久膨胀仓库历史）。现在由 CI 每轮从该分支恢复、处理后再写回。 |
+| 独立陈旧看门狗 | `staleness-watchdog.yml` | 读线上 `generated_at`；主流水线本身没跑起来时，它是唯一的发现手段。 |
 
 ### 9.2 通知与告警（企业微信）
 

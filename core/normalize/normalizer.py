@@ -202,6 +202,23 @@ def contains_any_keyword(haystack: str, keywords: list[str]) -> bool:
     return False
 
 
+def is_relevant_tophub_board(source: str) -> bool:
+    """TopHub 首页聚合 50+ 个板块，只保留 AI / 科技相邻的那些。
+
+    实测（2026-12）：tophub 一轮 1445 条里 120 条是虎扑 NBA、108 条虎扑步行街、
+    77 条淘宝热销、62 条京东热销、91 条微博热搜 —— 「全部」模式 90% 是这类噪声。
+    判定依据是板块名（``source`` 形如 ``"淘宝 ‧ 天猫 · 热销总榜"``），与
+    ``is_ai_related_record`` 对 tophub 用的同一套关键词，保证 items_ai 与
+    items_all 不会出现两套口径。
+    """
+    source_l = str(source or "").lower()
+    if not source_l:
+        return False
+    if contains_any_keyword(source_l, TOPHUB_BLOCK_KEYWORDS):
+        return False
+    return contains_any_keyword(source_l, TOPHUB_ALLOW_KEYWORDS)
+
+
 def contains_meaningful_ai_signal(haystack: str) -> bool:
     h = haystack.lower()
     if MEANINGFUL_EN_SIGNAL_RE.search(h):

@@ -3,16 +3,14 @@
 
 读取 data/latest-24h.json，把前 N 条新闻渲染进 index.html：
   1. 注入真实 <title>/description/Open Graph/Twitter Card + JSON-LD ItemList（SEO 可收录）
-  2. 内联首屏数据为 <script id="__PRERENDER_DATA__" type="application/json">，
-     前端可优先读取它而非再发一次 fetch（去掉首屏一跳）
-  3. 在 #prerender-root 容器输出服务端渲染的新闻列表，首屏无需等待 JS
+  2. 在 #prerender-root 容器输出服务端渲染的新闻列表，首屏无需等待 JS
 
-幂等：通过 HTML 注释标记定位注入区，可被每小时 CI 重复调用而不会累积垃圾。
+（2026-12 移除：曾把前 30 条以 `<script id="__PRERENDER_DATA__">` 内联进 HTML，
+约 22.8 KB/请求。实测前端从未读取它 —— 它只是"看起来像 hydrate"的死重量，
+首屏数据仍由 app.js 自己 fetch。要么真 hydrate，要么别带；这里选了别带。）
+
+幂等：通过 HTML 注释标记定位注入区，可被每轮 CI 重复调用而不会累积垃圾。
 首次运行若模板里没有标记，会在 </head> 前与 <body> 后自动插入标记。
-
-前端配合（可选但推荐）：
-  - JS 初始化时先尝试读取 #__PRERENDER_DATA__ 的 JSON 作为首屏数据；
-  - hydrate 完成后再清空/覆盖 #prerender-root。
 
 用法：
     python scripts/prerender.py --data data/latest-24h.json --html index.html --top 30
@@ -31,7 +29,6 @@ from pathlib import Path
 logger = logging.getLogger("prerender")
 
 HEAD_MARK = ("<!-- PRERENDER:HEAD -->", "<!-- /PRERENDER:HEAD -->")
-DATA_MARK = ("<!-- PRERENDER:DATA -->", "<!-- /PRERENDER:DATA -->")
 ITEMS_MARK = ("<!-- PRERENDER:ITEMS -->", "<!-- /PRERENDER:ITEMS -->")
 
 SITE_NAME = "AI Signal Board"
@@ -75,7 +72,7 @@ def _wrap(marker: tuple[str, str], content: str) -> str:
 
 
 def ensure_markers(doc: str) -> str:
-    """确保三组标记存在；缺失则在合适锚点插入空标记区。"""
+    """确保标记存在；缺失则在合适锚点插入空标记区。"""
     if HEAD_MARK[0] not in doc:
         block = _wrap(HEAD_MARK, "")
         if "</head>" in doc:
@@ -84,8 +81,6 @@ def ensure_markers(doc: str) -> str:
             doc = block + "\n" + doc
 
     inject = ""
-    if DATA_MARK[0] not in doc:
-        inject += _wrap(DATA_MARK, "") + "\n"
     if ITEMS_MARK[0] not in doc:
         inject += '<div id="prerender-root">\n' + _wrap(ITEMS_MARK, "") + "\n</div>\n"
     if inject:
@@ -201,19 +196,6 @@ def build_items(items: list[dict]) -> str:
     return "\n".join(cards)
 
 
-def build_data(payload: dict, items: list[dict]) -> str:
-    slim = {
-        "generated_at": payload.get("generated_at"),
-        "total_items": payload.get("total_items", len(items)),
-        "items": items[:30],
-    }
-    return (
-        '<script id="__PRERENDER_DATA__" type="application/json">'
-        + _json_for_script(slim)
-        + "</script>"
-    )
-
-
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     ap = argparse.ArgumentParser(description="Static prerender for AI News Radar")
@@ -255,7 +237,6 @@ def main() -> int:
     doc = strip_seo(doc)
     doc = update_title(doc, title_tag)
     doc = fill(doc, HEAD_MARK, build_head(items, generated_at, og_image=og_image, base_url=base_url))
-    doc = fill(doc, DATA_MARK, build_data(payload, items))
     doc = fill(doc, ITEMS_MARK, build_items(items))
 
     out_path.write_text(doc, encoding="utf-8")

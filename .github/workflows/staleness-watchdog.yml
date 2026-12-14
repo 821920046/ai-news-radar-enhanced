@@ -7,8 +7,9 @@ name: Data Staleness Watchdog
 # 出问题，更新流程根本不会启动，那么任何写在它内部的检查都永远不会触发 ——
 # 而这恰恰是「新闻一直不能更新」最严重的一种情形。
 #
-# 本工作流只读仓库当前发布的数据，判断其是否过期，过期即企业微信告警。
-# 它不依赖 update-news.yml，因此两者的失败模式相互独立。
+# 本工作流拉取线上站点当前服务的数据，判断其是否过期，过期即企业微信告警。
+# 它不依赖 update-news.yml，因此两者的失败模式相互独立；判断依据是
+# 「用户实际拿到的 generated_at」，而不是仓库里某份文件的时间戳。
 
 on:
   schedule:
@@ -43,6 +44,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      # 快照来源：线上站点。主流水线自 2026-12 起不再把数据提交进 git，
+      # 所以不能读仓库里的 data/。读线上还顺带覆盖了「部署成功但 CDN 未刷新」
+      # 这类只影响用户可见内容的故障 —— 判断依据是用户实际看到的 generated_at。
+      # 拉取失败不在这里失败：文件缺失会被 notify_ci.py 判为 stale 并告警。
+      - name: Fetch published snapshot
+        run: |
+          set -uo pipefail
+          mkdir -p data
+          curl -fsSL --max-time 60 \
+            -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+            "https://news.my-tv.eu.cc/data/latest-24h.json?cb=${GITHUB_RUN_ID:-$(date +%s)}" \
+            -o data/latest-24h.json \
+            || echo "::warning::无法从线上取回快照（将按数据缺失处理并告警）"
 
       # 退出码约定：0 = 数据新鲜（正常）；1 = 数据过期（已尝试告警，标记运行失败以便被发现）
       - name: Check data freshness

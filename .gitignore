@@ -27,10 +27,16 @@ test-results/
 .claude/
 .workbuddy-ai/
 
-# 管道状态：由 update-news.yml 在 pipeline-state 分支上维护，不进主干
+# 管道产物：由 update-news.yml 在 job 之间用 Actions artifact / cache 传递，
+# 不进 git（每轮 ~2 MB，历史实测 225 天把仓库撑到 1.94 GB）
 data/archive.json
 data/trend_history.json
 data/title-zh-cache.json
+data/fetch_health.json
+data/latest-24h.json
+data/latest-24h-all.json
+data/source-status.json
+data/waytoagi-7d.json
 
 # 本地工具配置
 .idea/

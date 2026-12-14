@@ -4,8 +4,13 @@ name: Daily Digest Push
 #
 # 为什么单独一个工作流：主流水线靠 cron 整点命中北京时间 07:00 来推送，
 # 一旦 Actions 排队超过 1 小时，当天推送就永久错过（没有补发、没有告警）。
-# 本工作流只 checkout + 读快照 + 发一条消息，大约 30 秒，几乎不可能被排队
-# 挤掉；23:30 UTC（北京 07:30）运行，给 23:00 那轮流水线留出提交快照的时间。
+# 本工作流只拉取线上快照 + 发一条消息，大约 30 秒，几乎不可能被排队
+# 挤掉；23:30 UTC（北京 07:30）运行，给 23:00 那轮流水线留出发布时间。
+#
+# 数据来源：线上 `https://news.my-tv.eu.cc/data/latest-24h.json`。
+# 2026-12 起主流水线不再把数据提交进 git（改走 Actions artifact，见
+# update-news.yml 顶部注释），所以这里不能再去读仓库里的 `data/`。
+# 读线上反而更贴近用户实际看到的内容：CDN 缓存未刷新之类的故障也会被暴露。
 #
 # 与主流水线的分工（重要）：主流水线内的同一条推送路径已设为
 # WEBHOOK_MODE=none，**发送方只能有一个**，否则同一天会推两次。
@@ -40,7 +45,18 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # 快照由主流水线每小时提交到 main；这里读的就是最新一份。
+      # 快照取线上已发布的那一份（主流水线产出的 artifact 已部署到站点）。
+      # 拉取失败即 job 失败：宁可这次不推，也不能推一份过期/残缺的数据。
+      - name: Fetch published snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          curl -fsSL --max-time 60 \
+            -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' \
+            "https://news.my-tv.eu.cc/data/latest-24h.json?cb=${GITHUB_RUN_ID:-$(date +%s)}" \
+            -o data/latest-24h.json
+          python3 -c "import json;d=json.load(open('data/latest-24h.json',encoding='utf-8'));print('snapshot generated_at:',d.get('generated_at'),'items:',len(d.get('items_ai') or []))"
+
       - name: Send daily digest
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
@@ -48,6 +64,4 @@ jobs:
           # 强制发送：本工作流自己就是定时器，不需要再靠小时门控。
           # 反过来说：**不要**在别处再开一条发送路径。
           WEBHOOK_FORCE: "1"
-        run: |
-          test -f data/latest-24h.json || { echo "::error::main 上没有最新快照，先确认主流水线是否正常"; exit 1; }
-          python scripts/send_daily_digest.py --data data/latest-24h.json
+        run: python scripts/send_daily_digest.py --data data/latest-24h.json

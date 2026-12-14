@@ -8,14 +8,19 @@ Project: AI 新闻聚合 → 情报系统。Python CLI 管线 + FastAPI + 纯静
 core/          ← 全部实现（signal_score / trend_engine / agents / pipeline / fetch / normalize / dedup）
 api/           ← FastAPI（app.py + routes.py），可选服务，与静态站独立
 config/        ← 全部配置（sources / score_weights / model_config 三个 YAML + topic_rules.json）
-scripts/       ← 只放可执行入口：update_news.py / prerender.py / probe_aihot.py
-tools/ci/      ← CI 运维 shell 脚本（artifact 清理、瞬时故障重跑）
-data/          ← 只放前端要 fetch 的 5 个 JSON；管道状态在 pipeline-state 分支
-tests/         ← 业务单测；tests/ci/ 放 CI 脚本的测试替身
+scripts/       ← 只放可执行入口：update_news.py / prerender.py / build_feeds.py / notify_ci.py
+data/          ← 管道产物（4 个前端 JSON + 状态文件），全部 .gitignore；由 Actions artifact / cache 在 job 间传递
+tests/         ← 业务单测
 docs/          ← 文档；docs/history/ 历史记录，docs/maintenance/ 运维诊断
-examples/      ← 与主站无依赖关系的独立示例组件
 skills/        ← Agent Skill 定义
 ```
+
+## 流水线与发布（2026-12 起）
+
+`update-news.yml` 是**唯一**的自动发布流水线（update → build → deploy → verify → notify）。
+数据不再提交进 git：update 作业产出 artifact，build 作业消费并部署 Pages。
+另有两条独立小工作流：`daily-digest.yml`（每日推送）、`staleness-watchdog.yml`（数据陈旧看门狗），
+二者都直接读线上 `https://news.my-tv.eu.cc/data/latest-24h.json`。
 
 ## 核心模块职责
 
@@ -81,5 +86,5 @@ pip install -r requirements.txt
 - 不要修改 `docs/` 目录（产品文档）
 - 不要修改 `skills/` 目录（Agent Skill 定义）
 - 前端代码（index.html / assets/）不在此工作范围
-- `.gitignore` 中的 `feeds/follow.opml` 和 `data/` 不提交
+- `.gitignore` 中的 `feeds/follow.opml` 与 `data/` 下全部产物不提交
 - 不要提交 `.pyc` 缓存文件

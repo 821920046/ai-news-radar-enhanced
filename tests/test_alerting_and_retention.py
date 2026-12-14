@@ -409,9 +409,17 @@ def test_standalone_watchdog_workflow_exists_and_is_scheduled():
 
 
 def test_main_workflow_alerts_on_any_non_success():
-    """`if: failure()` 匹配不到 cancelled / timed_out，必须用 !success()。"""
+    """`if: failure()` 匹配不到 cancelled / timed_out，必须把两者都覆盖。
+
+    告警 job 的 needs 里包含 update，而 update 在 push 事件下会被 skip；
+    所以条件必须带 always()，否则失败时会因为依赖被 skip 而整条告警被跳过。
+    """
     text = WORKFLOW.read_text(encoding="utf-8")
-    assert "!success()" in text, "失败告警必须覆盖 cancelled / timed_out"
+    notify = text.split("  notify:", 1)[1]
+    assert "always()" in notify, "告警作业必须用 always() 覆盖 skipped 依赖"
+    assert "!success()" in notify or ("cancelled()" in notify and "failure()" in notify), (
+        "失败告警必须覆盖 cancelled / timed_out"
+    )
     assert "if: failure() && env.WEBHOOK_URL" not in text, (
         "不得用 `failure() && WEBHOOK_URL != ''`：未配置 webhook 时整个告警步骤会被跳过"
     )
@@ -424,12 +432,22 @@ def test_main_workflow_has_staleness_watchdog_step():
 
 
 def test_pipeline_state_is_actually_read_and_written():
-    """注释曾声称归档由 pipeline-state 维护，但没有任何代码读写它 —— 归档因此丢失。"""
+    """跨轮状态（归档/翻译缓存/趋势历史/熔断）必须真的被保存与恢复。
+
+    历史事故：注释声称归档由 pipeline-state 分支维护，但没有任何代码读写它 ——
+    归档因此每轮丢失。现在状态改走 Actions cache，这里守住同一件事：
+    读、写两侧都列出同一组路径，缺一个都会让那份状态每轮归零。
+    """
     text = WORKFLOW.read_text(encoding="utf-8")
-    assert "Restore dedupe archive" in text, "缺少归档恢复步骤"
-    assert "Persist dedupe archive" in text, "缺少归档保存步骤"
-    assert "git show FETCH_HEAD:data/archive.json" in text, "恢复必须真的取归档内容"
-    assert "refs/heads/pipeline-state" in text, "保存必须真的推回该分支"
+    assert "actions/cache/restore@v4" in text, "缺少状态恢复步骤"
+    assert "actions/cache/save@v4" in text, "缺少状态保存步骤"
+    for name in (
+        "data/archive.json",
+        "data/trend_history.json",
+        "data/title-zh-cache.json",
+        "data/fetch_health.json",
+    ):
+        assert text.count(name) >= 2, f"{name} 必须同时出现在 restore 与 save 两侧"
 
 
 def test_archive_is_never_staged_into_main():

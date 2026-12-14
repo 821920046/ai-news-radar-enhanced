@@ -18,6 +18,7 @@ except ModuleNotFoundError:
     feedparser = None
 
 from core.models import BROWSER_UA, RawItem
+from core.normalize.normalizer import is_relevant_tophub_board
 from core.utils import (
     extract_image_url_from_feed_entry,
     first_non_empty,
@@ -327,6 +328,10 @@ def fetch_tophub(session: requests.Session, now: datetime) -> list[RawItem]:
         source_name = maybe_fix_mojibake(source_name)
         board_name = maybe_fix_mojibake(board_name)
         source = f"{source_name} · {board_name}" if board_name else source_name
+        # 非 AI/科技板块（淘宝热销、虎扑 NBA、微博热搜…）直接跳过：
+        # 它们只会灌进 items_all，把「全部」模式变成热销榜拼盘。
+        if not is_relevant_tophub_board(source):
+            continue
 
         for a in block.select(".cc-cd-cb-l a"):
             href = a.get("href", "").strip()
