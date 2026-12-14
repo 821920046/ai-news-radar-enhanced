@@ -66,6 +66,21 @@ def test_every_script_referenced_by_a_workflow_exists():
     assert not missing, "workflow 引用了不存在的脚本：\n" + "\n".join(missing)
 
 
+def test_downstream_jobs_are_not_killed_by_a_skipped_ancestor():
+    """push 事件下 update 会被 skip；deploy/verify 必须显式声明条件。
+
+    实测事故（run 49312257076）：build 绿、github-pages artifact 也上传成功，
+    但 deploy/verify 全是 skipped —— 因为 GitHub 的隐式 `success()` 把
+    「依赖链里有 skipped 作业」判为不成立。整条发布链静默失效，而运行结论
+    仍是绿色。这类故障只能靠断言守住。
+    """
+    data = yaml.safe_load((WORKFLOW_DIR / "update-news.yml").read_text(encoding="utf-8"))
+    for job_id in ("build", "deploy", "verify", "notify"):
+        cond = str(data["jobs"][job_id].get("if", ""))
+        assert "always()" in cond, f"{job_id} 必须显式使用 always()，否则 skipped 的 update 会让它被跳过"
+    assert "needs.build.result == 'success'" in str(data["jobs"]["deploy"].get("if", ""))
+
+
 def test_workflow_run_triggers_point_at_real_workflows():
     """workflow_run 的 workflows 列表必须逐字匹配目标工作流的 name:。"""
     names = set()

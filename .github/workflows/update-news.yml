@@ -342,6 +342,10 @@ jobs:
   # ── 3. 部署 ──────────────────────────────────────────────────────────────
   deploy:
     needs: [build]
+    # 必须显式写条件：push 事件下 update 是 skipped，而 GitHub 的隐式
+    # `success()` 会把「祖先里有 skipped」判为不成立 —— 不写的话部署会被
+    # 静默跳过（实测 run 49312257076：build 绿、deploy/verify 全 skipped）。
+    if: ${{ always() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -362,6 +366,8 @@ jobs:
   # "部署成功"与"线上生效"长期不一致而全程绿灯。这里核对线上真正被服务的内容。
   verify:
     needs: [build, deploy]
+    # 同 deploy：显式条件，避免 skipped 的 update 把整条链判死。
+    if: ${{ always() && needs.build.result == 'success' && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
