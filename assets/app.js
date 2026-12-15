@@ -295,11 +295,13 @@ function renderStats(payload) {
 
   function articleRows(items, limit) {
     // 字段名必须与生产端一致：
-    //   hotness_score（core/pipeline 写入），不是 hotness
-    //   meta.stars_today / meta.total_stars（GitHub 热榜），不是 stars
+    //   importance_score（core/utils.add_importance_scores，统一口径 0-100）
+    //   hotness_score（core/pipeline 写入，来源站内热度 0-1000）
+    //   meta.stars_today / meta.total_stars（GitHub 热榜）
     // 写错的后果不是报错，而是两个分支永远不成立、排序恒等退化成
     // signal_score，GitHub 热榜的 star 数被静默忽略。
     const scoreOf = (it) => {
+      if (it.importance_score != null) return Number(it.importance_score) || 0;
       if (it.hotness_score != null) return Number(it.hotness_score) || 0;
       const meta = it.meta || {};
       if (meta.stars_today != null) return Number(meta.stars_today) || 0;
@@ -738,11 +740,14 @@ function getFilteredItems() {
     return hay.includes(q);
   });
 
-  // 开源热榜始终按热度排序
+  // 开源热榜按 star 驱动，始终用 hotness_score；其余一律用统一口径
+  // importance_score（= 0.6×signal + 0.4×hotness/10，与卡片分数同一个数），
+  // 保证「卡片上写的分」和「列表排的序」是同一件事。
   if (state.sortBy === "hot" || state.category === "开源热榜") {
+    const byStar = state.category === "开源热榜";
     items = [...items].sort((a, b) => {
-      const sa = a.hotness_score || 0;
-      const sb = b.hotness_score || 0;
+      const sa = byStar ? (a.hotness_score || 0) : (a.importance_score ?? a.hotness_score ?? 0);
+      const sb = byStar ? (b.hotness_score || 0) : (b.importance_score ?? b.hotness_score ?? 0);
       if (sb !== sa) return sb - sa;
       return (b.published_at || "").localeCompare(a.published_at || "");
     });
@@ -836,7 +841,12 @@ function renderItemNode(item) {
   discussionEl.textContent = signalParts.join(" · ");
 
   const scoreEl = node.querySelector(".card-score span:last-child");
-  scoreEl.textContent = item.signal_score || Math.min(99, Math.max(60, Math.round(60 + (item.hotness_score || 0) / 25)));
+  // 卡片分数与「热门」排序用同一个数（importance_score），不再出现
+  // 「写着 66 的排在写着 61 的下面」。老快照没有该字段时退回旧逻辑。
+  scoreEl.textContent =
+    item.importance_score != null
+      ? item.importance_score
+      : item.signal_score || Math.min(99, Math.max(60, Math.round(60 + (item.hotness_score || 0) / 25)));
 
   // 渲染合并的其它信源徽章
   const sourcesContainer = node.querySelector(".card-sources-container");

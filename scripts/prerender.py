@@ -180,7 +180,10 @@ def build_items(items: list[dict]) -> str:
         url = _safe_url(it.get("url") or "#")
         source = _esc(it.get("source") or it.get("site_name") or "")
         level = _esc(it.get("signal_level") or "")
-        score = _esc(it.get("signal_score") if it.get("signal_score") is not None else "")
+        raw_score = it.get("importance_score")
+        if raw_score is None:
+            raw_score = it.get("signal_score")
+        score = _esc(raw_score if raw_score is not None else "")
         tldr = _esc(it.get("tldr") or "")
         sub = f'<div class="ps-en">{en}</div>' if en else ""
         tldr_html = f'<p class="ps-tldr">{tldr}</p>' if tldr else ""

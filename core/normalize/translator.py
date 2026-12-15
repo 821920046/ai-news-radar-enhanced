@@ -172,6 +172,13 @@ INDEX_TRANSLATE_MODEL = (
 INDEX_TRANSLATE_USER_AGENT = "Index-Translate-Client/1.0"
 # 单条请求超时。实测 2.8-13s，偶发更长；留足余量但别拖到 job 超时。
 INDEX_TRANSLATE_TIMEOUT = int(os.environ.get("INDEX_TRANSLATE_TIMEOUT") or 45)
+# 描述翻译阶段的单次请求超时上限（秒）。
+# 实测 run 49566944534：该阶段总预算 30s，而请求超时直接取了「剩余预算」= 30s，
+# 于是**一个**挂住的请求就把整段预算吃光 —— 日志「成功 0/40 条」且白等 30 秒。
+# 正常批次 7-9s 返回，把单次超时钉在 15s 才能在一次挂起后还有余量重试。
+INDEX_TRANSLATE_DESC_REQUEST_TIMEOUT = float(
+    os.environ.get("INDEX_TRANSLATE_DESC_TIMEOUT") or 15
+)
 # Index-Translate 阶段的墙上时钟子预算（秒）。它独占这份预算，剩余留给 OpenRouter。
 # 8 条/批实测 2.8-13s，80 条标题 = 10 批 ≈ 30-130s，180s 足够并含重试余量。
 INDEX_TRANSLATE_BUDGET_SECONDS = float(
@@ -755,13 +762,17 @@ def _run_index_translate_descriptions(
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 break
-            # 单次请求超时不超过剩余预算，避免 45s 的请求把 30s 预算拖成 70s
+            # 单次请求超时取「剩余预算」与 15s 的较小值：既不越界（30s 预算
+            # 不会拖成 70s），也不会让一个挂起的请求吃光整段预算（见常量注释）。
             results = _ai_translate_batch_index(
                 session,
                 [desc for _, _, desc in batch],
                 system_prompt=INDEX_TRANSLATE_DESC_SYSTEM_PROMPT,
                 max_tokens=max(220 * len(batch), 1024),
-                timeout=max(5, min(INDEX_TRANSLATE_TIMEOUT, remaining)),
+                timeout=max(
+                    5.0,
+                    min(INDEX_TRANSLATE_DESC_REQUEST_TIMEOUT, remaining),
+                ),
             )
             if any(results):
                 break

@@ -239,8 +239,8 @@ def build_llms_txt(
         "| `site_name` / `source` | 信源站点 / 具体来源 |",
         "| `signal_score` | 多维信号分（0–100） |",
         "| `signal_level` | 分级 S/A/B/C |",
-        "| `signal_breakdown` | 五维细分：信源权重、技术深度、新颖度、传播速度、社区信号 |",
         "| `hotness_score` | 该内容在**其来源站内**的排位热度（0–1000），不是跨站热度 |",
+        "| `importance_score` | 统一排序/展示分（0–100）= 0.6×signal_score + 0.4×hotness_score/10；「热门」排序与卡片分数都用它 |",
         "| `tags` | 主题标签 |",
         "| `recommendation_reason` | 推荐理由 |",
         "",
@@ -325,12 +325,15 @@ def build_robots(base_url: str) -> str:
 
 
 def _select_hot_items(items: list[dict], limit: int) -> list[dict]:
-    """挑出「精选」：S/A 级优先，其次按 signal_score 降序。"""
+    """挑出「精选」：S/A 级优先，其次按 importance_score 降序。"""
     tier = {"S": 0, "A": 1, "B": 2, "C": 3, "": 4}
 
     def key(it: dict) -> tuple:
         lvl = str(it.get("signal_level") or "")
-        return (tier.get(lvl, 4), -float(it.get("signal_score") or 0))
+        score = it.get("importance_score")
+        if score is None:
+            score = it.get("signal_score")
+        return (tier.get(lvl, 4), -float(score or 0))
 
     return sorted(items, key=key)[:limit]
 

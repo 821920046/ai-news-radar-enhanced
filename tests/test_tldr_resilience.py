@@ -240,6 +240,36 @@ def test_run_index_translate_descriptions_populates_cache():
     assert cache[T.DESC_CACHE_PREFIX + "https://example.com/b"] == "中文描述二"
 
 
+def test_desc_translation_caps_single_request_timeout():
+    """单个挂起的请求不能吃光整段描述预算。
+
+    实测 run 49566944534：描述阶段预算 30s，而请求超时取了「剩余预算」= 30s，
+    一个挂起的请求把 30s 全吃掉 —— 日志「成功 0/40 条」，本轮描述一条没译。
+    """
+    items = [
+        {"title": "t", "url": f"https://example.com/{i}",
+         "description": "A long English description about AI chips and data centers."}
+        for i in range(4)
+    ]
+    cache = {}
+    timeouts: list[float] = []
+    calls = {"n": 0}
+
+    def fake_batch(session, titles, *, timeout=None, **kwargs):
+        timeouts.append(timeout)
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return [None] * len(titles)  # 模拟请求挂起超时
+        return [f"中文描述{i}" for i in range(len(titles))]
+
+    with patch.object(T, "_ai_translate_batch_index", side_effect=fake_batch), \
+            patch.object(T, "INDEX_TRANSLATE_DESC_REQUEST_TIMEOUT", 15):
+        n = T._run_index_translate_descriptions(object(), items, cache, budget_seconds=30)
+    assert n == 4, "超时后应重试并成功译出整批"
+    assert len(timeouts) == 2, f"应有 1 次重试，实际请求 {len(timeouts)} 次"
+    assert all(t <= 15 for t in timeouts), f"单次超时必须钉在 15s 内：{timeouts}"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-q"])
 

@@ -18,6 +18,7 @@ from core.models import SH_TZ, UTC, WAYTOAGI_DEFAULT, RawItem
 from core.logging_config import setup_logging
 from core.utils import (
     add_hotness_scores,
+    add_importance_scores,
     atomic_write_text,
     clean_title,
     create_session,
@@ -353,6 +354,12 @@ class Pipeline:
             signal_engine.score_batch(items_all)
         else:
             logger.info("[Pipeline] Stage 5/7: Skipped (signal_score_enabled=False)")
+
+        # 统一口径：importance = 0.6×signal + 0.4×(hotness/10)，0-100。
+        # 前端「热门」排序、卡片分数、精选挑选都只认它，不再各看一个字段。
+        # 必须在 Stage 5 之后（signal_score 此时才写入）。
+        add_importance_scores(items_ai)
+        add_importance_scores(items_all)
 
         # ── Stage 6: AI TL;DR ──────────────────────────────────────────────
         if self.ai_tldr_enabled:

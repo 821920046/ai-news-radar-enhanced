@@ -761,6 +761,50 @@ def add_hotness_scores(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return items
 
 
+# ── 统一排序/展示口径（importance）────────────────────────────────────────
+# 历史上有两套互不相干的"真值"：
+#   - `hotness_score`（0-1000，来源站内热度：GitHub stars / TopHub 阅读量 / 榜单位次）
+#     —— 前端「热门」排序实际按它排；
+#   - `signal_score`（0-100，5 维加权：信源权威 / 技术深度 / 新颖度 / 传播速度 / 社区）
+#     —— 卡片右上角显示的数字，以及精选/日报的挑选依据。
+# 实测 912 条快照上两者 Pearson r=0.459，Top20 只重合 3 条 —— 也就是说
+# 卡片上写着「66」的条目可能排在写着「61」的下面，用户看到的分数和列表顺序
+# 对不上。这里把两者合成**唯一**口径 importance（0-100）：
+#     importance = 0.6 × signal + 0.4 × min(100, hotness / 10)
+# signal 权重更高：它才是"这条新闻有多值得读"的多维判断；hotness 负责把
+# GitHub 热榜 / TopHub 爆款这类"当下确实很热"的条目往上顶。
+IMPORTANCE_SIGNAL_WEIGHT = 0.6
+IMPORTANCE_HEAT_WEIGHT = 0.4
+# hotness_score 的量纲是 0-1000，压到 0-100 才能和 signal_score 加权
+IMPORTANCE_HEAT_SCALE = 10.0
+
+
+def compute_importance(
+    signal_score: Any = None, hotness_score: Any = None
+) -> int:
+    """把 signal_score 与 hotness_score 合成 0-100 的唯一排序/展示分。"""
+    try:
+        signal = float(signal_score or 0)
+    except (TypeError, ValueError):
+        signal = 0.0
+    try:
+        heat = float(hotness_score or 0) / IMPORTANCE_HEAT_SCALE
+    except (TypeError, ValueError):
+        heat = 0.0
+    signal = max(0.0, min(100.0, signal))
+    heat = max(0.0, min(100.0, heat))
+    return int(round(IMPORTANCE_SIGNAL_WEIGHT * signal + IMPORTANCE_HEAT_WEIGHT * heat))
+
+
+def add_importance_scores(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """在每条记录上写入 `importance_score`（0-100）。原地修改并返回列表。"""
+    for item in items:
+        item["importance_score"] = compute_importance(
+            item.get("signal_score"), item.get("hotness_score")
+        )
+    return items
+
+
 def atomic_write_text(file_path: Any, text: str, encoding: str = "utf-8") -> None:
     """原子性地将文本写入文件，以防写入过程中断或崩溃导致文件坏掉。"""
     from pathlib import Path

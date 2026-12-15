@@ -376,7 +376,12 @@ def _is_opensource(item: dict) -> bool:
 
 
 def _hotness(item: dict) -> float:
-    """热度：优先 hotness/stars，其次 signal_score。"""
+    """热度：优先 importance_score（统一口径），其次 hotness/stars，最后 signal_score。"""
+    if item.get("importance_score") is not None:
+        try:
+            return float(item["importance_score"])
+        except (TypeError, ValueError):
+            pass
     for key in ("hotness", "stars", "star_count"):
         if item.get(key) is not None:
             try:
