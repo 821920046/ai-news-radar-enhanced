@@ -1,0 +1,12 @@
+name = "ai-news-radar-trigger"
+main = "dispatch-update.js"
+compatibility_date = "2026-01-01"
+
+# 每 10 分钟触发一次（144 次/天）。流水线单轮约 2–4 分钟，且 Worker 会跳过
+# 「已有运行中的流水线」的轮次，所以实际并发恒为 1。
+#
+# 想更省额度（OpenRouter 免费 10 key × 50 次/天，TL;DR 每轮只为新条目花请求）
+# 可以改成 "*/15 * * * *"（96 次/天）；想更勤可改 "*/5 * * * *"，
+# 但要注意 TL;DR 与翻译后端的免费额度。
+[triggers]
+crons = ["*/10 * * * *"]
