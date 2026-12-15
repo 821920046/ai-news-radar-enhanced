@@ -309,3 +309,36 @@ def test_pipeline_applies_tldr_cache_and_keeps_desc_cache(tmp_path):
     assert T.DESC_CACHE_PREFIX + first_url in saved, "description 缓存不应被标题裁剪删除"
     saved_tldr = json.loads((out / "tldr-cache.json").read_text(encoding="utf-8"))
     assert saved_tldr.get(first_url) == "缓存摘要"
+
+
+def test_cap_deadline_only_tightens_budget():
+    cursor = T._RouteCursor(["k1"], ["m1"], 100.0)
+    cursor.cap_deadline(500.0)
+    assert not cursor.out_of_budget(), "cap_deadline 不能放宽原有预算"
+    cursor.cap_deadline(0.0)
+    assert cursor.out_of_budget(), "cap_deadline 应能把预算收紧到立即耗尽"
+
+
+def test_desc_phase_only_translates_top_hotness_items():
+    items = [
+        {"title": f"t{i}", "url": f"https://example.com/{i}",
+         "description": f"English description number {i} with enough characters.",
+         "hotness_score": i}
+        for i in range(5)
+    ]
+    calls = []
+
+    def fake_batch(session, titles, **kwargs):
+        calls.append(list(titles))
+        return [f"中文描述{i}" for i in range(len(titles))]
+
+    cache = {}
+    with patch.object(T, "INDEX_TRANSLATE_DESC_MAX_ITEMS", 2), \
+            patch.object(T, "_ai_translate_batch_index", side_effect=fake_batch):
+        n = T._run_index_translate_descriptions(object(), items, cache, budget_seconds=30)
+    assert n == 2
+    # 只选 hotness 最高的两条（i=4、i=3）
+    assert len(calls) == 1 and len(calls[0]) == 2
+    assert T.DESC_CACHE_PREFIX + "https://example.com/4" in cache
+    assert T.DESC_CACHE_PREFIX + "https://example.com/3" in cache
+    assert T.DESC_CACHE_PREFIX + "https://example.com/0" not in cache

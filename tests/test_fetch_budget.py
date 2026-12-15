@@ -170,3 +170,19 @@ def test_cli_does_not_wait_for_timed_out_fetch_threads():
     src = (ROOT / "scripts" / "update_news.py").read_text(encoding="utf-8")
     assert "os._exit" in src, "CLI 入口必须显式 os._exit，否则僵尸抓取线程会阻塞进程退出"
     assert "sys.stdout.flush()" in src, "退出前必须 flush，否则最后几行日志会丢"
+
+
+def test_official_feeds_do_not_inherit_retry_storm():
+    """官方源并发抓取必须用无重试 session。
+
+    实测 run 49561296924：单个死 feed（rsshub.rssforever.com）在共享 session 的
+    Retry(total=3, read=3) 下 10s × 4 次 + 退避 ≈ 48s，把抓取阶段从 8s 拖到 57s。
+    """
+    import requests
+    from core.fetch import rss_fetcher
+
+    original = requests.Session()
+    clone = rss_fetcher._no_retry_session(original)
+    adapter = clone.get_adapter("https://example.com")
+    assert adapter.max_retries.total == 0
+    assert adapter.max_retries.read == 0

@@ -10,7 +10,9 @@ from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
 from urllib.parse import urljoin
+from urllib3.util.retry import Retry
 
 try:
     import feedparser
@@ -31,6 +33,26 @@ logger = logging.getLogger(__name__)
 # (connect, read) 秒。官方源一次要打 53 个 feed，并发完成时间 = 最慢的那个，
 # 所以单 feed 的超时必须压住，否则一个连不上的域名就能吃掉整个源的预算。
 OFFICIAL_FEED_TIMEOUT: tuple[float, float] = (5.0, 10.0)
+
+
+def _no_retry_session(session: requests.Session) -> requests.Session:
+    """返回不带自动重试的 session 副本（沿用调用方的 headers）。
+
+    官方源是 53 个 feed 并发抓取，完成时间 = 最慢的那个。共享 session 的
+    Retry(total=3, read=3) 会让**一个死 feed**把整源拖住：实测 run 49561296924 中
+    rsshub.rssforever.com 连续 ReadTimeout，10s × 4 次 + 退避 ≈ 48s，
+    整个抓取阶段 8s → 57s。单轮失败就失败，下一轮（15 分钟后）自然重试；
+    没有必要在单轮内把超时线性放大。
+    """
+    clone = requests.Session()
+    try:
+        clone.headers.update(session.headers)
+    except Exception:
+        pass
+    adapter = HTTPAdapter(max_retries=Retry(total=0, connect=0, read=0))
+    clone.mount("http://", adapter)
+    clone.mount("https://", adapter)
+    return clone
 
 
 def parse_anthropic_news_items(page_html: str, now: datetime) -> list[RawItem]:
@@ -217,6 +239,8 @@ def fetch_feed_as_official_items(
 def fetch_official_ai_updates(session: requests.Session, now: datetime) -> list[RawItem]:
     out: list[RawItem] = []
     tasks = []
+    # 并发抓取用无重试 session：一个死 feed 最多耗时单次超时，而不是 ×4 重试
+    session = _no_retry_session(session)
 
     # 1. 25+ RSS Feeds
     for feed in OFFICIAL_AI_FEEDS:

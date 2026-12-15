@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import threading
@@ -216,10 +217,15 @@ INDEX_TRANSLATE_BATCH_SYSTEM_PROMPT = (
 # 现在：description 也在 Index-Translate 阶段批量翻（同一份免费额度），
 # 结果按 URL 写入 title-zh-cache（前缀 desc::），每个条目一辈子只翻一次。
 DESC_CACHE_PREFIX = "desc::"
-# description 翻译阶段的墙上时钟子预算（秒）。有缓存后每轮只翻新条目的描述，
-# 通常 1-2 批即完成；首次冷启动约 6-8 批。
+# description 翻译阶段的墙上时钟子预算（秒）与每轮最多处理的条数。
+# description 是次要字段（Top 条目有 TL;DR 后会直接替换它），不值得为它拖慢整轮：
+# 实测 run 49561296924 冷启动时 655 条待译，90s 只译出 104 条且把 Stage 4 拉到
+# 335 秒。按 hotness 取前 N 条 + 30s 预算后，首轮 ~15-20s，之后有缓存只译新条目。
 INDEX_TRANSLATE_DESC_BUDGET_SECONDS = float(
-    os.environ.get("INDEX_TRANSLATE_DESC_BUDGET_SECONDS") or 90
+    os.environ.get("INDEX_TRANSLATE_DESC_BUDGET_SECONDS") or 30
+)
+INDEX_TRANSLATE_DESC_MAX_ITEMS = max(
+    0, int(os.environ.get("INDEX_TRANSLATE_DESC_MAX_ITEMS") or 40)
 )
 # 单条 description 送去翻译前截断到的字符数（摘要只需要前几句）
 INDEX_TRANSLATE_DESC_MAX_CHARS = 300
@@ -691,9 +697,20 @@ def _run_index_translate_descriptions(
     if budget_seconds <= 0:
         return 0
 
+    # 只翻译最值得看的前 N 条（按 hotness 降序）：description 是次要字段，
+    # 655 条全译既慢（实测 90s 只译出 104 条）又没必要。
+    if INDEX_TRANSLATE_DESC_MAX_ITEMS <= 0:
+        return 0
+    ordered = sorted(
+        items,
+        key=lambda it: int(it.get("hotness_score") or 0),
+        reverse=True,
+    )
     pending: list[tuple[dict[str, Any], str, str]] = []  # (item, cache_key, desc)
     seen: set[str] = set()
-    for item in items:
+    for item in ordered:
+        if len(pending) >= INDEX_TRANSLATE_DESC_MAX_ITEMS:
+            break
         desc = str(item.get("description") or "").strip()
         if not desc or len(desc) < 20 or has_cjk(desc) or not is_mostly_english(desc):
             continue
@@ -713,8 +730,8 @@ def _run_index_translate_descriptions(
     translated = 0
     consecutive_failures = 0
     logger.info(
-        "[Index-Translate] 描述翻译阶段开始：%d 条待译，预算 %.0fs，每批 %d 条",
-        len(pending), budget_seconds, BATCH_SIZE,
+        "[Index-Translate] 描述翻译阶段开始：%d 条待译（上限 %d），预算 %.0fs，每批 %d 条",
+        len(pending), INDEX_TRANSLATE_DESC_MAX_ITEMS, budget_seconds, BATCH_SIZE,
     )
     index = 0
     while index < len(pending):
@@ -735,13 +752,16 @@ def _run_index_translate_descriptions(
         index += BATCH_SIZE
         results: list[str | None] = [None] * len(batch)
         for _attempt in range(INDEX_TRANSLATE_MAX_TRIES):
-            if time.monotonic() >= deadline:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
                 break
+            # 单次请求超时不超过剩余预算，避免 45s 的请求把 30s 预算拖成 70s
             results = _ai_translate_batch_index(
                 session,
                 [desc for _, _, desc in batch],
                 system_prompt=INDEX_TRANSLATE_DESC_SYSTEM_PROMPT,
                 max_tokens=max(220 * len(batch), 1024),
+                timeout=max(5, min(INDEX_TRANSLATE_TIMEOUT, remaining)),
             )
             if any(results):
                 break
@@ -881,6 +901,15 @@ class _RouteCursor:
 
     def out_of_budget(self) -> bool:
         return time.monotonic() >= self._deadline
+
+    def cap_deadline(self, seconds: float) -> None:
+        """把剩余预算收紧到不超过 seconds（只能收紧，不能放宽）。
+
+        用于「剩余标题很少」的场景：Index-Translate 已经译完 75/80 条，剩下 8 条
+        在路由池里轮询 80 秒仍全军覆没（实测 run 49561296924）。按批数估算
+        合理预算后收紧，超出即交给 Google 兜底，不再把整轮预算耗在尾巴上。
+        """
+        self._deadline = min(self._deadline, time.monotonic() + max(0.0, seconds))
 
     def available(self) -> bool:
         return (
@@ -1590,8 +1619,15 @@ def add_bilingual_fields(
     # 现在：每次失败只淘汰**出问题的那一维**（429→淘汰 key，400/404→淘汰 model），
     # 只要还有一条路由活着就继续翻；真正无路可走才熔断。
     if use_ai and openrouter_pending and cursor is not None:
+        # 剩余标题很少时别把整段预算耗在路由轮询上：实测 run 49561296924 里
+        # Index-Translate 已译完 75/80 条，剩下 8 条在 OpenRouter 池里轮询 49 条
+        # 路由、耗时 80 秒仍全部失败（随后 Google 0.1 秒译完）。按批数给预算：
+        # 每批 15s + 30s 余量，超出即交 Google 兜底。
+        tail_batches = max(1, math.ceil(len(openrouter_pending) / BATCH_SIZE))
+        cursor.cap_deadline(max(30.0, 15.0 * tail_batches))
         logger.info(
-            "[Translate] OpenRouter 池批量翻译剩余 %d 条标题...", len(openrouter_pending)
+            "[Translate] OpenRouter 池批量翻译剩余 %d 条标题（尾部预算 %.0fs）...",
+            len(openrouter_pending), max(30.0, 15.0 * tail_batches),
         )
 
         # 用「待办队列」而不是固定切片：失败的条目**退回队列**，而不是直接丢弃。
