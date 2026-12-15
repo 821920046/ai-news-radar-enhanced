@@ -19,6 +19,7 @@ from core.logging_config import setup_logging
 from core.utils import (
     add_hotness_scores,
     atomic_write_text,
+    clean_title,
     create_session,
     event_time,
     iso,
@@ -63,6 +64,42 @@ from core.agents.analyst_agent import (
 from core.notifier import maybe_send_news_notification
 
 logger = logging.getLogger(__name__)
+
+
+def _migrate_archive_titles(archive: dict[str, dict]) -> int:
+    """把归档里超长/带 HTML 的标题就地规范化，并重算 item_id 主键。
+
+    历史归档里已经存了 7 条 BestBlogs 的 6 KB 标题记录。若不迁移主键，
+    下一次抓到同一条（标题已被 clean_title 截断）会算出新的 item_id，
+    于是新旧两条同时留在 24h 窗口里 —— 列表里出现同一期 newsletter 的重复项。
+    """
+    migrated = 0
+    for old_id in list(archive.keys()):
+        rec = archive.get(old_id)
+        if not isinstance(rec, dict):
+            continue
+        raw_title = str(rec.get("title") or "")
+        cleaned = clean_title(maybe_fix_mojibake(raw_title))
+        if cleaned == raw_title:
+            continue
+        rec["title"] = cleaned
+        new_id = make_item_id(
+            str(rec.get("site_id") or ""),
+            str(rec.get("source") or ""),
+            cleaned,
+            str(rec.get("url") or ""),
+        )
+        if new_id == old_id:
+            continue
+        rec["id"] = new_id
+        existing = archive.get(new_id)
+        archive.pop(old_id, None)
+        if existing is None or str(rec.get("last_seen_at") or "") > str(
+            existing.get("last_seen_at") or ""
+        ):
+            archive[new_id] = rec
+        migrated += 1
+    return migrated
 
 
 class Pipeline:
@@ -168,10 +205,19 @@ class Pipeline:
         # ── Stage 2: Normalize ─────────────────────────────────────────────
         logger.info("[Pipeline] Stage 2/7: Normalizing...")
         archive = load_archive(output_path / "archive.json")
+        migrated_titles = _migrate_archive_titles(archive)
+        if migrated_titles:
+            logger.info(
+                "[Pipeline] Normalized %d archive record title(s) and re-keyed them.",
+                migrated_titles,
+            )
         seen_this_run: set[str] = set()
 
         for raw in raw_items:
-            title = raw.title.strip()
+            # clean_title 是硬上限（200 字符）：上游把整篇正文塞进 title 时
+            # （BestBlogs newsletter 实测 6 KB/条）在这里被截断，避免污染
+            # 翻译配额、title_zh、以及最终快照体积。
+            title = clean_title(raw.title)
             url = normalize_url(raw.url)
             if not title or not url or not url.startswith("http"):
                 continue
@@ -240,7 +286,7 @@ class Pipeline:
             ts = event_time(rec)
             if ts and ts >= window_start:
                 normed = dict(rec)
-                normed["title"] = maybe_fix_mojibake(str(normed.get("title", "")))
+                normed["title"] = clean_title(maybe_fix_mojibake(str(normed.get("title", ""))))
                 normed["source"] = maybe_fix_mojibake(normalize_source_for_display(
                     str(normed.get("site_id", "")), str(normed.get("source", "")), str(normed.get("url", ""))))
                 if str(normed.get("site_id", "")) == "aihubtoday" and is_hubtoday_placeholder_title(

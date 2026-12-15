@@ -59,6 +59,23 @@ def _strip_item_fields(items: list[dict[str, Any]]) -> None:
         t_zh = item.get("title_zh")
         if t_en and t_zh and str(t_en).strip() == str(t_zh).strip():
             item["title_en"] = None
+        # 6a. 英文原文条目的 title 与 title_en 是同一字符串（实测 912 条里
+        # title 100KB + title_en 92KB 几乎完全重复）。置空 title_en，前端用
+        # title 作为英文副标题兜底（见 app.js renderItemNode）。
+        title = item.get("title")
+        if t_en and title and str(t_en).strip() == str(title).strip():
+            item["title_en"] = None
+
+        # 6c. meta 只保留前端真正读取的两个字段（GitHub 热榜的 stars_today /
+        # total_stars）。其余 meta（feed_url / feed_home / image_url / metric）
+        # 在快照里 ~89KB 却零消费方 —— 前端只用它给开源热榜排序。
+        meta = item.get("meta")
+        if isinstance(meta, dict):
+            kept = {k: meta[k] for k in ("stars_today", "total_stars") if k in meta}
+            if kept:
+                item["meta"] = kept
+            else:
+                item.pop("meta", None)
 
         # 6b. 快照里没人读的调试/中间字段：signal_breakdown（五维细分，只有
         # llms.txt 的文档表格提及它，没有代码读 item 级取值）、compact_score

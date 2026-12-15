@@ -786,7 +786,8 @@ function renderItemNode(item) {
 
   const titleEl = node.querySelector(".card-title");
   const zh = (item.title_zh || "").trim();
-  const en = (item.title_en || "").trim();
+  // title_en 与 title 相同时快照里已置空（省 ~90KB）；这里用 title 兜底英文副标题
+  const en = (item.title_en || (item.title && item.title !== item.title_zh ? item.title : "")).trim();
   titleEl.innerHTML = "";
   if (zh && en && zh !== en) {
     const primary = document.createElement("span");
@@ -1215,10 +1216,58 @@ function renderSourceHealth(errorMessage = "") {
 
 // ---- Data Loaders -----------------------------------------------------------
 
+// 首屏分包（bootstrap.json，只含第一屏 50 条 + 热事件 + 统计，gzip 约 15-25KB）。
+// 整份 latest-24h.json 在 900+ 条时 gzip 约 177KB —— 移动端首屏不该等它。
+// 分包缺失（旧部署）时回退整份快照，行为与以前一致。
 async function loadNewsData() {
+  try {
+    const bootRes = await fetch(`./data/bootstrap.json`);
+    if (bootRes.ok) {
+      const boot = await bootRes.json();
+      if (boot && Array.isArray(boot.items_ai)) return boot;
+    }
+  } catch (_) {}
   const res = await fetch(`./data/latest-24h.json`);
   if (!res.ok) throw new Error(`加载 latest-24h.json 失败: ${res.status}`);
   return res.json();
+}
+
+let fullDataPromise = null;
+
+// 首屏分包渲染完成后，后台拉取完整快照并原地 hydrate：
+// 首屏 0 阻塞等待；完整数据到达后重新渲染（前 50 条与分包一致，滚动位置不跳）。
+function hydrateFullNewsData(url) {
+  if (fullDataPromise) return fullDataPromise;
+  const target = `./${url || "data/latest-24h.json"}`;
+  fullDataPromise = fetch(target)
+    .then((res) => {
+      if (!res.ok) throw new Error(`加载 ${target} 失败: ${res.status}`);
+      return res.json();
+    })
+    .then((full) => {
+      const prevCount = state.itemsAi.length;
+      state.itemsAi       = full.items_ai || full.items || state.itemsAi;
+      state.statsAi       = full.site_stats || state.statsAi;
+      state.totalAi       = full.total_items || state.itemsAi.length;
+      state.totalAllMode  = full.total_items_all_mode || state.totalAllMode;
+      state.generatedAt   = full.generated_at || state.generatedAt;
+      const y = window.scrollY || 0;
+      renderStats(full);
+      renderModeSwitch();
+      renderCategoryNav();
+      renderSiteFilters();
+      renderList();
+      if (y > 0) window.scrollTo(0, y);
+      if (typeof console !== "undefined" && prevCount < state.itemsAi.length) {
+        console.debug(`[hydrate] ${prevCount} -> ${state.itemsAi.length} items`);
+      }
+    })
+    .catch((err) => {
+      // 完整快照加载失败不阻断首屏：继续用分包里的 50 条，交互时仍可用
+      console.warn("完整快照后台加载失败，继续使用首屏分包：", err);
+    })
+    .finally(() => { fullDataPromise = null; });
+  return fullDataPromise;
 }
 
 async function loadAllModeData() {
@@ -1283,6 +1332,10 @@ async function init() {
     renderSiteFilters();
     renderList();
     updatedAtEl.textContent = fmtTime(state.generatedAt);
+    // 首屏分包：后台拉完整快照（不阻塞首屏渲染）
+    if (payload.bootstrap && payload.items_ai_partial !== false) {
+      hydrateFullNewsData(payload.full_data_url || "data/latest-24h.json");
+    }
   } else {
     updatedAtEl.textContent = "加载失败";
     newsListEl.innerHTML = `<div class="p-10 text-center text-sm text-red-400 font-semibold">${newsResult.reason.message}</div>`;

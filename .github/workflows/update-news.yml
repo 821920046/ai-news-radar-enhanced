@@ -34,6 +34,7 @@ on:
       - "robots.txt"
       - "scripts/prerender.py"
       - "scripts/build_feeds.py"
+      - "scripts/build_bootstrap.py"
       - "core/**"
       - ".github/workflows/update-news.yml"
 
@@ -269,6 +270,13 @@ jobs:
           python scripts/prerender.py --data data/latest-24h.json --html index.html \
             --top 30 --base-url "https://news.my-tv.eu.cc"
 
+      # 首屏分包：只含第一屏 50 条 + hot_events + stats（gzip ~15-25KB），
+      # 前端先渲染它，再后台 hydrate 整份 latest-24h.json（gzip ~177KB）。
+      - name: Build first-screen bootstrap
+        run: |
+          python scripts/build_bootstrap.py --data data/latest-24h.json \
+            --out data/bootstrap.json --top 50
+
       - name: Build agent-facing outputs (llms.txt + RSS)
         run: |
           python scripts/build_feeds.py --data data/latest-24h.json \
@@ -285,7 +293,7 @@ jobs:
             [ -f "$f" ] && cp "$f" _site/ || echo "::warning::缺少 $f（尚未生成？）"
           done
           cp -r assets/. _site/assets/
-          for f in latest-24h.json latest-24h-all.json source-status.json waytoagi-7d.json; do
+          for f in latest-24h.json latest-24h-all.json source-status.json waytoagi-7d.json bootstrap.json; do
             [ -f "data/$f" ] && cp "data/$f" _site/data/ || true
           done
           touch _site/.nojekyll
@@ -384,7 +392,7 @@ jobs:
             exit 0
           fi
           s="https://news.my-tv.eu.cc"
-          payload=$(printf '{"files":["%s/","%s/index.html","%s/sw.js","%s/llms.txt","%s/feed-hot.xml","%s/feed-all.xml","%s/feed-daily.xml","%s/data/latest-24h.json","%s/data/latest-24h-all.json","%s/data/source-status.json","%s/data/waytoagi-7d.json"]}' "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s")
+          payload=$(printf '{"files":["%s/","%s/index.html","%s/sw.js","%s/llms.txt","%s/feed-hot.xml","%s/feed-all.xml","%s/feed-daily.xml","%s/data/latest-24h.json","%s/data/latest-24h-all.json","%s/data/source-status.json","%s/data/waytoagi-7d.json","%s/data/bootstrap.json"]}' "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s" "$s")
           code=$(curl -sS -o /tmp/cf.json -w '%{http_code}' --max-time 60 \
             -X POST "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
             -H "Authorization: Bearer ${CF_API_TOKEN}" \

@@ -12,7 +12,13 @@ import requests
 from bs4 import BeautifulSoup
 
 from core.models import AIBREAKFAST_JINA_URL, BROWSER_UA, OFFICIAL_AI_MAX_AGE_DAYS, RawItem
-from core.utils import maybe_fix_mojibake, parse_date_any, parse_unix_timestamp
+from core.utils import (
+    clean_title,
+    maybe_fix_mojibake,
+    parse_date_any,
+    parse_unix_timestamp,
+    truncate_description,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +78,33 @@ def fetch_ai_breakfast(session: requests.Session, now: datetime) -> list[RawItem
     return out
 
 
+_BESTBLOGS_ISSUE_PREFIX_RE = re.compile(r"^Issue\s+\d+\s+\d{1,2}-\d{1,2}\s+", re.I)
+_BESTBLOGS_SITE_SUFFIX_RE = re.compile(r"\s+BestBlogs\s*\.?\s*dev\s*$", re.I)
+
+
+def parse_bestblogs_issue(blob: str) -> tuple[str, str]:
+    """把 BestBlogs API 的 `title` 拆成（真正的标题, 正文摘要）。
+
+    实测该 API 的 title 形如：
+        "Issue 116 10-09 BestBlogs.dev Issue #116: Co-evolution BestBlogs .dev
+         · Newsletter 10-09 Hey there! Welcome to BestBlogs.dev Issue #116..."
+    即「期号 + 日期 + 标题 + 站点 + · Newsletter 日期 + 整期正文」。直接当标题用
+    会让一条新闻的标题长达 6 KB（见 core.utils.clean_title 的说明）。
+    拆不出来时退回 clean_title 的硬上限，保证不会打爆快照。
+    """
+    text = re.sub(r"\s+", " ", str(blob or "")).strip()
+    if not text:
+        return "", ""
+    head, sep, tail = text.partition(" · Newsletter ")
+    if not sep:
+        return clean_title(text), ""
+    title = _BESTBLOGS_ISSUE_PREFIX_RE.sub("", head)
+    title = _BESTBLOGS_SITE_SUFFIX_RE.sub("", title).strip()
+    # 正文以 "Newsletter 10-09 " 开头，去掉这段日期标记
+    body = re.sub(r"^\d{1,2}-\d{1,2}\s+", "", tail).strip()
+    return clean_title(title or text), truncate_description(body) if body else ""
+
+
 def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
     site_id = "bestblogs"
     site_name = "BestBlogs"
@@ -103,13 +136,14 @@ def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
 
             for issue in data.get("dataList", []):
                 issue_id = str(issue.get("id", "")).strip()
-                title = str(issue.get("title", "")).strip()
-                if not issue_id or not title:
+                raw_title = str(issue.get("title", "")).strip()
+                if not issue_id or not raw_title:
                     continue
                 url = f"https://www.bestblogs.dev/en/newsletter#{issue_id}"
                 if url in seen:
                     continue
                 seen.add(url)
+                title, description = parse_bestblogs_issue(raw_title)
 
                 published = parse_unix_timestamp(issue.get("createdTimestamp"))
                 out.append(
@@ -120,6 +154,7 @@ def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
                         title=title,
                         url=url,
                         published_at=published,
+                        description=description,
                         meta={
                             "issue_id": issue_id,
                             "article_count": issue.get("articleCount"),
@@ -142,7 +177,7 @@ def fetch_bestblogs(session: requests.Session, now: datetime) -> list[RawItem]:
         if not href:
             continue
         url = href if href.startswith("http") else urljoin("https://www.bestblogs.dev", href)
-        title = a.get_text(" ", strip=True)
+        title = clean_title(a.get_text(" ", strip=True))
         if len(title) < 8:
             continue
         if url in seen:

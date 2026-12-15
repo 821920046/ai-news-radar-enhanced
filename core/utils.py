@@ -196,6 +196,35 @@ def truncate_description(text: str, max_len: int = _MAX_DESC_LEN) -> str:
     return text
 
 
+_MAX_TITLE_LEN = 200
+_TITLE_BREAK_MARKS = ("。", "！", "？", "；", ". ", "! ", "? ", "; ", "，", ", ", " ")
+
+
+def clean_title(text: Any, max_len: int = _MAX_TITLE_LEN) -> str:
+    """Collapse whitespace and cap absurdly long titles.
+
+    2026-12 实测：BestBlogs 的 newsletter API 把整期正文塞进了 `title` 字段，
+    7 条 Issue 的标题各 5–6 KB（合计 ~39 KB）。它们同时污染了：
+      - 首屏分包体积（bootstrap.json 166 KB，目标 <60 KB）；
+      - 翻译配额（把 6 KB 正文当标题送去翻译，译出 2 KB 的 title_zh）；
+      - 卡片渲染（一张卡标题就是 5000 字）。
+    这里做统一的硬上限，任何上游再把正文塞进标题都不会打爆快照。
+    """
+    title = strip_html_tags(str(text or ""))
+    if len(title) <= max_len:
+        return title
+    cut = title[:max_len]
+    best = -1
+    for mark in _TITLE_BREAK_MARKS:
+        idx = cut.rfind(mark)
+        if idx > best:
+            best = idx
+    # 只有在句子/词边界截断不损失太多信息时才用边界（至少保留一半长度）
+    if best >= max_len // 2:
+        cut = cut[: best + 1]
+    return cut.rstrip(" ,;，；。.!！?？") + "…"
+
+
 def normalize_image_url(raw_url: Any, base_url: str = "") -> str:
     """Normalize a candidate image URL and reject unsupported inline images."""
     url = str(raw_url or "").strip()
