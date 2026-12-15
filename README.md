@@ -83,14 +83,20 @@ ai-news-radar-enhanced/
 │   ├── update_news.py            # 数据更新入口（CI 调用）
 │   ├── prerender.py              # 静态预渲染
 │   ├── build_feeds.py            # 生成 llms.txt 与三版 RSS
+│   ├── build_bootstrap.py        # 首屏分包 bootstrap.json（前 50 条 + 元信息）
 │   ├── notify_ci.py              # 失败/陈旧告警
 │   └── probe_aihot.py            # 信源探测工具
+├── infra/cloudflare-worker/      # 外部触发器（P1）：Cron → repository_dispatch(tick)
+│   ├── dispatch-update.js
+│   ├── wrangler.toml
+│   └── README.md                 # 部署与排障步骤
 ├── data/                         # 管道产物（全部 .gitignore，不进 git）
+│   ├── bootstrap.json            # 首屏分包（前 50 条），前端先画它再 hydrate
 │   ├── latest-24h.json           # 由 artifact 交给 build 作业部署
 │   ├── latest-24h-all.json
 │   ├── source-status.json
 │   ├── waytoagi-7d.json
-│   └── archive.json / trend_history.json / title-zh-cache.json / fetch_health.json
+│   └── archive.json / trend_history.json / title-zh-cache.json / tldr-cache.json / fetch_health.json
 │       # 跨轮状态，走 Actions cache
 ├── docs/                          # history/ 历史记录，maintenance/ 运维诊断
 ├── tests/                         # 业务单测
@@ -331,7 +337,7 @@ curl http://localhost:8000/health
 | 作业 | 做什么 |
 |---|---|
 | `update` | Checkout → 跑 `pytest` → 从 Actions cache 恢复跨轮状态 → `scripts/update_news.py` → 数据质量校验（条目数 < 3、超 6 小时未更新、信源成功率 < 30%、AI 层覆盖率 < 5% 均失败）→ 保存 cache → 上传 `site-data` artifact → 陈旧看门狗 |
-| `build` | 下载 `site-data`（代码 push 时改为复用最近一次成功运行的数据 / 线上快照）→ `prerender.py` → `build_feeds.py` → 组装 `_site` 并做发布前校验（JSON 可解析、RSS 良构、CNAME、体积上限） |
+| `build` | 下载 `site-data`（代码 push 时改为复用最近一次成功运行的数据 / 线上快照）→ `prerender.py` → `build_feeds.py` → `build_bootstrap.py`（首屏分包）→ 组装 `_site` 并做发布前校验（JSON 可解析、RSS 良构、CNAME、体积上限） |
 | `deploy` | `actions/deploy-pages` 发布 `_site` |
 | `verify` | 清 Cloudflare 边缘缓存（配置了 `CF_API_TOKEN`/`CF_ZONE_ID` 时）→ 重试核对线上 `generated_at` == 本次发布的值 |
 | `notify` | 任意作业失败 / 取消 → 企微告警（`if: always() && (failure() || cancelled())`） |
@@ -348,6 +354,7 @@ curl http://localhost:8000/health
 
 | 机制 | 位置 | 作用 |
 |---|---|---|
+| **外部触发器** | `infra/cloudflare-worker/` | GitHub 自带 cron 在本仓库实测只有 1–2 次/天（配置的是 96 次/天），中文标题覆盖率因此只有 ~34%。Worker 每 10 分钟 dispatch 一次 `tick`，已有运行中的流水线则跳过；`on.schedule` 保留为兜底。部署见 `infra/cloudflare-worker/README.md`。 |
 | `cancel-in-progress: false` | workflow `concurrency` | 单趟流水线实测数分钟，而调度每 15 分钟一次。**必须为 false**，否则新调度会腰斩正在运行的那一趟。 |
 | `timeout-minutes: 30` / 步骤 20 | workflow `jobs.update` / `Update data` | job 超时高于步骤超时；即使未来某处再引入无界等待，也只损失这一步。 |
 | 抓取硬超时 + 熔断 | `core/fetch/__init__.py` | 单源 45 s（慢源 90 s）硬截止；连续 3 次失败熔断 6 小时（状态存 `fetch_health.json`，随 cache 跨轮）。 |
@@ -438,6 +445,10 @@ source_authority:      # site_id -> 0-100
 
 - 想缓解分数通胀导致「全是 C / 全是 S」，把 `levels.mode` 改成 `percentile`。
 - 批量评分后会打印 `[SignalScore] mode=... distribution={S,A,B,C}` 日志，便于观察分级是否健康。
+- **统一排序/展示口径**：每条记录还会写 `importance_score`（0–100）
+  `= 0.6 × signal_score + 0.4 × min(100, hotness_score / 10)`。前端「热门」排序、
+  卡片右上角分数、RSS 精选、SSR 预渲染都只认它 —— 不再出现「写着 66 的排在
+  写着 61 的下面」。（开源热榜分类仍按 `hotness_score`（star 驱动）排序。）
 
 ---
 
