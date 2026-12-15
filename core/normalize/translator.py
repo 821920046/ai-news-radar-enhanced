@@ -204,6 +204,35 @@ INDEX_TRANSLATE_BATCH_SYSTEM_PROMPT = (
 )
 
 # ---------------------------------------------------------------------------
+# description 翻译（走同一个免费 Index-Translate 后端 + 缓存）
+# ---------------------------------------------------------------------------
+# 为什么不再用 OpenRouter 翻 description（2026-12 实测 run 49319837917）：
+#   - 标题已由免费的 Index-Translate 翻完（80/80），但 enrich() 仍逐条把
+#     description 丢给 OpenRouter 池：54 条 × 每条一条路由 = 49 次请求、90 秒，
+#     撞上一个返回空内容的坏模型还不淘汰，死循环重试；
+#   - 更要命的是它把 10 个 key 的免费配额在 Stage 4 就烧光/触顶，Stage 6 的
+#     TL;DR 随后 1 秒内全部 429 —— 「TL;DR 覆盖率 0%」的直接推手之一；
+#   - description 每轮都会被重新抓取重建，没有缓存就等于**每轮重复付费**。
+# 现在：description 也在 Index-Translate 阶段批量翻（同一份免费额度），
+# 结果按 URL 写入 title-zh-cache（前缀 desc::），每个条目一辈子只翻一次。
+DESC_CACHE_PREFIX = "desc::"
+# description 翻译阶段的墙上时钟子预算（秒）。有缓存后每轮只翻新条目的描述，
+# 通常 1-2 批即完成；首次冷启动约 6-8 批。
+INDEX_TRANSLATE_DESC_BUDGET_SECONDS = float(
+    os.environ.get("INDEX_TRANSLATE_DESC_BUDGET_SECONDS") or 90
+)
+# 单条 description 送去翻译前截断到的字符数（摘要只需要前几句）
+INDEX_TRANSLATE_DESC_MAX_CHARS = 300
+INDEX_TRANSLATE_DESC_SYSTEM_PROMPT = (
+    "你是专业的中英科技新闻翻译官。将以下编号的英文新闻摘要逐条翻译成简洁准确的中文。\n"
+    "要求：\n"
+    "1) 公司名、产品名、模型名、技术术语、版本号一律保留英文原文，不要音译；\n"
+    "2) 译文自然流畅，保留原意，不要添加原文没有的信息；\n"
+    "3) 严格按原编号顺序输出，每行一条，格式：编号. 中文译文；\n"
+    "4) 直接输出结果，不要任何解释或额外内容。"
+)
+
+# ---------------------------------------------------------------------------
 # 全局熔断器 — 429/402/403 连续失败达阈值后切断所有 AI 翻译
 # ---------------------------------------------------------------------------
 
@@ -483,6 +512,8 @@ def _ai_translate_batch_index(
     *,
     timeout: int = INDEX_TRANSLATE_TIMEOUT,
     outcome: dict[str, Any] | None = None,
+    system_prompt: str | None = None,
+    max_tokens: int | None = None,
 ) -> list[str | None]:
     """用 Index-Translate 批量翻译标题，复用同一套编号解析器。
 
@@ -495,9 +526,9 @@ def _ai_translate_batch_index(
     numbered_input = "\n".join(f"{i + 1}. {title}" for i, title in enumerate(titles))
     content = _index_translate_post(
         session,
-        system_prompt=INDEX_TRANSLATE_BATCH_SYSTEM_PROMPT,
+        system_prompt=system_prompt or INDEX_TRANSLATE_BATCH_SYSTEM_PROMPT,
         user_text=numbered_input,
-        max_tokens=max(150 * len(titles), 512),
+        max_tokens=max_tokens if max_tokens is not None else max(150 * len(titles), 512),
         timeout=timeout,
         outcome=outcome,
     )
@@ -640,6 +671,98 @@ def _run_index_translate_phase(
         translated, len(remaining),
     )
     return remaining, translated
+
+
+def _run_index_translate_descriptions(
+    session: requests.Session,
+    items: list[dict[str, Any]],
+    cache: dict[str, str],
+    *,
+    budget_seconds: float | None = None,
+) -> int:
+    """用 Index-Translate 批量翻译英文 description，结果按 URL 落缓存。
+
+    返回本轮新译出的条数。任何异常 / 超预算都只停止本阶段，绝不影响标题与主流程。
+    缓存键为 `desc::<normalized_url>`，与标题译文共用 title-zh-cache 文件。
+    """
+    if budget_seconds is None:
+        budget_seconds = INDEX_TRANSLATE_DESC_BUDGET_SECONDS
+    budget_seconds = max(0.0, float(budget_seconds))
+    if budget_seconds <= 0:
+        return 0
+
+    pending: list[tuple[dict[str, Any], str, str]] = []  # (item, cache_key, desc)
+    seen: set[str] = set()
+    for item in items:
+        desc = str(item.get("description") or "").strip()
+        if not desc or len(desc) < 20 or has_cjk(desc) or not is_mostly_english(desc):
+            continue
+        url = normalize_url(str(item.get("url") or ""))
+        if not url:
+            continue
+        cache_key = DESC_CACHE_PREFIX + url
+        if cache_key in cache or cache_key in seen:
+            continue
+        seen.add(cache_key)
+        pending.append((item, cache_key, desc[:INDEX_TRANSLATE_DESC_MAX_CHARS]))
+
+    if not pending:
+        return 0
+
+    deadline = time.monotonic() + budget_seconds
+    translated = 0
+    consecutive_failures = 0
+    logger.info(
+        "[Index-Translate] 描述翻译阶段开始：%d 条待译，预算 %.0fs，每批 %d 条",
+        len(pending), budget_seconds, BATCH_SIZE,
+    )
+    index = 0
+    while index < len(pending):
+        if time.monotonic() >= deadline:
+            logger.warning(
+                "[Index-Translate] 描述翻译触及 %.0fs 预算，剩余 %d 条保留原文",
+                budget_seconds, len(pending) - index,
+            )
+            break
+        if consecutive_failures >= INDEX_TRANSLATE_MAX_CONSECUTIVE_FAILURES:
+            logger.warning(
+                "[Index-Translate] 描述翻译连续 %d 批失败，放弃剩余 %d 条",
+                consecutive_failures, len(pending) - index,
+            )
+            break
+
+        batch = pending[index:index + BATCH_SIZE]
+        index += BATCH_SIZE
+        results: list[str | None] = [None] * len(batch)
+        for _attempt in range(INDEX_TRANSLATE_MAX_TRIES):
+            if time.monotonic() >= deadline:
+                break
+            results = _ai_translate_batch_index(
+                session,
+                [desc for _, _, desc in batch],
+                system_prompt=INDEX_TRANSLATE_DESC_SYSTEM_PROMPT,
+                max_tokens=max(220 * len(batch), 1024),
+            )
+            if any(results):
+                break
+
+        hit = 0
+        for (_, cache_key, _), zh in zip(batch, results):
+            if zh and has_cjk(zh):
+                cache[cache_key] = zh
+                hit += 1
+        if hit:
+            translated += hit
+            consecutive_failures = 0
+        else:
+            consecutive_failures += 1
+        if index < len(pending):
+            time.sleep(0.3)
+
+    logger.info(
+        "[Index-Translate] 描述翻译阶段结束：成功 %d/%d 条", translated, len(pending)
+    )
+    return translated
 
 
 def translate_to_zh_cn(session: requests.Session, text: str) -> str | None:
@@ -1365,6 +1488,7 @@ def add_bilingual_fields(
     # 两级各自都不超，加起来仍能把 job 拖到超时被 kill（其后所有步骤全 skip）——
     # 实测 Google 兜底当年就是这么把流水线卡死 39 分钟的。所以这里先划走
     # Index-Translate 的子预算，OpenRouter 池只剩剩下的，二者之和恒定 ≤ AI 预算。
+    phase_start = time.monotonic()
     index_budget = (
         min(AI_TRANSLATE_BUDGET_SECONDS, INDEX_TRANSLATE_BUDGET_SECONDS)
         if INDEX_TRANSLATE_ENABLED
@@ -1437,6 +1561,25 @@ def add_bilingual_fields(
             openrouter_pending = pending_titles
     elif not INDEX_TRANSLATE_ENABLED:
         logger.info("[Index-Translate] 已禁用（INDEX_TRANSLATE_ENABLED），标题直接走 OpenRouter 池")
+
+    # -----------------------------------------------------------------------
+    # 阶段 0.5：description 翻译（同一个免费后端 + 按 URL 缓存）
+    # -----------------------------------------------------------------------
+    # 不再把 description 丢给 OpenRouter：那会为 54 条英文描述各烧一条路由，
+    # 把免费配额在 Stage 4 耗尽，Stage 6 的 TL;DR 永远轮不到配额（详见常量注释）。
+    if INDEX_TRANSLATE_ENABLED and items_ai:
+        elapsed = time.monotonic() - phase_start
+        desc_budget = min(
+            INDEX_TRANSLATE_DESC_BUDGET_SECONDS,
+            max(0.0, AI_TRANSLATE_BUDGET_SECONDS - index_budget - elapsed),
+        )
+        if desc_budget > 0:
+            try:
+                _run_index_translate_descriptions(
+                    session, items_ai, cache, budget_seconds=desc_budget
+                )
+            except Exception as exc:
+                logger.warning("[Index-Translate] 描述翻译阶段异常，跳过：%r", exc)
 
     # -----------------------------------------------------------------------
     # AI 批量翻译：key × model 轮询，逐条路由淘汰
@@ -1602,6 +1745,17 @@ def add_bilingual_fields(
         out["title_zh"] = None
         out["title_bilingual"] = title
 
+        # description 译文来自免费 Index-Translate 预取阶段（阶段 0.5，按 URL 缓存）。
+        # 不在这里逐条调 OpenRouter：54 条 × 1 路由 = 49 次请求 / 90 秒，还会把
+        # 10 个 key 的免费配额在 Stage 4 烧光，导致 Stage 6 的 TL;DR 永远 429。
+        # 放在标题早退之前：标题本来就是中文的条目，英文描述同样应该翻。
+        if allow_translate and url:
+            desc = str(out.get("description") or "").strip()
+            if desc and not has_cjk(desc) and is_mostly_english(desc):
+                zh_desc = cache.get(DESC_CACHE_PREFIX + url)
+                if zh_desc:
+                    out["description"] = zh_desc
+
         if has_cjk(title):
             out["title_zh"] = title
             return out
@@ -1617,10 +1771,6 @@ def add_bilingual_fields(
         if zh_title:
             out["title_zh"] = zh_title
             out["title_bilingual"] = f"{zh_title} / {title}"
-
-        # 翻译 description（仅对 AI 模式条目、且路由池仍有可用路由时）
-        if use_ai and allow_translate and cursor is not None and not _is_circuit_broken() and cursor.available():
-            _try_translate_desc(session, out, api_keys, current_key_idx, cursor=cursor)
 
         return out
 

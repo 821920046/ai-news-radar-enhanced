@@ -40,14 +40,26 @@ from core.dedup.deduplicator import (
     is_hubtoday_placeholder_title,
     normalize_aihubtoday_records,
 )
-from core.normalize.translator import add_bilingual_fields, load_title_zh_cache, safeguard_title_zh_cache
+from core.normalize.translator import (
+    DESC_CACHE_PREFIX,
+    add_bilingual_fields,
+    load_title_zh_cache,
+    safeguard_title_zh_cache,
+)
 from core.archive import load_archive
 from core.output import build_latest_payloads
 from core.recommend import enrich_recommendation_fields
 from core.fetch import collect_all
 from core.fetch.opml import fetch_opml_rss
 from core.fetch.waytoagi import fetch_waytoagi_recent_7d
-from core.agents.analyst_agent import process_items_with_ai
+from core.agents.analyst_agent import (
+    TLDR_CACHE_FILENAME,
+    apply_tldr_cache,
+    load_tldr_cache,
+    process_items_with_ai,
+    save_tldr_cache,
+    update_tldr_cache,
+)
 from core.notifier import maybe_send_news_notification
 
 logger = logging.getLogger(__name__)
@@ -299,10 +311,27 @@ class Pipeline:
         # ── Stage 6: AI TL;DR ──────────────────────────────────────────────
         if self.ai_tldr_enabled:
             logger.info("[Pipeline] Stage 6/7: AI TL;DR generation...")
+            tldr_cache_path = output_path / TLDR_CACHE_FILENAME
+            tldr_cache = load_tldr_cache(tldr_cache_path)
+            cache_hits = apply_tldr_cache(items_ai, tldr_cache)
+            if cache_hits:
+                logger.info(
+                    "[Pipeline] TL;DR 缓存命中 %d 条（跳过重复生成，节省 OpenRouter 配额）。",
+                    cache_hits,
+                )
             try:
                 items_ai = process_items_with_ai(items_ai)
             except Exception as exc:
                 logger.warning("[Pipeline] AI TL;DR failed (non-fatal): %s", exc)
+            new_tldr = update_tldr_cache(tldr_cache, items_ai)
+            try:
+                save_tldr_cache(tldr_cache_path, tldr_cache)
+                logger.info(
+                    "[Pipeline] TL;DR 缓存：本轮新增 %d 条，累计 %d 条。",
+                    new_tldr, len(tldr_cache),
+                )
+            except Exception as exc:
+                logger.warning("[Pipeline] 保存 TL;DR 缓存失败（非致命）: %s", exc)
         else:
             logger.info("[Pipeline] Stage 6/7: Skipped (ai_tldr_enabled=False)")
 
@@ -444,9 +473,24 @@ class Pipeline:
         atomic_write_text(waytoagi_path, json.dumps(sanitize_public_payload(waytoagi_payload),
                                                      ensure_ascii=False, indent=2), encoding="utf-8")
 
-        # Title cache
+        # Title cache（同时含 desc::<url> 的描述译文）
+        # 两类键的归属判据不同：标题键是英文原标题，描述键是 URL —— 只按
+        # archive_titles 过滤会把描述缓存整批删掉，等于每轮重新翻译一遍。
         archive_titles = {rec.get("title") for rec in archive.values() if rec.get("title")}
-        title_cache = {k: v for k, v in title_cache.items() if k in archive_titles}
+        archive_urls = {
+            normalize_url(str(rec.get("url") or ""))
+            for rec in archive.values()
+            if rec.get("url")
+        }
+        title_cache = {
+            k: v
+            for k, v in title_cache.items()
+            if (
+                k.startswith(DESC_CACHE_PREFIX)
+                and k[len(DESC_CACHE_PREFIX):] in archive_urls
+            )
+            or (not k.startswith(DESC_CACHE_PREFIX) and k in archive_titles)
+        }
         safeguard_title_zh_cache(title_cache_path, title_cache)
         atomic_write_text(title_cache_path, json.dumps(sanitize_public_payload(title_cache),
                                                         ensure_ascii=False, indent=2), encoding="utf-8")

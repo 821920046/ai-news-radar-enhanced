@@ -127,6 +127,7 @@ jobs:
             data/archive.json
             data/trend_history.json
             data/title-zh-cache.json
+            data/tldr-cache.json
             data/fetch_health.json
           key: pipeline-state-${{ github.run_id }}
           restore-keys: pipeline-state-
@@ -177,6 +178,7 @@ jobs:
             data/archive.json
             data/trend_history.json
             data/title-zh-cache.json
+            data/tldr-cache.json
             data/fetch_health.json
           key: pipeline-state-${{ github.run_id }}
 
